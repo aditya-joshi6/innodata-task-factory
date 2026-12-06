@@ -19,6 +19,9 @@ max_repair_rounds = 2        # implement -> verify -> repair attempts per task
 min_fail_to_pass = 3         # a task needs at least this many discriminating tests
 min_mutation_score = 0.6     # share of solution mutants the feature tests must kill
 max_mutants = 12
+# Difficulty profile (see factory-hard.toml for the "hard" profile)
+size_rule = "a focused change of roughly 40-250 lines of library code, touching 1-3 source files."
+n_tests = "6-15"
 
 [llm]
 backend = "claude-code"      # headless Claude Code CLI (`claude -p`); uses its login or ANTHROPIC_API_KEY

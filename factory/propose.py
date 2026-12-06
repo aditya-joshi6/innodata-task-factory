@@ -34,7 +34,7 @@ repository; hidden pytest tests will check it. Your job now is to propose {n} ca
 3. It is opt-in or backward compatible: every existing test in the repository must still pass unchanged.
 4. It is fully testable offline and deterministically (CliRunner, direct API calls). No network, \
 no real terminals, no timing, no OS-specific behaviour.
-5. Size: a focused change of roughly 40-250 lines of library code, touching 1-3 source files.
+5. Size: {size_rule}
 6. It reads like a plausible upstream feature request: it solves a real CLI-author problem and fits \
 the library's existing design and naming.
 7. Behaviour is pinned down precisely: exact parameter names, defaults, edge cases, and the exact text \
@@ -72,6 +72,7 @@ Return ONLY a JSON array of {n} objects with these keys:
 def propose(cfg: Config, llm: LLM, n: int) -> list[dict]:
     prompt = PROMPT.format(
         name=cfg.repo["name"], base_ref=cfg.repo["base_ref"], base_commit=cfg.base_commit, n=n,
+        size_rule=cfg.gen.get("size_rule", "a focused change of roughly 40-250 lines of library code, touching 1-3 source files."),
         categories="\n".join(f"- {k}: {v}" for k, v in CATEGORIES.items()),
         repo_map=repo.repo_map(cfg), changelog=repo.changelog_head(cfg),
         upstream=repo.upstream_changes(cfg) or "(none)")

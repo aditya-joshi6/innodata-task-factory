@@ -1,0 +1,31 @@
+# task-factory configuration: HARD difficulty profile
+# Same as factory.toml except the size rule and test count.
+
+[repo]
+name = "click"
+url = "https://github.com/pallets/click.git"
+base_ref = "8.5.1"                                        # release tag
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"  # full hash, verified at runtime
+license = "BSD-3-Clause"
+upstream_branch = "main"     # checked so generated features do not already exist upstream
+
+[env]
+python_version = "3.12"
+pytest_version = "9.0.2"     # same pytest as the repo's own uv.lock at the base commit
+
+[generate]
+n_tasks = 5                  # tasks to package
+n_candidates = 12            # feature ideas proposed before selection
+max_repair_rounds = 2        # implement -> verify -> repair attempts per task
+min_fail_to_pass = 3         # a task needs at least this many discriminating tests
+min_mutation_score = 0.6     # share of solution mutants the feature tests must kill
+max_mutants = 12
+# Difficulty profile (see factory-hard.toml for the "hard" profile)
+size_rule = "a substantial change of roughly 150-400 lines of library code touching 2-4 source files. The feature must have several interacting rules (precedence between sources, combination with existing options/decorators/contexts, error cases), so a solver has to read and change more than one part of the library. Avoid features that are a single new parameter with one check."
+n_tests = "12-25"
+
+[llm]
+backend = "claude-code"      # headless Claude Code CLI (`claude -p`); uses its login or ANTHROPIC_API_KEY
+propose_model = "claude-opus-5-5"
+implement_model = "claude-opus-5-5"
+review_model = "claude-sonnet-5-5"

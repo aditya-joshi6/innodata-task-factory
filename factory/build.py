@@ -31,7 +31,7 @@ following feature as a maintainer would for an upstream pull request.
 1. Implement the feature in the library source under `src/`. Follow the surrounding code style, \
 type hints and docstrings. Keep the change focused. You may add a CHANGES.md entry under the \
 unreleased/top section and update docs, but that is optional.
-2. Write a NEW pytest file `tests/{test_file}` with 6-15 focused tests that pin down every rule \
+2. Write a NEW pytest file `tests/{test_file}` with {n_tests} focused tests that pin down every rule \
 above, including edge cases and exact error messages. Tests must be deterministic and offline; \
 prefer `click.testing.CliRunner` and direct API calls. Each test must FAIL on the unmodified \
 library and PASS with your implementation.
@@ -211,7 +211,7 @@ def build_task(cfg: Config, llm: LLM, idea: dict, baseline: dict, state_dir: Pat
     out = llm.agent(IMPLEMENT.format(
         name=cfg.repo["name"], base_ref=cfg.repo["base_ref"], title=idea["title"], summary=idea["summary"],
         rules="\n".join(f"- {r}" for r in idea["rules"]), api="\n".join(f"- {a}" for a in idea.get("public_api", [])),
-        test_file=test_file, python=py), cfg.llm["implement_model"], f"implement-{tid}", wt)
+        test_file=test_file, python=py, n_tests=cfg.gen.get("n_tests", "6-15")), cfg.llm["implement_model"], f"implement-{tid}", wt)
     session = out["session_id"]
 
     v = None
