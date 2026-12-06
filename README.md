@@ -14,6 +14,19 @@ Innodata AI Hackathon, Track 1 (Coding Task Factory).
 
 More detail: [docs/TECHNICAL.md](docs/TECHNICAL.md) (design, assumptions, models, validation), [docs/architecture.svg](docs/architecture.svg) (diagram), [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) (requirement mapping).
 
+## Results at a glance
+
+| Check | Result |
+|---|---|
+| Harbor validation matrix (submitted run `dev1`) | **7/7** tasks: nop = 0.0 with 0 regression failures, oracle = 1.0 |
+| Repeatability (`dev2`, one command from scratch) | **5/5** pass, 8 minutes wall time, $4.42 |
+| Both runs combined | **12/12** tasks pass, all on the first verification attempt |
+| Mutation testing | scores 0.73 to 1.0 per task |
+| Verifier integrity (`scripts/integrity_check.py`) | **35/35** cheat and control scenarios score as expected; 2 cheats that scored 1.0 before hardening now score 0.0 |
+| Solve test (`scripts/solve_eval.py`): a fresh `claude-sonnet-5-5` agent sees only `instruction.md` | **7/7** solved (reward 1.0, 0 regressions), $1.09 |
+| Docker-out-of-Docker | verification works from inside a container using the host Docker socket |
+
+
 ## 1. Requirements
 
 The pipeline itself is standard-library Python, so the host needs no `pip install`. You need these tools on the host:
@@ -138,6 +151,22 @@ To check that the regression tests cannot be gamed, edit any file under `tests/`
 | C: commit the edited conftest and move the `base` tag | 0.0 | 0.0 | **1.0** |
 
 Run on all 7 tasks (`runs/dev1/integrity_check.log`): 35/35 scenarios give the expected reward with the hardened verifier. Against the pre-hardening verifier, cheats A and C scored 1.0 on all 7 tasks: without the hardening, a solver could have earned full reward without implementing anything.
+
+## 4c. Solve test
+
+`python3 scripts/solve_eval.py --jobs 7 tasks/click@8.5.1-cf19179/*/` gives a fresh agent (`claude-sonnet-5-5`, a different model from the Opus agent that wrote the reference solutions) a clean checkout at the base commit and **only** the task's `instruction.md`. Its full diff is then graded by the task's own `tests/test.sh` in the task image, as the Harbor verifier does. Results: `docs/solve_eval.json`; prompts and replies: `runs/solve-eval/llm/`.
+
+| task | reward | fail_to_pass passed | regressions | agent turns | patch lines | cost |
+|---|---|---|---|---|---|---|
+| `option-exclusive-with` | 1.0 | 21/21 | 0 | 8 | 116 | $0.17 |
+| `group-command-sections` | 1.0 | 13/13 | 0 | 7 | 52 | $0.13 |
+| `command-aliases` | 1.0 | 13/13 | 0 | 10 | 181 | $0.21 |
+| `default-map-key-normalization` | 1.0 | 30/30 | 0 | 7 | 130 | $0.13 |
+| `prompt-max-attempts` | 1.0 | 15/15 | 0 | 9 | 137 | $0.17 |
+| `bytesize-param-type` | 1.0 | 93/93 | 0 | 9 | 151 | $0.18 |
+| `result-check-exit-code` | 1.0 | 15/15 | 0 | 6 | 77 | $0.10 |
+
+What this shows: every instruction is complete enough to solve the task without the reference patch or the hidden tests, which confirms the fairness review empirically. What it also shows: at this size (roughly 50 to 180 changed lines, one to three files) the tasks are not hard for a current frontier agent. See "Known limitations" in docs/TECHNICAL.md.
 
 ## 5. Results (reference run `dev1`)
 

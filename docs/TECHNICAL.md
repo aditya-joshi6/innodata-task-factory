@@ -133,6 +133,7 @@ Result: 7 tasks were built and validated. The primary five are build-order items
 | Crash → null reward | `templates/grade.py` | If pytest produces no results file, no reward is written, so Harbor reports null (the spec's "environmental crash") instead of 0.0 |
 | harbor lint | `harbor_check.lint` | Output stored in `validation.json` |
 | Upstream test restore | `templates/test.sh` | Solver edits to existing tests have no effect |
+| Solve test | `scripts/solve_eval.py` | A different model solves 7/7 tasks from `instruction.md` alone: the instructions are sufficient |
 | Integrity check | `scripts/integrity_check.py` | Planted conftest, edited conftest and moved-tag cheats score 0.0; two of them scored 1.0 before hardening |
 | Docker-out-of-Docker run | `sandbox._docker` | Verification works inside a container using the host Docker socket (`docker cp`, no bind mounts) |
 | Shallow image, no remote | `templates/Dockerfile` | No future upstream history visible to the solver |
@@ -165,6 +166,7 @@ A second run from scratch with one command (`python3 -m factory all --run dev2 -
 
 ## 10. Known limitations
 
+- **Difficulty.** A fresh `claude-sonnet-5-5` agent given only `instruction.md` solved all 7 submitted tasks (reward 1.0 each, `docs/solve_eval.json`). The instructions are complete, but the tasks are not hard for a current frontier agent. The proposer is asked for 40 to 250 lines touching 1 to 3 files; harder tasks would need a higher size target, features that cut across several modules, and a difficulty gate that rejects tasks a reference solver passes on the first try. This is the main next step.
 - **Mutation threshold does not reject tasks.** Below 0.6 the pipeline asks for stronger tests once. If the score stays low, the task is still packaged with its score recorded in `task.toml` and `REPORT.md`. In `dev1` every task scored 0.75 or higher, so this path did not trigger.
 - **Fairness review does not reject tasks.** If gaps remain after 2 revise rounds, the task is packaged and `README.md` says "gaps remain". In `dev1` all 7 instructions passed review.
 - **Surviving mutants.** 7 mutants survived across the 7 tasks, mostly `return None` and statement deletions (listed in REPORT.md). Some may be behaviour-equivalent; we did not classify them by hand.

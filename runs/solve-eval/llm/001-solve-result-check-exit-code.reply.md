@@ -1,0 +1,3 @@
+I added `Result.check(exit_code=0)` in `src/click/testing.py`. It returns `self` when the exit code matches. On a mismatch it raises a plain `AssertionError` with the output and, where the spec calls for it, the traceback. I ran only `tests/test_testing.py` (44 passed, 1 skipped). I didn't run the full suite or write a new test for `check()`, so the failure messages are untested.
+It uses an explicit `raise`, not `assert`, so it still fires under `python -O`.
+I also added the changelog entry under a new "Version 8.6.0 / Unreleased" heading in `CHANGES.md`, and a short example in `docs/testing.md`.

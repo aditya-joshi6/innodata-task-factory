@@ -1,0 +1,23 @@
+[23:00:59] llm[solve-group-command-sections] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-prompt-max-attempts] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-default-map-key-normalization] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-bytesize-param-type] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-option-exclusive-with] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-command-aliases] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:00:59] llm[solve-result-check-exit-code] model=claude-sonnet-5-5 tools=yes auth=claude login
+[23:01:13] llm[solve-result-check-exit-code] done in 14s cost=$0.10
+[23:01:16] solve result-check-exit-code           reward=1.0 f2p=15/15 p2p_failed=0 cost=$0.10
+[23:01:27] llm[solve-default-map-key-normalization] done in 28s cost=$0.13
+[23:01:27] llm[solve-group-command-sections] done in 28s cost=$0.13
+[23:01:30] solve default-map-key-normalization    reward=1.0 f2p=30/30 p2p_failed=0 cost=$0.13
+[23:01:30] solve group-command-sections           reward=1.0 f2p=13/13 p2p_failed=0 cost=$0.13
+[23:01:32] llm[solve-prompt-max-attempts] done in 34s cost=$0.17
+[23:01:35] solve prompt-max-attempts              reward=1.0 f2p=15/15 p2p_failed=0 cost=$0.17
+[23:01:37] llm[solve-option-exclusive-with] done in 38s cost=$0.17
+[23:01:40] solve option-exclusive-with            reward=1.0 f2p=21/21 p2p_failed=0 cost=$0.17
+[23:01:42] llm[solve-bytesize-param-type] done in 43s cost=$0.18
+[23:01:45] solve bytesize-param-type              reward=1.0 f2p=93/93 p2p_failed=0 cost=$0.18
+[23:01:48] llm[solve-command-aliases] done in 49s cost=$0.21
+[23:01:50] solve command-aliases                  reward=1.0 f2p=13/13 p2p_failed=0 cost=$0.21
+[23:01:50] solved 7/7 fully; mean reward 1.000; cost $1.09
+exit=0

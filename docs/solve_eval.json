@@ -1,0 +1,114 @@
+{
+  "model": "claude-sonnet-5-5",
+  "tasks": 7,
+  "fully_solved": 7,
+  "mean_reward": 1.0,
+  "cost_usd": 1.09,
+  "results": [
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 93,
+        "passed": 93,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "bytesize-param-type",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.17872640000000004,
+      "turns": 9,
+      "patch_lines": 151
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 13,
+        "passed": 13,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "command-aliases",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.210781,
+      "turns": 10,
+      "patch_lines": 181
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 30,
+        "passed": 30,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "default-map-key-normalization",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1301911,
+      "turns": 7,
+      "patch_lines": 130
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 13,
+        "passed": 13,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "group-command-sections",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.13190410000000002,
+      "turns": 7,
+      "patch_lines": 52
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 21,
+        "passed": 21,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "option-exclusive-with",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1677758,
+      "turns": 8,
+      "patch_lines": 116
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 15,
+        "passed": 15,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "prompt-max-attempts",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1674863,
+      "turns": 9,
+      "patch_lines": 137
+    },
+    {
+      "reward": 1.0,
+      "apply_failed": false,
+      "f2p": {
+        "total": 15,
+        "passed": 15,
+        "failing": []
+      },
+      "p2p_failed": 0,
+      "task": "result-check-exit-code",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1043208,
+      "turns": 6,
+      "patch_lines": 77
+    }
+  ]
+}

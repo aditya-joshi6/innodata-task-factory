@@ -1,0 +1,5 @@
+`Command(section=...)` now works, and `Group.format_commands` lists subcommands under one heading per section. Tests pass (2405 passed, 25 skipped, 1 xfailed). I excluded `tests/test_deprecations.py`, which fails at collection with `PackageNotFoundError: No package metadata was found for click`, so I didn't check whether it passes. I also ran a small group with `section="M"` and `section=""` commands. It printed `Commands:`, then `M:`, then `:`, as the spec requires.
+
+- **`src/click/core.py`:** `Command.__init__` takes `section: str | None = None` and stores it as `self.section`. `to_info_dict` is unchanged.
+- **Grouping:** the default `Commands` heading comes first, then custom headings in order of first appearance. Only the default heading goes through gettext. The `get_short_help_str` limit is still computed once from all visible commands.
+- **Decorators and `CommandCollection`:** I made no changes to `decorators.py`, `Group.command`/`Group.group`, or `CommandCollection`. I didn't check that the decorator path forwards `section`, and I didn't test `CommandCollection`.

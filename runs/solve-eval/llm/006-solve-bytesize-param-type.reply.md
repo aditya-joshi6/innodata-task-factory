@@ -1,0 +1,3 @@
+I added `click.ByteSize(binary=False)` in `src/click/types.py` and exported it from `click`. It parses sizes with exact integer arithmetic and fails with the specified message on invalid input. I also added entries to `docs/api.md`, `docs/parameter-types.md` and `CHANGES.md` (under a new "Unreleased" heading).
+A check script confirmed the spec's examples, including the exact large-number cases, and that `to_info_dict()` returns `binary`, `param_type` and `name`. I didn't run an end-to-end CLI check of the `Error: Invalid value for '--limit'` line.
+The suite passes with 2405 tests when `tests/test_deprecations.py` is excluded. That file fails to collect because click has no installed package metadata in this environment, which my change doesn't affect.

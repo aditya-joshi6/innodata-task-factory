@@ -1,0 +1,5 @@
+I added `Context(normalize_default_map_keys=...)`, and your example now prints `True`. The suite gives 2405 passed with `tests/test_deprecations.py` ignored. That file fails to import because click's package metadata isn't installed in this environment, so I didn't run it. I didn't write new tests for the setting.
+
+- **Code:** the changes are in `src/click/core.py`. They cover the parameter and subcommand lookup rules, inheritance from the parent context, and the `Context` docstring. Lookup goes through one helper, so `default_map` values found by a normalized key go through the same parameter processing as exact keys.
+- **Changelog:** I added a "Version 8.6.0 / Unreleased" entry at the top of `CHANGES.md`, and the docstring says `versionchanged:: 8.6`. Both version numbers are my guess, so change them if the next release is numbered differently.
+- **Edge case:** if an exact key is present but holds the internal unset marker, the lookup returns `None` and doesn't fall back to the dashed spelling.
