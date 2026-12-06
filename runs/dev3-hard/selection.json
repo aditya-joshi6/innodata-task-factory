@@ -1,0 +1,14 @@
+[
+  "option-conflicts-and-requires",
+  "help-sections",
+  "envvar-file-indirection",
+  "runner-record-invocations",
+  "prompt-max-attempts",
+  "completion-suggest-options",
+  "key-value-type",
+  "command-aliases",
+  "choice-descriptions",
+  "option-delimiter",
+  "group-default-command",
+  "parameter-origin"
+]

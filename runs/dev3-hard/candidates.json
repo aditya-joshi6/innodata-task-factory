@@ -1,0 +1,580 @@
+[
+  {
+    "id": "option-conflicts-and-requires",
+    "title": "Declare conflicting and dependent options with `conflicts_with` and `requires`",
+    "category": "option-semantics",
+    "summary": "CLI authors repeatedly hand-write checks such as '--json cannot be used with --yaml' or '--user requires --password'. Options gain declarative `conflicts_with` and `requires` settings that are enforced after parsing, shown in help, and taken into account when prompting.",
+    "rules": [
+      "`Option` accepts `conflicts_with` and `requires`, each a parameter name (str), a sequence of parameter names, or None (default). Names are Python parameter names such as 'as_json', not option strings. Both are stored as tuples on the attributes of the same name; None becomes ().",
+      "An option listing its own name in either setting raises ValueError at construction: \"Option 'x' cannot reference itself in 'conflicts_with'.\" (or 'requires'), where x is the parameter name.",
+      "A parameter is 'supplied' when its ParameterSource is COMMANDLINE, ENVIRONMENT or PROMPT. DEFAULT and DEFAULT_MAP values never count as supplied. A supplied falsy value, such as a flag set to false through its environment variable, still counts.",
+      "Referenced names may belong to options or arguments of the same command. An unknown name raises ValueError when the command parses arguments, before any parameter is processed: \"Option 'x' references unknown parameter 'y' in 'requires'.\" (or 'conflicts_with'). This check is skipped with resilient_parsing.",
+      "Constraints are checked once all parameters have been processed, so conversion errors, missing required parameters and eager options such as --help take effect first. Constraints are not checked with resilient_parsing.",
+      "Conflicts are enforced symmetrically even if only one option declares them. If both parameters are supplied, UsageError (exit code 2) is raised with the message \"Option '--json' cannot be used with '--yaml'.\", naming the declaring option first.",
+      "If an option is supplied and some of its `requires` parameters are not, UsageError is raised with the message \"Option '--user' requires '--password'.\". Several missing parameters are listed in declared order, each quoted, separated by ', '. `requires` is not symmetric.",
+      "In messages an option is represented by the longest string in its `opts` (the first one on a tie), and an argument by its metavar if set, otherwise its upper-cased name.",
+      "Only the first violation is reported: options are checked in the command's parameter declaration order, and for each option `conflicts_with` is checked before `requires`, with names in declared order.",
+      "An option with `prompt` does not prompt if a parameter it conflicts with, in either direction of declaration, has the source COMMANDLINE. It then takes its normal default with source DEFAULT.",
+      "The declaring option's help extras end with 'conflicts with: --yaml' and then 'requires: --password', after all existing extras and using the existing '; ' separator inside the brackets. Several names are joined by ', '. The non-declaring option's help is unchanged.",
+      "`Option.to_info_dict()` includes the keys 'conflicts_with' and 'requires' only when they are non-empty."
+    ],
+    "public_api": [
+      "Option(..., conflicts_with: str | Sequence[str] | None = None, requires: str | Sequence[str] | None = None)",
+      "Option.conflicts_with: tuple[str, ...]",
+      "Option.requires: tuple[str, ...]"
+    ],
+    "symbols": [
+      "conflicts_with",
+      "requires"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/types.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "Passing --json and --yaml fails with exit code 2 and the exact message, in either command-line order",
+      "A conflict declared on one option is enforced when one value comes from an environment variable",
+      "Values from default_map or default never trigger a conflict or satisfy a requirement",
+      "requires with two missing parameters lists both in declared order, including an argument's metavar",
+      "An option with prompt is not prompted when a conflicting option is on the command line",
+      "A missing required option is reported before a conflict, and --help works when conflicting options are also passed",
+      "An unknown referenced name raises ValueError at parse time, and a self reference raises at construction",
+      "Help output shows 'conflicts with' and 'requires' after the default and required extras",
+      "to_info_dict omits the keys when unset and includes them when set"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "option-delimiter",
+    "title": "Split delimited values of a multiple option with `delimiter`",
+    "category": "option-semantics",
+    "summary": "Many CLIs accept both `--tag a --tag b` and `--tag a,b`, which Click authors currently emulate with callbacks that break type conversion, environment variables and completion. `Option(multiple=True, delimiter=',')` splits each raw value before conversion, consistently across all value sources.",
+    "rules": [
+      "`Option` accepts `delimiter: str | None = None`. None keeps all current behaviour.",
+      "A delimiter must be exactly one character and must not be whitespace or a backslash; otherwise ValueError is raised at construction: \"'delimiter' must be a single character other than whitespace or a backslash.\"",
+      "A delimiter without multiple=True, or with nargs other than 1, raises ValueError at construction: \"'delimiter' requires 'multiple=True' and 'nargs=1'.\"",
+      "Each command-line occurrence is split and the items are concatenated in order: `--tag a,b --tag c` gives ('a', 'b', 'c'). Each item is then converted by the option's type.",
+      "Surrounding whitespace is stripped from every item. A backslash directly before the delimiter produces a literal delimiter and does not split: 'a\\\\,b,c' as a Python literal gives ('a,b', 'c'). Every other backslash is kept unchanged.",
+      "A raw value that is empty or only whitespace contributes no items. `--tag ''` alone gives () with source COMMANDLINE; if the option is required this is reported as the usual missing option error.",
+      "Any other raw value containing an empty item after stripping, such as 'a,,b' or 'a,', raises BadParameter with the message \"Empty item in delimited value 'a,,b'.\", where the raw value is shown with repr().",
+      "An environment variable value is split with the delimiter rules instead of the type's `split_envvar_value`. This applies to both explicit envvar and auto_envvar_prefix names.",
+      "A default_map value that is a string is split with the same rules. Items of a list or tuple from default_map, and items of the `default` argument, are used as they are and never split.",
+      "A value entered at the option's prompt is split with the same rules, and an invalid item makes the prompt show the error and ask again.",
+      "When `metavar` is not given, the help metavar is the type's usual metavar followed by '[,...]' using the actual delimiter, for example 'TEXT[,...]' or '[a|b][;...]'. An explicit metavar is not changed.",
+      "Shell completion completes only the text after the last unescaped delimiter. Each candidate value is prefixed with the untouched text up to and including that delimiter: for Choice(['red', 'green']), 'red,g' yields 'red,green'. Candidate type and help are preserved.",
+      "`Option.to_info_dict()` includes 'delimiter' only when it is not None."
+    ],
+    "public_api": [
+      "Option(..., delimiter: str | None = None)",
+      "Option.delimiter: str | None"
+    ],
+    "symbols": [
+      "delimiter"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/shell_completion.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "Mixed repeated and delimited occurrences are flattened in order and converted with type=int",
+      "An escaped delimiter is preserved and other backslashes are untouched",
+      "Empty items raise the exact error, while an entirely empty value gives an empty tuple",
+      "A required option given only an empty value reports a missing option",
+      "Environment variables are split by the delimiter and not by whitespace",
+      "A default_map string is split, but items in a default_map list and in default are not",
+      "Prompt input is split and asks again after an invalid item",
+      "The help metavar shows the suffix for TEXT and Choice but not for an explicit metavar",
+      "Completion of 'red,g' returns 'red,green' with a Choice type",
+      "Invalid delimiter values and missing multiple=True raise ValueError"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "key-value-type",
+    "title": "Add a `KeyValue` parameter type that collects KEY=VALUE pairs into a dict",
+    "category": "param-type",
+    "summary": "Options such as `--set key=value` or `--label env=prod` are common, but Click has no type for them, so authors parse strings by hand and lose good errors. A new `KeyValue` type converts typed pairs, and parameters that take many values receive a dict with a configurable duplicate policy.",
+    "rules": [
+      "`KeyValue(key_type=str, value_type=str, separator='=', duplicates='error')` is exported as `click.KeyValue`. `key_type` and `value_type` accept anything `convert_type` accepts. The type's `name` is 'key_value'.",
+      "An empty separator raises ValueError \"'separator' must not be empty.\". A `duplicates` value other than 'error', 'first' or 'last' raises ValueError \"'duplicates' must be 'error', 'first', or 'last'.\".",
+      "A string is split at the first occurrence of the separator, without stripping whitespace: 'a=b=c' gives key 'a' and value 'b=c'. An empty value ('a=') is allowed and is passed to value_type as ''.",
+      "A string without the separator fails with \"'foo' is not a valid key-value pair; expected KEY=VALUE.\", where the value is shown with repr() and the last part is the type's default metavar.",
+      "A string with an empty key fails with \"'=foo' has an empty key.\", where the value is shown with repr().",
+      "If the key fails conversion, the key type's message is reported unchanged. If the value fails conversion, the message is \"Key 'a': \" followed by the value type's message, for example \"Key 'a': 'x' is not a valid integer.\". The raw key is shown with repr().",
+      "A tuple or list of length 2 passed to convert() is treated as an already split pair, and both members are converted by their types.",
+      "The default metavar is 'KEY' + separator + 'VALUE', for example 'KEY=VALUE' or 'KEY:VALUE'. An explicit metavar on the parameter wins in help but does not change the error message.",
+      "A parameter taking one pair (multiple=False, nargs=1) receives a (key, value) tuple.",
+      "An option with multiple=True and nargs=1, or an argument with nargs=-1, receives a dict in order of first key appearance. Callbacks also receive the dict. If no pairs are given and there is no default, the value is {}. Any other combination of nargs and multiple keeps Click's normal tuple structure.",
+      "For dict-collecting parameters, duplicates are detected on converted keys. 'error' fails with \"Duplicate key 'a'.\" (repr of the converted key), 'first' keeps the first value, and 'last' keeps the last value without moving the key's position.",
+      "For dict-collecting parameters, `default` and default_map values may be a mapping or an iterable of pairs or strings; all entries are converted. Environment variables use the type's normal whitespace splitting: 'a=1 b=2' gives two pairs.",
+      "A required dict-collecting parameter whose collected value is empty raises the usual MissingParameter error.",
+      "With show_default=True, pairs are rendered as key + separator + value and joined by ', ', for example '[default: a=1, b=2]'. A single pair default is rendered as 'a=1'.",
+      "`to_info_dict()` adds 'key_type' and 'value_type' (their info dicts), 'separator' and 'duplicates'."
+    ],
+    "public_api": [
+      "click.KeyValue(key_type: ParamType | Any = str, value_type: ParamType | Any = str, separator: str = '=', duplicates: Literal['error', 'first', 'last'] = 'error')"
+    ],
+    "symbols": [
+      "KeyValue",
+      "key_type",
+      "value_type",
+      "duplicates"
+    ],
+    "files": [
+      "src/click/types.py",
+      "src/click/core.py",
+      "src/click/__init__.py"
+    ],
+    "test_plan": [
+      "A multiple option with value_type=int produces an ordered dict of ints",
+      "A single option produces a tuple, and an nargs=-1 argument produces a dict",
+      "Missing separator, empty key and value conversion failures give the exact messages",
+      "Each duplicates policy is checked with keys that only become equal after conversion by key_type=int",
+      "The default given as a dict and default_map given as a dict are both converted",
+      "An environment variable with two pairs is collected into a dict",
+      "A required option with no pairs raises a missing option error, and an optional one gives {}",
+      "Help shows the metavar with a custom separator and renders dict and single-pair defaults",
+      "Invalid constructor arguments raise ValueError"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "help-sections",
+    "title": "Organise options and subcommands into named help sections",
+    "category": "help-and-usage",
+    "summary": "Large CLIs need help pages with headings such as 'Output options' or 'Cluster commands', which currently requires overriding several formatting methods. Options and commands gain a `help_section`, and commands and groups can fix the order of their sections.",
+    "rules": [
+      "`Option` and `Command` accept `help_section: str | None = None`. None means the existing default section: 'Options' for options and 'Commands' for subcommands.",
+      "An empty or whitespace-only `help_section` raises ValueError at construction: \"'help_section' must not be empty.\"",
+      "Options without a section are rendered under 'Options' first, followed by one section per distinct name. The name is used verbatim as the heading, so help shows 'Output options:'.",
+      "`help_section='Options'` on an option is equivalent to None, and `help_section='Commands'` on a command is equivalent to None. Section names are otherwise compared exactly, including case.",
+      "Without an explicit order, option sections appear in the order in which their first visible option is declared. Options within a section keep their declaration order.",
+      "`Command(option_sections=[...])` gives an explicit order for named option sections. Listed sections come first in the given order, and unlisted sections follow in their default order. The default section name may be included to move it; if it is not included it stays first.",
+      "Subcommands follow the same rules under 'Commands'. Subcommands within a section, and the default order of sections, follow `list_commands()`. `Group(command_sections=[...])` gives an explicit order with the same semantics as `option_sections`.",
+      "Names listed in `option_sections` or `command_sections` that have no visible entries are silently ignored. Duplicate names in either list raise ValueError: \"Duplicate section 'X' in 'option_sections'.\" (or 'command_sections').",
+      "Hidden options and hidden commands are not rendered, and a section whose entries are all hidden is omitted along with its heading.",
+      "The automatic --help option stays in 'Options'. `help_option(help_section='Other')` and the other option decorators pass the setting through, so their options can be moved.",
+      "All option sections are rendered before all command sections, and the 'Positional arguments' section keeps its current position. Column widths are calculated separately for each section.",
+      "The short help truncation limit for subcommands is calculated from the longest visible subcommand name of the whole group, so moving a command to another section does not change its truncated text.",
+      "A command in a CommandCollection uses its own `help_section`, and the `command_sections` of the collection apply, not those of its sources.",
+      "`to_info_dict()` of options and commands includes 'help_section' only when it is not None. `option_sections` and `command_sections` are not included."
+    ],
+    "public_api": [
+      "Option(..., help_section: str | None = None)",
+      "Command(..., help_section: str | None = None, option_sections: Sequence[str] | None = None)",
+      "Group(..., command_sections: Sequence[str] | None = None)"
+    ],
+    "symbols": [
+      "help_section",
+      "option_sections",
+      "command_sections"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "Options in two named sections render after 'Options' in first-declaration order",
+      "option_sections reorders named sections and can place 'Options' last",
+      "A section containing only hidden options is omitted",
+      "Subcommands are grouped in list_commands order and command_sections overrides the section order",
+      "help_section='Options' and help_section='Commands' merge into the default sections",
+      "Moving the help option with help_option(help_section=...) works",
+      "CommandCollection groups commands from several sources by section",
+      "Empty section names and duplicate order entries raise ValueError",
+      "Commands without any sections produce exactly the previous help output"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "choice-descriptions",
+    "title": "Describe individual `Choice` values in help, prompts and completion",
+    "category": "help-and-usage",
+    "summary": "A metavar such as `[fast|safe|paranoid]` does not tell users what each value means, so authors cram explanations into the option help. `Choice` accepts per-value descriptions that are rendered in a dedicated help section, listed before prompts, and passed to shell completion.",
+    "rules": [
+      "`Choice` accepts `descriptions: Mapping[Any, str] | None = None`, keyed by the original choice objects (strings, enum members or other values). It is stored as a dict on `Choice.descriptions`; None becomes {}.",
+      "Keys that are not in `choices` raise ValueError at construction: \"'descriptions' contains unknown choices: 'x', 'y'.\", where keys are shown with repr() in mapping order.",
+      "Descriptions may cover only some choices. If the mapping is empty, every output is identical to current behaviour.",
+      "For every visible parameter whose type is a Choice with descriptions, command help contains a section after all option sections and before the subcommand list and epilog. Sections follow parameter declaration order.",
+      "The section heading is 'Values for --mode', using the longest string in the option's `opts` (the first one on a tie). For an argument it is 'Values for MODE', using its explicit metavar if set and otherwise its upper-cased name.",
+      "The section is a definition list of all choices in their original order. The left column is the same normalised text that the metavar shows, and the right column is the description, or empty if there is none.",
+      "Hidden options and options with show_choices=False get no section. Choices nested in a Tuple type get no section.",
+      "`prompt()` with such a type and show_choices=True writes one line per choice before the first prompt: two spaces, the normalised choice left-justified to the longest normalised choice, two spaces, and the description. Trailing whitespace is removed. The existing '(a, b)' suffix in the prompt text is unchanged.",
+      "These lines are written once and are not repeated after invalid input or for the confirmation prompt. They go to stderr if err=True. With show_choices=False they are not written. Option prompts behave the same way using the option's show_choices.",
+      "`Choice.shell_complete` sets CompletionItem.help to the choice's description, or None if it has no description. This does not depend on show_choices.",
+      "Invalid choice and missing parameter messages are unchanged.",
+      "`Choice.to_info_dict()` includes 'descriptions' only when it is non-empty, as a dict of normalised choice text to description in choice order. Normalisation is done without a context."
+    ],
+    "public_api": [
+      "Choice(choices: Iterable[Any], case_sensitive: bool = True, descriptions: Mapping[Any, str] | None = None)",
+      "Choice.descriptions: dict[Any, str]"
+    ],
+    "symbols": [
+      "descriptions"
+    ],
+    "files": [
+      "src/click/types.py",
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "test_plan": [
+      "Option help includes the 'Values for --mode' section with all choices in order",
+      "Argument help uses the metavar or the upper-cased name in the heading",
+      "Enum choices and case_sensitive=False use the normalised text of the metavar",
+      "A partial mapping renders undescribed choices with an empty description",
+      "Hidden options and show_choices=False produce no section",
+      "prompt() lists descriptions once, even after an invalid answer",
+      "An option prompt with show_choices=False does not list descriptions",
+      "Completion items carry descriptions as help",
+      "Unknown keys raise ValueError with the exact text",
+      "In a group, the values section appears before the Commands section"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "command-aliases",
+    "title": "Give commands alternative names with `aliases`",
+    "category": "command-structure",
+    "summary": "Users expect shortcuts such as `rm` for `remove`, but registering a command twice duplicates it in help and splits its configuration between names. Commands can declare `aliases` that resolve to a single canonical command in lookup, help, suggestions and completion.",
+    "rules": [
+      "`Command` accepts `aliases: Sequence[str] | None = None`, stored as the tuple `Command.aliases`. It works through `@click.command`, `@click.group`, `@group.command` and `@group.group`.",
+      "Passing a plain string raises TypeError \"'aliases' must be a sequence of strings, not a string.\". A repeated alias raises ValueError \"Duplicate alias 'rm'.\".",
+      "`Group.get_command()` returns the command for its registered name or for any of its aliases. A registered name always wins over an alias. `list_commands()` and `Group.commands` contain only registered names.",
+      "The new method `Group.resolve_alias(ctx, name)` returns the registered name for an alias, `name` itself if it is a registered name, and None if it is neither.",
+      "`Group.add_command()` raises ValueError if an alias of the new command equals another registered name: \"Alias 'rm' of command 'remove' conflicts with command 'rm'.\".",
+      "`Group.add_command()` raises ValueError if an alias is already an alias of another registered command: \"Alias 'rm' of command 'remove' conflicts with an alias of command 'purge'.\".",
+      "`Group.add_command()` raises ValueError if the new registered name is an alias of another registered command: \"Command 'rm' conflicts with an alias of command 'remove'.\".",
+      "Registering a command under an already registered name replaces the old command as before, and the old command's aliases no longer resolve or cause conflicts. An alias equal to the command's own registered name is ignored.",
+      "When a command is invoked through an alias, `ctx.invoked_subcommand`, the subcommand's `info_name` and the usage line use the registered name. Therefore default_map sections and auto_envvar_prefix variables of the registered name apply. This also holds for chained groups.",
+      "If a token matches neither a name nor an alias, the context's token_normalize_func is applied and both lookups are repeated with the normalised token, names before aliases.",
+      "In `CommandCollection`, registered names of the collection and all of its sources are tried before any aliases. Aliases are then tried on the collection itself first and on the sources in order.",
+      "The parent's help shows aliases after the name in the left column in declared order: 'remove (rm, del)'. Help for a command without aliases is unchanged, and aliases of hidden commands are not shown.",
+      "Suggestions in the 'No such command' error consider aliases of visible commands as well as names, and suggest the alias itself if it is what matches.",
+      "When completing subcommand names, registered names are offered as before. An alias of a visible command is offered only if it starts with the incomplete text, the incomplete text is not empty, and the registered name does not start with the incomplete text. Such items have the command's short help and come after all registered names.",
+      "`Command.to_info_dict()` includes 'aliases' only when it is non-empty."
+    ],
+    "public_api": [
+      "Command(..., aliases: Sequence[str] | None = None)",
+      "Command.aliases: tuple[str, ...]",
+      "Group.resolve_alias(ctx: Context, name: str) -> str | None"
+    ],
+    "symbols": [
+      "aliases",
+      "resolve_alias"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/shell_completion.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "Invoking by alias runs the command, and invoked_subcommand and the usage line use the registered name",
+      "default_map and automatic environment variables apply when an alias is used",
+      "All three conflict types raise ValueError with the exact messages",
+      "Replacing a command releases its old aliases",
+      "Aliases work in chained groups and for nested groups",
+      "CommandCollection prefers a name in a later source over an alias in an earlier source",
+      "Group help shows 'remove (rm, del)' and list_commands omits aliases",
+      "token_normalize_func makes an upper-case alias resolve",
+      "Completion offers an alias only when the registered name does not match",
+      "A mistyped alias is suggested in the error message"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "group-default-command",
+    "title": "Let a group run a default subcommand with `default_command`",
+    "category": "command-structure",
+    "summary": "Tools often want `tool file.txt` to mean `tool run file.txt`, while keeping other subcommands available. `Group(default_command='run')` dispatches to the named subcommand if no subcommand is given, with clear rules for typos, help and completion.",
+    "rules": [
+      "`Group` accepts `default_command: str | None = None`, the name of a subcommand looked up with `get_command()` at invocation time, so the subcommand may be registered after the group is created.",
+      "Combining it with invoke_without_command=True raises ValueError \"'default_command' cannot be combined with 'invoke_without_command'.\". Combining it with chain=True raises ValueError \"'default_command' cannot be combined with 'chain'.\".",
+      "If `no_args_is_help` is not given, it defaults to False for a group with a default command. If it is explicitly True, calling the group with no arguments shows the group's help as usual.",
+      "If no arguments remain after the group's own options, the default command is invoked with an empty argument list.",
+      "If the first remaining argument resolves to a subcommand, including through token_normalize_func, that subcommand is invoked and the default command is not used.",
+      "If the first remaining argument does not resolve, the default command receives all remaining arguments, including the first one, provided that it can accept positional arguments. It can do so if it has at least one Argument parameter, is itself a Group, or has allow_extra_args enabled in its context_settings.",
+      "If the default command cannot accept positional arguments, the usual 'No such command' error with its suggestions is raised for the first remaining argument.",
+      "Options before the first positional argument belong to the group. An option unknown to the group is still an error, unless the group sets ignore_unknown_options or the arguments follow '--'. In those two cases option-like tokens are passed to the default command under the two preceding rules, except that an option-like first token is always forwarded, even if the default command accepts no positional arguments.",
+      "`ctx.invoked_subcommand` is the default command's name while the group callback runs, the subcommand's info_name is that name, and its default_map section and automatic environment variables apply. Result callbacks run as for an explicit call.",
+      "If the configured name does not resolve when it is needed, RuntimeError is raised: \"Default command 'run' does not exist in group 'cli'.\", using the group context's info_name. Group help does not raise in this case.",
+      "A default command that is itself a group with a default command is resolved by the same rules.",
+      "If subcommand_metavar is not given, the group's usage shows '[COMMAND] [ARGS]...' instead of 'COMMAND [ARGS]...'.",
+      "In the group's command list, the default command's short help ends with ' (default)', or is '(default)' if there is no short help. The suffix is added after truncation.",
+      "Shell completion uses the same dispatch for completed arguments: with `run` taking a Choice as its second argument, `cli file.txt <TAB>` completes that argument. While the first positional is still incomplete, only the group's normal candidates are offered.",
+      "`Group.to_info_dict()` includes 'default_command' only when it is not None."
+    ],
+    "public_api": [
+      "Group(..., default_command: str | None = None)",
+      "Group.default_command: str | None"
+    ],
+    "symbols": [
+      "default_command"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/shell_completion.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "No arguments runs the default command, and explicit no_args_is_help=True shows help instead",
+      "An unresolved first argument is forwarded to a default command with an argument",
+      "A typo raises 'No such command' when the default command takes no positional arguments",
+      "An explicit subcommand name takes priority over forwarding",
+      "Options after '--' are forwarded, and unknown group options fail otherwise",
+      "invoked_subcommand, default_map and the result callback behave as for an explicit call",
+      "Nested groups with default commands resolve recursively",
+      "Usage shows '[COMMAND]' and the command list marks the default, including for truncated help",
+      "Completion descends into the default command after a forwarded argument",
+      "Invalid combinations raise ValueError and a missing default raises RuntimeError"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "envvar-file-indirection",
+    "title": "Read environment variable values from files named by `*_FILE` variables",
+    "category": "context-and-defaults",
+    "summary": "Container platforms supply secrets as files and expect applications to honour variables such as `DB_PASSWORD_FILE`. A context setting makes every environment-backed parameter also look for a companion variable naming a file, and individual parameters can opt in or out.",
+    "rules": [
+      "`Context` accepts `envvar_file_suffix: str | None = None`, also usable through context_settings. If it is None, the value is inherited from the parent context. An empty string disables the feature for that context and its children.",
+      "`Parameter` accepts `envvar_file: bool | None = None`, available on options and arguments. None follows the context. False disables file lookup for the parameter. True enables it using the context's suffix, or '_FILE' if the context has no non-empty suffix.",
+      "When enabled, every environment variable name considered for a parameter, whether from `envvar` or generated from auto_envvar_prefix, has a companion name formed by appending the suffix.",
+      "For each name in the existing lookup order, the variable itself is checked first and its companion second. The first non-empty result is used. For envvar=['A', 'B'] the order is A, A_FILE, B, B_FILE, and then the automatic name and its companion.",
+      "If a variable has a non-empty value, its companion is ignored and the file is not opened. An empty variable or an empty companion variable is treated as unset.",
+      "The companion's value is a path, used as given and relative to the current directory. The file is read as UTF-8. One trailing newline ('\\n' or '\\r\\n') is removed and all other whitespace is kept.",
+      "If the file content is empty after removing the newline, the companion is treated as unset and the lookup continues.",
+      "If the file cannot be opened, read or decoded, BadParameter is raised for the parameter with the message \"Could not read file 'secret.txt' given by environment variable 'TOKEN_FILE'.\". The lookup does not continue with other names.",
+      "The content is processed exactly like an environment variable value: it is split for multiple or nargs parameters, interpreted for flags, and converted by the type. The parameter source is ENVIRONMENT.",
+      "The command line takes precedence, and no file is read for a parameter given on the command line. Files take precedence over default_map and defaults.",
+      "With resilient_parsing, companion variables are ignored and no file is read.",
+      "With show_envvar=True, help and option error hints list each name followed by its companion, for example '[env var: TOKEN, TOKEN_FILE]', if file lookup is enabled for the option in that context.",
+      "`Parameter.to_info_dict()` includes 'envvar_file' only when it is not None."
+    ],
+    "public_api": [
+      "Context(..., envvar_file_suffix: str | None = None)",
+      "Context.envvar_file_suffix: str | None",
+      "Parameter(..., envvar_file: bool | None = None)"
+    ],
+    "symbols": [
+      "envvar_file_suffix",
+      "envvar_file"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/decorators.py"
+    ],
+    "test_plan": [
+      "TOKEN_FILE supplies the value and the source is ENVIRONMENT",
+      "TOKEN wins over TOKEN_FILE even if the file does not exist",
+      "The lookup order for an envvar list with companions is respected, and empty files are skipped",
+      "Automatic prefixed names in a nested subcommand use the inherited suffix",
+      "envvar_file=True works without a context suffix, and envvar_file=False disables lookup",
+      "An empty suffix in a child context disables inheritance",
+      "Only one trailing newline is removed, and multiple=True splits the content",
+      "Missing and undecodable files raise the exact error, but not if the option is on the command line",
+      "Help with show_envvar lists the companion names",
+      "An argument with envvar reads its value from a file"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "parameter-origin",
+    "title": "Report exactly where a parameter value came from with `Context.get_parameter_origin`",
+    "category": "context-and-defaults",
+    "summary": "`get_parameter_source()` says that a value came from the environment or the default map, but not which variable or key, which makes configuration problems hard to diagnose. Contexts record a precise origin for each parameter and can optionally include it in invalid value errors.",
+    "rules": [
+      "`click.ParameterOrigin` is a frozen dataclass with the fields `source: ParameterSource` and `name: str | None = None`.",
+      "`Context.get_parameter_origin(name)` returns the origin of a parameter, or None if `get_parameter_source(name)` would return None. Its `source` always equals `get_parameter_source(name)`.",
+      "For an option with source COMMANDLINE, `name` is the declared option string matched by the last occurrence, without any attached value: '-p' for '-p80' and '--port' for '--port=80'. A flag's secondary name is reported as such, for example '--no-debug'.",
+      "If token_normalize_func changes the typed option, `name` is the normalised option string that matched. In a combined short option group such as '-abc', each option reports its own short name.",
+      "For an argument with source COMMANDLINE, `name` is None.",
+      "For source ENVIRONMENT, `name` is the environment variable that provided the value. For an `envvar` sequence this is the first non-empty variable, and for auto_envvar_prefix it is the generated name.",
+      "For source DEFAULT_MAP, `name` is a dotted path made of the info_name of every context below the root down to the current one, followed by the parameter name: 'port' on the root command and 'db.migrate.port' for nested commands.",
+      "For the sources DEFAULT and PROMPT, `name` is None.",
+      "If several options share one parameter name, the origin describes the option whose value is in ctx.params.",
+      "The origin is available to the parameter's type conversion and callback, not only after parsing.",
+      "`Context.set_parameter_source(name, source)` called by user code sets the origin to ParameterOrigin(source, None), discarding any previous name.",
+      "`Context` accepts `show_value_origin: bool | None = None`, also usable through context_settings. None inherits from the parent, and the root default is False.",
+      "With show_value_origin enabled, a BadParameter raised while converting or validating a value from the environment is formatted as \"Invalid value for '--port' (from environment variable 'APP_PORT'): \" followed by the message. For the default map the text in parentheses is \"from default map key 'serve.port'\".",
+      "The text in parentheses is not added for the sources COMMANDLINE, PROMPT and DEFAULT, for MissingParameter, or for a BadParameter that has an explicit param_hint or has no context or parameter. `BadParameter.message` itself is never changed; only `format_message()` is."
+    ],
+    "public_api": [
+      "click.ParameterOrigin(source: ParameterSource, name: str | None = None)",
+      "Context.get_parameter_origin(name: str) -> ParameterOrigin | None",
+      "Context(..., show_value_origin: bool | None = None)"
+    ],
+    "symbols": [
+      "ParameterOrigin",
+      "get_parameter_origin",
+      "show_value_origin"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/parser.py",
+      "src/click/exceptions.py",
+      "src/click/__init__.py"
+    ],
+    "test_plan": [
+      "Long, short, attached and combined short options report the matching option string",
+      "The last occurrence wins for repeated options, and '--no-debug' is reported for a secondary flag",
+      "An envvar list reports the variable that was used, and automatic names are reported in subcommands",
+      "Nested default_map values report a dotted path without the root name",
+      "Feature switches sharing one name report the winning option",
+      "Defaults, prompts and command-line arguments have name None, and unknown parameters return None",
+      "A callback can read the origin of its own parameter",
+      "set_parameter_source discards the recorded name",
+      "show_value_origin adds the text for environment and default map errors and is inherited by subcommands",
+      "Error messages are unchanged by default and for command-line values"
+    ],
+    "difficulty": "hard"
+  },
+  {
+    "id": "runner-record-invocations",
+    "title": "Record executed commands and their parameters with `CliRunner`",
+    "category": "testing-utilities",
+    "summary": "Tests of command trees often need to know which commands ran and with which converted parameters, so authors print values or patch callbacks. `CliRunner.invoke(record_invocations=True)` records every executed command callback on the result, including parameter sources and outcome.",
+    "rules": [
+      "`CliRunner` accepts `record_invocations: bool = False`. `CliRunner.invoke` accepts the keyword-only `record_invocations: bool | None = None`, where None uses the runner's setting. The argument is not forwarded to `main()`.",
+      "`Result.invocations` is a list of `click.testing.Invocation` objects in the order in which the callbacks started. It is [] if recording is disabled. Existing calls to the Result constructor without the new argument keep working and also give [].",
+      "`Invocation` has the attributes `command` (the Command object), `command_path` (the value of ctx.command_path), `params` (dict), `sources` (dict of parameter name to ParameterSource), `via` ('parse' or 'invoke'), `return_value` and `exception`.",
+      "A command whose callback is run by the normal parsing and invocation flow is recorded with via='parse'. `params` is a shallow copy of ctx.params taken just before the callback starts, so later changes to ctx.params are not visible. `sources` contains the source of every name in `params`.",
+      "Commands without a callback are not recorded. Group callbacks are recorded before their subcommands. In a chained group, each subcommand has its own record in execution order. Result callbacks are not recorded.",
+      "Calling `ctx.invoke(other_command, ...)` or `ctx.forward(other_command, ...)` records the other command with via='invoke'. `params` are the keyword arguments passed to its callback, including defaults that Click fills in, and `sources` is {}. Its `command_path` is that of the context created for the call.",
+      "Calling `ctx.invoke()` with a plain function is not recorded, and no command execution is recorded twice.",
+      "`return_value` is the value returned by the callback, or None if it did not return normally. `exception` is the exception object that left the callback, including `click.exceptions.Exit` and `click.Abort`, or None. Recording never changes exception propagation, exit codes or output.",
+      "If parsing a command fails, that command is not recorded, but records of parent groups whose callbacks already ran are kept. A command that only shows its help or version through an eager option is not recorded.",
+      "Recording is local to one `invoke()` call. If a callback itself uses a CliRunner, the inner commands are recorded only on the inner result, if recording is enabled there, and never on the outer result.",
+      "`Result.get_invocation(command_path)` returns the last record with exactly that command path. If there is none it raises LookupError with the message \"No recorded invocation of 'cli run'.\"."
+    ],
+    "public_api": [
+      "CliRunner(..., record_invocations: bool = False)",
+      "CliRunner.invoke(..., *, record_invocations: bool | None = None, **extra)",
+      "click.testing.Invocation",
+      "Result.invocations: list[Invocation]",
+      "Result.get_invocation(command_path: str) -> Invocation"
+    ],
+    "symbols": [
+      "record_invocations",
+      "Invocation",
+      "get_invocation"
+    ],
+    "files": [
+      "src/click/testing.py",
+      "src/click/core.py",
+      "src/click/globals.py"
+    ],
+    "test_plan": [
+      "A single command records converted params, sources and the return value",
+      "A nested group records the group callback before the subcommand with correct command paths",
+      "Chained subcommands are recorded in order and the result callback is not",
+      "ctx.invoke and ctx.forward record the target command with via='invoke' and filled defaults",
+      "A callback raising an exception, calling ctx.exit(3) or ctx.abort() stores the exception and keeps the normal exit code",
+      "A subcommand usage error keeps only the parent record",
+      "Recording is off by default, and invoke() overrides the runner setting in both directions",
+      "A nested CliRunner call does not leak records into the outer result",
+      "get_invocation returns the last match and raises LookupError with the exact text"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "prompt-max-attempts",
+    "title": "Limit how often prompts ask again with `max_attempts`",
+    "category": "terminal-ui",
+    "summary": "`prompt()` and `confirm()` ask forever until they receive valid input, which is unsuitable for password entry and for scripts with piped answers. A limit can be set per call, per option or for a whole application, and reaching it raises a dedicated exception.",
+    "rules": [
+      "`prompt()` and `confirm()` accept `max_attempts: int | None = None`. A positive number is the limit, 0 means unlimited, and None uses the current context's `prompt_max_attempts`, or unlimited if there is no context or no setting.",
+      "`Context` accepts `prompt_max_attempts: int | None = None`, also usable through context_settings. None inherits from the parent context, and 0 overrides an inherited limit with unlimited.",
+      "`Option` accepts `prompt_max_attempts: int | None = None`, which applies to its prompt, including the confirm prompt of boolean flags. None uses the setting of the context that is processing the option, even if another context is current. `password_option` and `confirmation_option` pass it through.",
+      "A negative number raises ValueError \"'max_attempts' must be 0 or greater.\" in prompt() and confirm(), and \"'prompt_max_attempts' must be 0 or greater.\" in the Context and Option constructors.",
+      "In prompt(), each of these is one failed attempt: an empty answer if there is no default, an answer rejected by the type or value_proc, and a confirmation that does not match.",
+      "If the confirmation answer is empty while the first value is not, this is also one failed attempt, and only the confirmation prompt is asked again if attempts remain.",
+      "In confirm(), each unrecognised answer is a failed attempt. An empty answer is a failed attempt only if default=None.",
+      "All failures within one call share one counter. Existing error lines such as 'Error: invalid input' are still written for every failed attempt, including the last one.",
+      "When the number of failed attempts reaches the limit, `click.PromptAttemptsExceeded` is raised immediately and no further prompt is written.",
+      "`PromptAttemptsExceeded(attempts)` is a subclass of ClickException with the attribute `attempts`, exit code 1, and the message \"No valid input after 3 attempts.\", or \"No valid input after 1 attempt.\" if attempts is 1.",
+      "End of input and keyboard interrupts still raise Abort, even if attempts remain. confirm(abort=True) still raises Abort for a negative answer, and that answer is not a failed attempt.",
+      "An option's prompt that exceeds its limit ends a standalone command with 'Error: No valid input after N attempts.' on stderr and exit code 1. No usage text is shown.",
+      "`Option.to_info_dict()` is unchanged."
+    ],
+    "public_api": [
+      "prompt(..., max_attempts: int | None = None)",
+      "confirm(..., max_attempts: int | None = None)",
+      "Option(..., prompt_max_attempts: int | None = None)",
+      "Context(..., prompt_max_attempts: int | None = None)",
+      "click.PromptAttemptsExceeded(attempts: int)"
+    ],
+    "symbols": [
+      "max_attempts",
+      "prompt_max_attempts",
+      "PromptAttemptsExceeded"
+    ],
+    "files": [
+      "src/click/termui.py",
+      "src/click/core.py",
+      "src/click/exceptions.py",
+      "src/click/__init__.py"
+    ],
+    "test_plan": [
+      "prompt(type=int, max_attempts=2) fails after two invalid answers and succeeds if the second is valid",
+      "Empty answers without a default count, and empty answers with a default succeed",
+      "A confirmation mismatch and a conversion failure share one counter",
+      "An empty confirmation answer counts and asks only for the confirmation again",
+      "confirm(default=None, max_attempts=2) counts empty and invalid answers",
+      "Option, context and inherited context limits follow the precedence rules, and 0 removes an inherited limit",
+      "A boolean flag prompt respects prompt_max_attempts",
+      "A standalone command exits with code 1 and the exact message, without usage text",
+      "End of input before the limit still aborts",
+      "Negative limits raise ValueError and the singular message is used for one attempt"
+    ],
+    "difficulty": "medium"
+  },
+  {
+    "id": "completion-suggest-options",
+    "title": "Suggest option names on empty completion with `suggest_options`",
+    "category": "shell-completion",
+    "summary": "Pressing TAB after a space only offers subcommands or argument values, so users do not discover options, not even required ones, until they type a dash. A context setting adds missing required options, or all available options, to the candidates for an empty word.",
+    "rules": [
+      "`Context` accepts `suggest_options: str | None = None`, also usable through context_settings, with the values 'never', 'required' and 'all'. None inherits from the parent context, and the root default is 'never', which keeps current behaviour.",
+      "Any other value raises ValueError \"'suggest_options' must be 'never', 'required', or 'all'.\" when the context is created.",
+      "The setting only has an effect if the incomplete word is the empty string. Completion of any non-empty word is unchanged.",
+      "Option suggestions are appended after the candidates that completion returns today, whether these are subcommands, argument values or file and directory items. They are also returned if there are no other candidates.",
+      "No options are suggested if the empty word is the value of an option that is waiting for one.",
+      "No options are suggested if '--' has already ended option parsing for the command being completed. A '--' that is consumed as an option's value does not end option parsing.",
+      "No options are suggested if the context has allow_interspersed_args=False and at least one of its arguments has the source COMMANDLINE.",
+      "Only options of the command being completed are suggested, in parameter declaration order. Options of parent commands are never suggested, including parents that are chained groups.",
+      "Hidden options are never suggested. An option with the source COMMANDLINE is not suggested again unless it has multiple=True or count=True.",
+      "With 'all', every primary and secondary name of each eligible option is suggested in declared order, primary names first. This includes the automatic help option, which comes last.",
+      "With 'required', only options that have required=True and no value yet are suggested. An option has a value if its source is COMMANDLINE, ENVIRONMENT or DEFAULT_MAP, or if it declares a default. This also applies to options with multiple=True.",
+      "With 'required', each option contributes one candidate: the longest string in its `opts`, or the first one on a tie.",
+      "Each suggestion is a CompletionItem with type 'plain' and the option's `help` as help. A suggestion whose value equals that of an earlier candidate is left out.",
+      "The new method `Command.get_option_suggestions(ctx)` returns the option suggestions for the context's `suggest_options` setting, applying the rules on eligibility, names and item contents. `ShellComplete.get_completions()` calls it and applies the rules on the empty word, pending option values, '--', interspersed arguments and duplicates. Subclasses may override the method."
+    ],
+    "public_api": [
+      "Context(..., suggest_options: Literal['never', 'required', 'all'] | None = None)",
+      "Context.suggest_options: str",
+      "Command.get_option_suggestions(ctx: Context) -> list[CompletionItem]"
+    ],
+    "symbols": [
+      "suggest_options",
+      "get_option_suggestions"
+    ],
+    "files": [
+      "src/click/core.py",
+      "src/click/shell_completion.py"
+    ],
+    "test_plan": [
+      "The default setting returns exactly the current candidates for an empty word",
+      "'required' adds only missing required options after the argument's Choice values",
+      "A required option satisfied by an environment variable, default_map or default is not suggested",
+      "'all' lists primary and secondary names with --help last, and omits hidden and used options",
+      "Options with multiple=True or count=True remain suggested with 'all' after use",
+      "Nothing is added while an option is waiting for its value or after '--'",
+      "allow_interspersed_args=False stops suggestions once an argument has been given",
+      "A subcommand inherits the setting and can override it with 'never'",
+      "A chained group does not suggest the parent's options while a subcommand is being completed",
+      "An invalid setting raises ValueError, and an overridden get_option_suggestions is used"
+    ],
+    "difficulty": "medium"
+  }
+]

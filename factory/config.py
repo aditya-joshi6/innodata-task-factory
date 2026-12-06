@@ -15,7 +15,7 @@ class Config:
 
     @classmethod
     def load(cls, path: Path | None = None) -> "Config":
-        path = path or ROOT / "factory.toml"
+        path = Path(path).resolve() if path else ROOT / "factory.toml"
         return cls(tomllib.loads(path.read_text()), path.parent)
 
     # repo

@@ -161,6 +161,7 @@ The guidelines ask for documented manual fixes. Generated task files are not edi
 | 6 | Pipeline used bind mounts | Would return empty test results when run inside a container on the host Docker socket | `docker cp` in and out of each container. Verified from inside a `docker:cli` container |
 | 7 | `grade.py` wrote 0.0 when pytest produced no results | Spec says a crash is a null reward | No results file → no reward file → Harbor null. Verified with a simulated crash; 7 tasks revalidated 7/7 |
 | 8 | With the hard difficulty profile, the proposer (no tools) wrote fake tool calls instead of JSON | `KeyError: 'id'`, run aborted (`runs/dev3-hard-failed-propose/`) | Proposer validates the reply shape and retries up to 2 more times with an explicit "no tools, JSON only" reminder |
+| 9 | `--config factory-hard.toml` (relative path) made the project root relative, so `git worktree add` failed for every idea | `runs/dev3-hard/all.log`: 0/5 built | `Config.load` resolves the config path. The hard-profile batch was not rerun before the deadline; difficulty remains the main open limitation |
 
 The REPORT.md "Failure cases" section is empty for `dev1` because every task passed verification on its first attempt. The four problems above were found by the pipeline's own checks (baseline, Docker verification, mutation results that looked too good) before the final run.
 

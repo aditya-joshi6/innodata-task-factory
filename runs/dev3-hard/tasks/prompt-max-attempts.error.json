@@ -1,0 +1,4 @@
+{
+  "id": "prompt-max-attempts",
+  "error": "[Errno 2] No such file or directory: PosixPath('work/attempts/prompt-max-attempts')"
+}

@@ -1,0 +1,4 @@
+{
+  "id": "envvar-file-indirection",
+  "error": "[Errno 2] No such file or directory: PosixPath('work/attempts/envvar-file-indirection')"
+}

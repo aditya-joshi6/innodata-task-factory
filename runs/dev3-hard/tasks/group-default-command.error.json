@@ -1,0 +1,4 @@
+{
+  "id": "group-default-command",
+  "error": "[Errno 2] No such file or directory: PosixPath('work/attempts/group-default-command')"
+}
