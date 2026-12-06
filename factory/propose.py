@@ -76,8 +76,22 @@ def propose(cfg: Config, llm: LLM, n: int) -> list[dict]:
         categories="\n".join(f"- {k}: {v}" for k, v in CATEGORIES.items()),
         repo_map=repo.repo_map(cfg), changelog=repo.changelog_head(cfg),
         upstream=repo.upstream_changes(cfg) or "(none)")
-    reply = llm.ask(prompt, cfg.llm["propose_model"], "propose", cwd=cfg.clone_dir)
-    ideas = extract_json(reply)
+    required = {"id", "title", "category", "summary", "rules"}
+    ideas = []
+    for attempt in range(3):
+        reply = llm.ask(prompt, cfg.llm["propose_model"], "propose", cwd=cfg.clone_dir)
+        try:
+            parsed = extract_json(reply)
+        except ValueError:
+            parsed = []
+        ideas = [i for i in parsed if isinstance(i, dict) and required <= i.keys()] if isinstance(parsed, list) else []
+        if len(ideas) >= max(3, n // 2):
+            break
+        log(f"propose attempt {attempt + 1}: reply had {len(ideas)} well-formed ideas; retrying")
+        prompt += ("\n\nIMPORTANT: you have no tools in this step. Do not write tool calls. Use the outline above "
+                   "and reply with ONLY the JSON array of feature objects.")
+    if not ideas:
+        raise RuntimeError("proposer returned no well-formed ideas after 3 attempts")
     out = []
     for idea in ideas:
         idea["id"] = re.sub(r"[^a-z0-9-]+", "-", idea["id"].lower()).strip("-")[:48]
