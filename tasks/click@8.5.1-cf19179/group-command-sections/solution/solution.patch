@@ -1,0 +1,144 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..05f10d0 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Command` accepts a new `section` argument, the heading it is listed under
++  on the help page of its parent {class}`Group`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/documentation.md b/docs/documentation.md
+index a4eab99..ce22908 100644
+--- a/docs/documentation.md
++++ b/docs/documentation.md
+@@ -90,6 +90,35 @@ The group help prints sub commands, options, epilog help, and arguments, and pri
+     invoke(cli, args=['--help'])
+ ```
+ 
++### Command Sections
++
++By default, all subcommands are listed under the `Commands` heading. Pass `section` to a command to list it under another heading. `Commands` is always written first, followed by the other sections in the order they first appear in {meth}`Group.list_commands`, which sorts commands by name by default.
++
++```{eval-rst}
++.. click:example::
++
++    import click
++
++    @click.group()
++    def cli() -> None:
++        """Manage containers."""
++
++    @cli.command()
++    def run() -> None:
++        """Run a container."""
++
++    @cli.command(section="Management Commands")
++    def image() -> None:
++        """Manage images."""
++
++    @cli.command(section="Management Commands")
++    def volume() -> None:
++        """Manage volumes."""
++
++.. click:run::
++    invoke(cli, args=['--help'])
++```
++
+ ## Command Epilog Help
+ 
+ The help epilog is printed at the end of the help and is useful for showing example command usages or referencing additional help resources.
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8499575 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,12 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param section: the heading to list this command under on the help page of
++                    the parent group. By default, it is listed under
++                    ``Commands``.
++
++    .. versionchanged:: 8.6.0
++        Added the ``section`` parameter.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1038,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    section: str | None
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1054,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        section: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1084,11 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: the heading this command is listed under on the help page of the
++        #: parent group. ``None`` is the default ``Commands`` heading.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.section = section
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1978,6 +1991,14 @@ class Group(Command):
+     def format_commands(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Extra format methods for multi methods that adds all the commands
+         after the options.
++
++        Commands are listed under the heading named by their
++        :attr:`Command.section`. The default ``Commands`` heading is written
++        first, then the others in the order they first appear in
++        :meth:`list_commands`.
++
++        .. versionchanged:: 8.6.0
++            Commands are grouped by :attr:`Command.section`.
+         """
+         commands = []
+         for subcommand in self.list_commands(ctx):
+@@ -1994,13 +2015,26 @@ class Group(Command):
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+-            rows = []
++            default_rows: list[tuple[str, str]] = []
++            section_rows: dict[str, list[tuple[str, str]]] = {}
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
++
++                # Compare to the untranslated name, so that the grouping does not
++                # depend on the locale.
++                if cmd.section is None or cmd.section == "Commands":
++                    rows = default_rows
++                else:
++                    rows = section_rows.setdefault(cmd.section, [])
++
+                 rows.append((subcommand, help))
+ 
+-            if rows:
++            if default_rows:
+                 with formatter.section(_("Commands")):
++                    formatter.write_dl(default_rows)
++
++            for section, rows in section_rows.items():
++                with formatter.section(section):
+                     formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:

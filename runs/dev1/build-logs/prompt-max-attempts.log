@@ -1,0 +1,11 @@
+[22:01:53] run dir: ~/innodata-hack/task-factory/runs/dev1
+[22:01:53] === building prompt-max-attempts [terminal-ui]
+[22:01:53] llm[implement-prompt-max-attempts] model=claude-opus-5-5 tools=yes auth=claude login
+[22:02:57] llm[implement-prompt-max-attempts] done in 64s cost=$0.48
+[22:03:02] [prompt-max-attempts] verify attempt 1: OK
+[22:03:03] [prompt-max-attempts] mutation score 1.0 (12/12)
+[22:03:03] llm[instruction] model=claude-opus-5-5 tools=no auth=claude login
+[22:03:16] llm[instruction] done in 14s cost=$0.09
+[22:03:16] llm[review] model=claude-sonnet-5-5 tools=no auth=claude login
+[22:03:23] llm[review] done in 7s cost=$0.03
+[22:03:23] packaged ~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/prompt-max-attempts

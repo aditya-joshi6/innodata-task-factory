@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/default-map-key-normalization"
+    },
+    "trial_name": "default-map-key-normalization__3po5iDy",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/default-map-key-normalization/nop/2026-12-06__22-11-30",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "daf125a1-6b2c-4d10-958f-796bdc3046d4"
+}

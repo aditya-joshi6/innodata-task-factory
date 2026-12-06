@@ -1,0 +1,86 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..40fe457 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`Result.check() <testing.Result.check>`, which asserts the exit code of an invoked
++  command and shows its output and traceback on failure.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/testing.md b/docs/testing.md
+index f4ee0cb..7e6bc5f 100644
+--- a/docs/testing.md
++++ b/docs/testing.md
+@@ -53,6 +53,19 @@ def test_hello_world():
+   assert result.output == 'Hello Peter!\n'
+ ```
+ 
++{meth}`Result.check` asserts the exit code too, but its failure message includes
++the output and the traceback of any unhandled exception. It returns the result, so
++it can be chained:
++
++```python
++def test_hello_world():
++  result = CliRunner().invoke(hello, ['Peter']).check()
++  assert result.output == 'Hello Peter!\n'
++
++def test_hello_missing_name():
++  CliRunner().invoke(hello).check(2)
++```
++
+ ## Subcommands
+ 
+ A subcommand name must be specified in the `args` parameter
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..8c3cba3 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -8,6 +8,7 @@ import pdb
+ import shlex
+ import sys
+ import tempfile
++import traceback
+ import typing as t
+ from types import TracebackType
+ 
+@@ -309,6 +310,34 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def check(self, exit_code: int = 0) -> Result:
++        """Assert that the command exited with the expected exit code.
++
++        Returns the result itself, so that calls can be chained:
++        ``runner.invoke(cli).check().output``.
++
++        :param exit_code: The expected exit code.
++        :raises AssertionError: If the exit code is different. The message contains
++            the output, and the traceback unless :attr:`exception` is a
++            :exc:`SystemExit`.
++
++        .. versionadded:: 8.6.0
++        """
++        if self.exit_code == exit_code:
++            return self
++
++        message = (
++            f"Expected exit code {exit_code}, got {self.exit_code}."
++            f"\n\nOutput:\n{self.output}"
++        )
++
++        if self.exc_info is not None and not isinstance(self.exception, SystemExit):
++            formatted = "".join(traceback.format_exception(*self.exc_info))
++            message += f"\n\nTraceback:\n{formatted}"
++
++        # Not an assert statement, which would be stripped by ``python -O``.
++        raise AssertionError(message)
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

@@ -1,0 +1,17 @@
+[
+ "tests/test_feature_prompt_max_attempts.py::test_aborts_after_limit",
+ "tests/test_feature_prompt_max_attempts.py::test_boolean_flag_confirm_is_not_limited",
+ "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+ "tests/test_feature_prompt_max_attempts.py::test_empty_input_does_not_count",
+ "tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts",
+ "tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited",
+ "tests/test_feature_prompt_max_attempts.py::test_only_usage_error_counts",
+ "tests/test_feature_prompt_max_attempts.py::test_option_attribute_and_info_dict",
+ "tests/test_feature_prompt_max_attempts.py::test_option_forwards_limit",
+ "tests/test_feature_prompt_max_attempts.py::test_option_invalid_limit[False--1]",
+ "tests/test_feature_prompt_max_attempts.py::test_option_invalid_limit[True-0]",
+ "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[-1]",
+ "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[0]",
+ "tests/test_feature_prompt_max_attempts.py::test_raises_abort",
+ "tests/test_feature_prompt_max_attempts.py::test_success_on_last_attempt"
+]

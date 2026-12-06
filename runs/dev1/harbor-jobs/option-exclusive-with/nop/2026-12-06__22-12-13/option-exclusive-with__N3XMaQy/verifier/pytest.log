@@ -1,0 +1,1290 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFFFFFFFF................................................... [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+.........................................................sssssssssssssss [ 63%]
+ssssss..................ss.............................................. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+............................s........................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_attribute_is_normalized[None-expect0] __________________
+
+value = None, expect = ()
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            (None, ()),
+            ("yaml", ("yaml",)),
+            (["yaml", "toml"], ("yaml", "toml")),
+            (("yaml",), ("yaml",)),
+            ([], ()),
+        ],
+    )
+    def test_attribute_is_normalized(value, expect):
+>       assert click.Option(["--json"], exclusive_with=value).exclusive_with == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff9d055c70>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+__________________ test_attribute_is_normalized[yaml-expect1] __________________
+
+value = 'yaml', expect = ('yaml',)
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            (None, ()),
+            ("yaml", ("yaml",)),
+            (["yaml", "toml"], ("yaml", "toml")),
+            (("yaml",), ("yaml",)),
+            ([], ()),
+        ],
+    )
+    def test_attribute_is_normalized(value, expect):
+>       assert click.Option(["--json"], exclusive_with=value).exclusive_with == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e14fe0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+_________________ test_attribute_is_normalized[value2-expect2] _________________
+
+value = ['yaml', 'toml'], expect = ('yaml', 'toml')
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            (None, ()),
+            ("yaml", ("yaml",)),
+            (["yaml", "toml"], ("yaml", "toml")),
+            (("yaml",), ("yaml",)),
+            ([], ()),
+        ],
+    )
+    def test_attribute_is_normalized(value, expect):
+>       assert click.Option(["--json"], exclusive_with=value).exclusive_with == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e15af0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': ['yaml', 'toml']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+_________________ test_attribute_is_normalized[value3-expect3] _________________
+
+value = ('yaml',), expect = ('yaml',)
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            (None, ()),
+            ("yaml", ("yaml",)),
+            (["yaml", "toml"], ("yaml", "toml")),
+            (("yaml",), ("yaml",)),
+            ([], ()),
+        ],
+    )
+    def test_attribute_is_normalized(value, expect):
+>       assert click.Option(["--json"], exclusive_with=value).exclusive_with == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e15a60>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': ('yaml',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+_________________ test_attribute_is_normalized[value4-expect4] _________________
+
+value = [], expect = ()
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            (None, ()),
+            ("yaml", ("yaml",)),
+            (["yaml", "toml"], ("yaml", "toml")),
+            (("yaml",), ("yaml",)),
+            ([], ()),
+        ],
+    )
+    def test_attribute_is_normalized(value, expect):
+>       assert click.Option(["--json"], exclusive_with=value).exclusive_with == expect
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e16210>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': []}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+___________________________ test_info_dict_unchanged ___________________________
+
+    def test_info_dict_unchanged():
+>       option = click.Option(["--json"], is_flag=True, exclusive_with="yaml")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96df33b0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______________________ test_conflict_is_symmetric[args0] _______________________
+
+runner = <click.testing.CliRunner object at 0xffff96e16090>
+args = ['--json', '--yaml']
+
+    @pytest.mark.parametrize("args", [["--json", "--yaml"], ["--yaml", "--json"]])
+    def test_conflict_is_symmetric(runner, args):
+        """The declaring option comes first in the message, whatever the usage order."""
+>       cli = json_yaml_cli()
+              ^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e16180>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______________________ test_conflict_is_symmetric[args1] _______________________
+
+runner = <click.testing.CliRunner object at 0xffff96e172f0>
+args = ['--yaml', '--json']
+
+    @pytest.mark.parametrize("args", [["--json", "--yaml"], ["--yaml", "--json"]])
+    def test_conflict_is_symmetric(runner, args):
+        """The declaring option comes first in the message, whatever the usage order."""
+>       cli = json_yaml_cli()
+              ^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e161e0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+_________________________ test_environment_is_explicit _________________________
+
+runner = <click.testing.CliRunner object at 0xffff96e154c0>
+
+    def test_environment_is_explicit(runner):
+>       cli = json_yaml_cli(yaml_attrs={"envvar": "USE_YAML"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e16420>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______ test_implicit_sources_do_not_conflict[yaml_attrs0-invoke_attrs0-5] ______
+
+runner = <click.testing.CliRunner object at 0xffff96e167b0>
+yaml_attrs = {'default': True}, invoke_attrs = {}
+source = <ParameterSource.DEFAULT: 5>
+
+    @pytest.mark.parametrize(
+        ("yaml_attrs", "invoke_attrs", "source"),
+        [
+            ({"default": True}, {}, ParameterSource.DEFAULT),
+            ({}, {"default_map": {"yaml": True}}, ParameterSource.DEFAULT_MAP),
+            (
+                {"is_flag": False, "prompt": True},
+                {"input": "value\n"},
+                ParameterSource.PROMPT,
+            ),
+        ],
+    )
+    def test_implicit_sources_do_not_conflict(runner, yaml_attrs, invoke_attrs, source):
+>       cli = json_yaml_cli(yaml_attrs=yaml_attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e16b10>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______ test_implicit_sources_do_not_conflict[yaml_attrs1-invoke_attrs1-4] ______
+
+runner = <click.testing.CliRunner object at 0xffff96e1bb30>, yaml_attrs = {}
+invoke_attrs = {'default_map': {'yaml': True}}
+source = <ParameterSource.DEFAULT_MAP: 4>
+
+    @pytest.mark.parametrize(
+        ("yaml_attrs", "invoke_attrs", "source"),
+        [
+            ({"default": True}, {}, ParameterSource.DEFAULT),
+            ({}, {"default_map": {"yaml": True}}, ParameterSource.DEFAULT_MAP),
+            (
+                {"is_flag": False, "prompt": True},
+                {"input": "value\n"},
+                ParameterSource.PROMPT,
+            ),
+        ],
+    )
+    def test_implicit_sources_do_not_conflict(runner, yaml_attrs, invoke_attrs, source):
+>       cli = json_yaml_cli(yaml_attrs=yaml_attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e1a6f0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______ test_implicit_sources_do_not_conflict[yaml_attrs2-invoke_attrs2-1] ______
+
+runner = <click.testing.CliRunner object at 0xffff96e16cf0>
+yaml_attrs = {'is_flag': False, 'prompt': True}
+invoke_attrs = {'input': 'value\n'}, source = <ParameterSource.PROMPT: 1>
+
+    @pytest.mark.parametrize(
+        ("yaml_attrs", "invoke_attrs", "source"),
+        [
+            ({"default": True}, {}, ParameterSource.DEFAULT),
+            ({}, {"default_map": {"yaml": True}}, ParameterSource.DEFAULT_MAP),
+            (
+                {"is_flag": False, "prompt": True},
+                {"input": "value\n"},
+                ParameterSource.PROMPT,
+            ),
+        ],
+    )
+    def test_implicit_sources_do_not_conflict(runner, yaml_attrs, invoke_attrs, source):
+>       cli = json_yaml_cli(yaml_attrs=yaml_attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff96e16f90>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+________________ test_explicit_value_equal_to_default_conflicts ________________
+
+runner = <click.testing.CliRunner object at 0xffff975aeae0>
+
+    def test_explicit_value_equal_to_default_conflicts(runner):
+        cli = make_cli(
+>           click.Option(["--json/--no-json"], default=False, exclusive_with="yaml"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            click.Option(["--yaml"], default="x"),
+        )
+
+tests/test_feature_option_exclusive_with.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975aeb10>
+param_decls = ['--json/--no-json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': False, 'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+_____________________ test_first_pair_in_declaration_order _____________________
+
+runner = <click.testing.CliRunner object at 0xffff975a9a30>
+
+    def test_first_pair_in_declaration_order(runner):
+        cli = make_cli(
+            click.Option(["--a"], is_flag=True),
+>           click.Option(["--b"], is_flag=True, exclusive_with=["d", "a"]),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            click.Option(["--c"], is_flag=True, exclusive_with=["a"]),
+            click.Option(["--d"], is_flag=True),
+        )
+
+tests/test_feature_option_exclusive_with.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975a99d0>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': ['d', 'a']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+________________ test_names_not_flags_and_first_opt_in_message _________________
+
+runner = <click.testing.CliRunner object at 0xffff975a91c0>
+
+    def test_names_not_flags_and_first_opt_in_message(runner):
+        cli = make_cli(
+>           click.Option(
+                ["-j", "--json", "as_json"], is_flag=True, exclusive_with="as_yaml"
+            ),
+            click.Option(["--yaml", "-y", "as_yaml"], is_flag=True),
+        )
+
+tests/test_feature_option_exclusive_with.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975a9910>
+param_decls = ['-j', '--json', 'as_json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'as_yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+__________________ test_conflict_with_argument[attrs0-FILES] ___________________
+
+runner = <click.testing.CliRunner object at 0xffff975a85f0>, attrs = {}
+hint = 'FILES'
+
+    @pytest.mark.parametrize(
+        ("attrs", "hint"),
+        [({}, "FILES"), ({"metavar": "PATHS"}, "PATHS")],
+    )
+    def test_conflict_with_argument(runner, attrs, hint):
+        cli = make_cli(
+>           click.Option(["--all"], is_flag=True, exclusive_with="files"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            click.Argument(["files"], nargs=-1, **attrs),
+        )
+
+tests/test_feature_option_exclusive_with.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975a8680>
+param_decls = ['--all'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+__________________ test_conflict_with_argument[attrs1-PATHS] ___________________
+
+runner = <click.testing.CliRunner object at 0xffff975a99a0>
+attrs = {'metavar': 'PATHS'}, hint = 'PATHS'
+
+    @pytest.mark.parametrize(
+        ("attrs", "hint"),
+        [({}, "FILES"), ({"metavar": "PATHS"}, "PATHS")],
+    )
+    def test_conflict_with_argument(runner, attrs, hint):
+        cli = make_cli(
+>           click.Option(["--all"], is_flag=True, exclusive_with="files"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            click.Argument(["files"], nargs=-1, **attrs),
+        )
+
+tests/test_feature_option_exclusive_with.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975aa4b0>
+param_decls = ['--all'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+____________________ test_unknown_and_own_names_are_ignored ____________________
+
+runner = <click.testing.CliRunner object at 0xffff975aa9c0>
+
+    def test_unknown_and_own_names_are_ignored(runner):
+        names = ["missing", "--yaml", "json"]
+>       cli = json_yaml_cli(json_attrs={"exclusive_with": names})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975a9460>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': ['missing', '--yaml', 'json']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______________________ test_resilient_parsing_skips_check ______________________
+
+    def test_resilient_parsing_skips_check():
+>       cli = json_yaml_cli()
+              ^^^^^^^^^^^^^^^
+
+tests/test_feature_option_exclusive_with.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975a82c0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+______________________________ test_group_options ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff975aa690>
+
+    def test_group_options(runner):
+        """The check applies to groups, and runs before any callback."""
+        cli = click.Group(
+            "cli",
+>           params=json_yaml_cli().params,
+                   ^^^^^^^^^^^^^^^
+            callback=lambda **kw: click.echo("invoked"),
+            commands=[click.Command("sub", callback=lambda: click.echo("invoked"))],
+        )
+
+tests/test_feature_option_exclusive_with.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_exclusive_with.py:20: in json_yaml_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975aa9f0>
+param_decls = ['--json'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'yaml'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+___________________ test_shared_name_reports_invoked_option ____________________
+
+runner = <click.testing.CliRunner object at 0xffff975aa0c0>
+
+    def test_shared_name_reports_invoked_option(runner):
+        cli = make_cli(
+>           click.Option(["--raw"], is_flag=True, exclusive_with="format"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            click.Option(["--json", "format"], flag_value="json"),
+            click.Option(["--yaml", "format"], flag_value="yaml"),
+        )
+
+tests/test_feature_option_exclusive_with.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff975ab860>
+param_decls = ['--raw'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'exclusive_with': 'format'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'exclusive_with'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[None-expect0]
+FAILED tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[yaml-expect1]
+FAILED tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value2-expect2]
+FAILED tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value3-expect3]
+FAILED tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value4-expect4]
+FAILED tests/test_feature_option_exclusive_with.py::test_info_dict_unchanged
+FAILED tests/test_feature_option_exclusive_with.py::test_conflict_is_symmetric[args0]
+FAILED tests/test_feature_option_exclusive_with.py::test_conflict_is_symmetric[args1]
+FAILED tests/test_feature_option_exclusive_with.py::test_environment_is_explicit
+FAILED tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs0-invoke_attrs0-5]
+FAILED tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs1-invoke_attrs1-4]
+FAILED tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs2-invoke_attrs2-1]
+FAILED tests/test_feature_option_exclusive_with.py::test_explicit_value_equal_to_default_conflicts
+FAILED tests/test_feature_option_exclusive_with.py::test_first_pair_in_declaration_order
+FAILED tests/test_feature_option_exclusive_with.py::test_names_not_flags_and_first_opt_in_message
+FAILED tests/test_feature_option_exclusive_with.py::test_conflict_with_argument[attrs0-FILES]
+FAILED tests/test_feature_option_exclusive_with.py::test_conflict_with_argument[attrs1-PATHS]
+FAILED tests/test_feature_option_exclusive_with.py::test_unknown_and_own_names_are_ignored
+FAILED tests/test_feature_option_exclusive_with.py::test_resilient_parsing_skips_check
+FAILED tests/test_feature_option_exclusive_with.py::test_group_options - Type...
+FAILED tests/test_feature_option_exclusive_with.py::test_shared_name_reports_invoked_option
+21 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.27s

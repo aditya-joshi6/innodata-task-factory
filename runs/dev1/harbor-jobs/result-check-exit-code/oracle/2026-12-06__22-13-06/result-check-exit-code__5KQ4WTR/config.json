@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/result-check-exit-code"
+    },
+    "trial_name": "result-check-exit-code__5KQ4WTR",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/result-check-exit-code/oracle/2026-12-06__22-13-06",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aff448a3-9c35-4e50-9e7f-d9c7edeb9257"
+}

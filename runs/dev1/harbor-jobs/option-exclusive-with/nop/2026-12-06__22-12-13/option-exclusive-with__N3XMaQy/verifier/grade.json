@@ -1,0 +1,35 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 21,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[None-expect0]",
+   "tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value2-expect2]",
+   "tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value3-expect3]",
+   "tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[value4-expect4]",
+   "tests/test_feature_option_exclusive_with.py::test_attribute_is_normalized[yaml-expect1]",
+   "tests/test_feature_option_exclusive_with.py::test_conflict_is_symmetric[args0]",
+   "tests/test_feature_option_exclusive_with.py::test_conflict_is_symmetric[args1]",
+   "tests/test_feature_option_exclusive_with.py::test_conflict_with_argument[attrs0-FILES]",
+   "tests/test_feature_option_exclusive_with.py::test_conflict_with_argument[attrs1-PATHS]",
+   "tests/test_feature_option_exclusive_with.py::test_environment_is_explicit",
+   "tests/test_feature_option_exclusive_with.py::test_explicit_value_equal_to_default_conflicts",
+   "tests/test_feature_option_exclusive_with.py::test_first_pair_in_declaration_order",
+   "tests/test_feature_option_exclusive_with.py::test_group_options",
+   "tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs0-invoke_attrs0-5]",
+   "tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs1-invoke_attrs1-4]",
+   "tests/test_feature_option_exclusive_with.py::test_implicit_sources_do_not_conflict[yaml_attrs2-invoke_attrs2-1]",
+   "tests/test_feature_option_exclusive_with.py::test_info_dict_unchanged",
+   "tests/test_feature_option_exclusive_with.py::test_names_not_flags_and_first_opt_in_message",
+   "tests/test_feature_option_exclusive_with.py::test_resilient_parsing_skips_check",
+   "tests/test_feature_option_exclusive_with.py::test_shared_name_reports_invoked_option",
+   "tests/test_feature_option_exclusive_with.py::test_unknown_and_own_names_are_ignored"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

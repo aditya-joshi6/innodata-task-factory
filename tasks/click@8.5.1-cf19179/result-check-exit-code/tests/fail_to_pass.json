@@ -1,0 +1,17 @@
+[
+ "tests/test_feature_result_check_exit_code.py::test_chained_exception_traceback",
+ "tests/test_feature_result_check_exit_code.py::test_exit_mismatch_message[0-3]",
+ "tests/test_feature_result_check_exit_code.py::test_exit_mismatch_message[2-3]",
+ "tests/test_feature_result_check_exit_code.py::test_expected_code_with_unhandled_exception_returns_self",
+ "tests/test_feature_result_check_exit_code.py::test_expected_nonzero_returns_self",
+ "tests/test_feature_result_check_exit_code.py::test_no_exc_info_has_no_traceback",
+ "tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[  \\n\\n padded \\t\\n\\n]",
+ "tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[]",
+ "tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[no newline]",
+ "tests/test_feature_result_check_exit_code.py::test_output_mixes_stdout_and_stderr",
+ "tests/test_feature_result_check_exit_code.py::test_result_is_not_modified",
+ "tests/test_feature_result_check_exit_code.py::test_success_returns_self",
+ "tests/test_feature_result_check_exit_code.py::test_undecodable_output",
+ "tests/test_feature_result_check_exit_code.py::test_unexpected_success_message",
+ "tests/test_feature_result_check_exit_code.py::test_unhandled_exception_message"
+]

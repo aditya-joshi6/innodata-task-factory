@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/group-command-sections"
+    },
+    "trial_name": "group-command-sections__UtdaiGr",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/group-command-sections/nop/2026-12-06__22-11-52",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7ad128b4-3402-4048-81c6-8e4057b373c7"
+}

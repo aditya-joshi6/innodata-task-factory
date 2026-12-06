@@ -1,0 +1,11 @@
+[22:01:50] run dir: ~/innodata-hack/task-factory/runs/dev1
+[22:01:50] === building default-map-key-normalization [context-and-defaults]
+[22:01:50] llm[implement-default-map-key-normalization] model=claude-opus-5-5 tools=yes auth=claude login
+[22:02:53] llm[implement-default-map-key-normalization] done in 63s cost=$0.46
+[22:02:59] [default-map-key-normalization] verify attempt 1: OK
+[22:03:00] [default-map-key-normalization] mutation score 1.0 (12/12)
+[22:03:00] llm[instruction] model=claude-opus-5-5 tools=no auth=claude login
+[22:03:13] llm[instruction] done in 13s cost=$0.09
+[22:03:13] llm[review] model=claude-sonnet-5-5 tools=no auth=claude login
+[22:03:21] llm[review] done in 7s cost=$0.03
+[22:03:21] packaged ~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/default-map-key-normalization

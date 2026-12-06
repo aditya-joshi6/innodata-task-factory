@@ -1,0 +1,940 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..................................................................ssssss [ 63%]
+sssssssssssssss..................ss..................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....................................s.................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+___________________ test_setting_resolution[None-None-False] ___________________
+
+parent_value = None, value = None, expect = False
+
+    @pytest.mark.parametrize(
+        ("parent_value", "value", "expect"),
+        [
+            (None, None, False),
+            (None, True, True),
+            (True, None, True),
+            (True, False, False),
+            (False, True, True),
+        ],
+    )
+    def test_setting_resolution(parent_value, value, expect):
+>       parent = make_context(normalize=parent_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = None, normalize = None, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+___________________ test_setting_resolution[None-True-True] ____________________
+
+parent_value = None, value = True, expect = True
+
+    @pytest.mark.parametrize(
+        ("parent_value", "value", "expect"),
+        [
+            (None, None, False),
+            (None, True, True),
+            (True, None, True),
+            (True, False, False),
+            (False, True, True),
+        ],
+    )
+    def test_setting_resolution(parent_value, value, expect):
+>       parent = make_context(normalize=parent_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = None, normalize = None, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+___________________ test_setting_resolution[True-None-True] ____________________
+
+parent_value = True, value = None, expect = True
+
+    @pytest.mark.parametrize(
+        ("parent_value", "value", "expect"),
+        [
+            (None, None, False),
+            (None, True, True),
+            (True, None, True),
+            (True, False, False),
+            (False, True, True),
+        ],
+    )
+    def test_setting_resolution(parent_value, value, expect):
+>       parent = make_context(normalize=parent_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = None, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+__________________ test_setting_resolution[True-False-False] ___________________
+
+parent_value = True, value = False, expect = False
+
+    @pytest.mark.parametrize(
+        ("parent_value", "value", "expect"),
+        [
+            (None, None, False),
+            (None, True, True),
+            (True, None, True),
+            (True, False, False),
+            (False, True, True),
+        ],
+    )
+    def test_setting_resolution(parent_value, value, expect):
+>       parent = make_context(normalize=parent_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = None, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+___________________ test_setting_resolution[False-True-True] ___________________
+
+parent_value = False, value = True, expect = True
+
+    @pytest.mark.parametrize(
+        ("parent_value", "value", "expect"),
+        [
+            (None, None, False),
+            (None, True, True),
+            (True, None, True),
+            (True, False, False),
+            (False, True, True),
+        ],
+    )
+    def test_setting_resolution(parent_value, value, expect):
+>       parent = make_context(normalize=parent_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = None, normalize = False, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+________________________ test_lookup_default_dashed_key ________________________
+
+    def test_lookup_default_dashed_key():
+        default_map = {"dry-run": 1, "a-b-c": 2}
+>       ctx = make_context(default_map)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'a-b-c': 2, 'dry-run': 1}, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+__________________ test_lookup_default_exact_key_wins[exact] ___________________
+
+exact = 'exact'
+
+    @pytest.mark.parametrize("exact", ["exact", None, False, 0, ""])
+    def test_lookup_default_exact_key_wins(exact):
+        """Presence of the exact key matters, not whether its value is truthy."""
+>       ctx = make_context({"dry-run": "dashed", "dry_run": exact})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'dry-run': 'dashed', 'dry_run': 'exact'}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+___________________ test_lookup_default_exact_key_wins[None] ___________________
+
+exact = None
+
+    @pytest.mark.parametrize("exact", ["exact", None, False, 0, ""])
+    def test_lookup_default_exact_key_wins(exact):
+        """Presence of the exact key matters, not whether its value is truthy."""
+>       ctx = make_context({"dry-run": "dashed", "dry_run": exact})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'dry-run': 'dashed', 'dry_run': None}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+__________________ test_lookup_default_exact_key_wins[False] ___________________
+
+exact = False
+
+    @pytest.mark.parametrize("exact", ["exact", None, False, 0, ""])
+    def test_lookup_default_exact_key_wins(exact):
+        """Presence of the exact key matters, not whether its value is truthy."""
+>       ctx = make_context({"dry-run": "dashed", "dry_run": exact})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'dry-run': 'dashed', 'dry_run': False}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+____________________ test_lookup_default_exact_key_wins[0] _____________________
+
+exact = 0
+
+    @pytest.mark.parametrize("exact", ["exact", None, False, 0, ""])
+    def test_lookup_default_exact_key_wins(exact):
+        """Presence of the exact key matters, not whether its value is truthy."""
+>       ctx = make_context({"dry-run": "dashed", "dry_run": exact})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'dry-run': 'dashed', 'dry_run': 0}, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_____________________ test_lookup_default_exact_key_wins[] _____________________
+
+exact = ''
+
+    @pytest.mark.parametrize("exact", ["exact", None, False, 0, ""])
+    def test_lookup_default_exact_key_wins(exact):
+        """Presence of the exact key matters, not whether its value is truthy."""
+>       ctx = make_context({"dry-run": "dashed", "dry_run": exact})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'dry-run': 'dashed', 'dry_run': ''}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+________________ test_lookup_default_only_replaces_underscores _________________
+
+    def test_lookup_default_only_replaces_underscores():
+        """Parameter lookup does not try the dash to underscore direction, nor a
+        partially replaced name."""
+>       ctx = make_context({"dry_run": 1, "a-b_c": 2})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'a-b_c': 2, 'dry_run': 1}, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_________________________ test_lookup_default_callable _________________________
+
+    def test_lookup_default_callable():
+        calls = []
+    
+        def default():
+            calls.append(1)
+            return "called"
+    
+>       ctx = make_context({"my-name": default})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'my-name': <function test_lookup_default_callable.<locals>.default at 0xffffa2e7eb60>}
+normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_____________ test_child_default_map_key_order[a-b_c-keys0-a-b_c] ______________
+
+info_name = 'a-b_c', keys = ['a-b-c', 'a_b_c', 'a-b_c'], expect = 'a-b_c'
+
+    @pytest.mark.parametrize(
+        ("info_name", "keys", "expect"),
+        [
+            ("a-b_c", ["a-b-c", "a_b_c", "a-b_c"], "a-b_c"),
+            ("a-b_c", ["a-b-c", "a_b_c"], "a_b_c"),
+            ("a-b_c", ["a-b-c"], "a-b-c"),
+            ("run-tests", ["run_tests"], "run_tests"),
+            ("run_tests", ["run-tests"], "run-tests"),
+        ],
+    )
+    def test_child_default_map_key_order(info_name, keys, expect):
+>       parent = make_context({key: {"found": key} for key in keys})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'a-b-c': {'found': 'a-b-c'}, 'a-b_c': {'found': 'a-b_c'}, 'a_b_c': {'found': 'a_b_c'}}
+normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_____________ test_child_default_map_key_order[a-b_c-keys1-a_b_c] ______________
+
+info_name = 'a-b_c', keys = ['a-b-c', 'a_b_c'], expect = 'a_b_c'
+
+    @pytest.mark.parametrize(
+        ("info_name", "keys", "expect"),
+        [
+            ("a-b_c", ["a-b-c", "a_b_c", "a-b_c"], "a-b_c"),
+            ("a-b_c", ["a-b-c", "a_b_c"], "a_b_c"),
+            ("a-b_c", ["a-b-c"], "a-b-c"),
+            ("run-tests", ["run_tests"], "run_tests"),
+            ("run_tests", ["run-tests"], "run-tests"),
+        ],
+    )
+    def test_child_default_map_key_order(info_name, keys, expect):
+>       parent = make_context({key: {"found": key} for key in keys})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'a-b-c': {'found': 'a-b-c'}, 'a_b_c': {'found': 'a_b_c'}}
+normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_____________ test_child_default_map_key_order[a-b_c-keys2-a-b-c] ______________
+
+info_name = 'a-b_c', keys = ['a-b-c'], expect = 'a-b-c'
+
+    @pytest.mark.parametrize(
+        ("info_name", "keys", "expect"),
+        [
+            ("a-b_c", ["a-b-c", "a_b_c", "a-b_c"], "a-b_c"),
+            ("a-b_c", ["a-b-c", "a_b_c"], "a_b_c"),
+            ("a-b_c", ["a-b-c"], "a-b-c"),
+            ("run-tests", ["run_tests"], "run_tests"),
+            ("run_tests", ["run-tests"], "run-tests"),
+        ],
+    )
+    def test_child_default_map_key_order(info_name, keys, expect):
+>       parent = make_context({key: {"found": key} for key in keys})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'a-b-c': {'found': 'a-b-c'}}, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_________ test_child_default_map_key_order[run-tests-keys3-run_tests] __________
+
+info_name = 'run-tests', keys = ['run_tests'], expect = 'run_tests'
+
+    @pytest.mark.parametrize(
+        ("info_name", "keys", "expect"),
+        [
+            ("a-b_c", ["a-b-c", "a_b_c", "a-b_c"], "a-b_c"),
+            ("a-b_c", ["a-b-c", "a_b_c"], "a_b_c"),
+            ("a-b_c", ["a-b-c"], "a-b-c"),
+            ("run-tests", ["run_tests"], "run_tests"),
+            ("run_tests", ["run-tests"], "run-tests"),
+        ],
+    )
+    def test_child_default_map_key_order(info_name, keys, expect):
+>       parent = make_context({key: {"found": key} for key in keys})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run_tests': {'found': 'run_tests'}}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_________ test_child_default_map_key_order[run_tests-keys4-run-tests] __________
+
+info_name = 'run_tests', keys = ['run-tests'], expect = 'run-tests'
+
+    @pytest.mark.parametrize(
+        ("info_name", "keys", "expect"),
+        [
+            ("a-b_c", ["a-b-c", "a_b_c", "a-b_c"], "a-b_c"),
+            ("a-b_c", ["a-b-c", "a_b_c"], "a_b_c"),
+            ("a-b_c", ["a-b-c"], "a-b-c"),
+            ("run-tests", ["run_tests"], "run_tests"),
+            ("run_tests", ["run-tests"], "run-tests"),
+        ],
+    )
+    def test_child_default_map_key_order(info_name, keys, expect):
+>       parent = make_context({key: {"found": key} for key in keys})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run-tests': {'found': 'run-tests'}}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_______________ test_child_default_map_first_present_key[exact0] _______________
+
+exact = {}
+
+    @pytest.mark.parametrize("exact", [{}, None])
+    def test_child_default_map_first_present_key(exact):
+        """An empty exact entry still stops the search."""
+>       parent = make_context({"run-tests": exact, "run_tests": {"x": 1}})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run-tests': {}, 'run_tests': {'x': 1}}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+________________ test_child_default_map_first_present_key[None] ________________
+
+exact = None
+
+    @pytest.mark.parametrize("exact", [{}, None])
+    def test_child_default_map_first_present_key(exact):
+        """An empty exact entry still stops the search."""
+>       parent = make_context({"run-tests": exact, "run_tests": {"x": 1}})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run-tests': None, 'run_tests': {'x': 1}}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_______________ test_child_default_map_uses_child_setting[True] ________________
+
+value = True
+
+    @pytest.mark.parametrize("value", [True, False])
+    def test_child_default_map_uses_child_setting(value):
+>       parent = make_context({"run_tests": {"x": 1}}, normalize=not value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run_tests': {'x': 1}}, normalize = False, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+_______________ test_child_default_map_uses_child_setting[False] _______________
+
+value = False
+
+    @pytest.mark.parametrize("value", [True, False])
+    def test_child_default_map_uses_child_setting(value):
+>       parent = make_context({"run_tests": {"x": 1}}, normalize=not value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run_tests': {'x': 1}}, normalize = True, kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+___________________ test_child_explicit_default_map_is_kept ____________________
+
+    def test_child_explicit_default_map_is_kept():
+>       parent = make_context({"run_tests": {"my-name": "parent"}})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_default_map_key_normalization.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+default_map = {'run_tests': {'my-name': 'parent'}}, normalize = True
+kwargs = {}
+
+    def make_context(default_map=None, normalize=True, **kwargs):
+>       return click.Context(
+            click.Command("cmd"),
+            default_map=default_map,
+            normalize_default_map_keys=normalize,
+            **kwargs,
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'
+
+tests/test_feature_default_map_key_normalization.py:10: TypeError
+______________ test_context_settings_and_parameter_source[config] ______________
+
+runner = <click.testing.CliRunner object at 0xffffa325a840>, value = 'config'
+
+    @pytest.mark.parametrize("value", ["config", None, lambda: "config"])
+    def test_context_settings_and_parameter_source(runner, value):
+        """The setting is inherited by subcommands, and the value overrides the
+        parameter's default even if it is ``None``."""
+    
+        @click.group(context_settings={"normalize_default_map_keys": True})
+        def cli():
+            pass
+    
+        @cli.command("run-tests")
+        @click.option("--my-name", default="default")
+        @click.pass_context
+        def run_tests(ctx, my_name):
+            assert ctx.get_parameter_source("my_name") is ParameterSource.DEFAULT_MAP
+            return my_name
+    
+        result = runner.invoke(
+            cli,
+            ["run-tests"],
+            default_map={"run_tests": {"my-name": value}},
+            standalone_mode=False,
+        )
+>       assert result.exception is None
+E       assert TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") is None
+E        +  where TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'")>.exception
+
+tests/test_feature_default_map_key_normalization.py:140: AssertionError
+_______________ test_context_settings_and_parameter_source[None] _______________
+
+runner = <click.testing.CliRunner object at 0xffffa3235400>, value = None
+
+    @pytest.mark.parametrize("value", ["config", None, lambda: "config"])
+    def test_context_settings_and_parameter_source(runner, value):
+        """The setting is inherited by subcommands, and the value overrides the
+        parameter's default even if it is ``None``."""
+    
+        @click.group(context_settings={"normalize_default_map_keys": True})
+        def cli():
+            pass
+    
+        @cli.command("run-tests")
+        @click.option("--my-name", default="default")
+        @click.pass_context
+        def run_tests(ctx, my_name):
+            assert ctx.get_parameter_source("my_name") is ParameterSource.DEFAULT_MAP
+            return my_name
+    
+        result = runner.invoke(
+            cli,
+            ["run-tests"],
+            default_map={"run_tests": {"my-name": value}},
+            standalone_mode=False,
+        )
+>       assert result.exception is None
+E       assert TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") is None
+E        +  where TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'")>.exception
+
+tests/test_feature_default_map_key_normalization.py:140: AssertionError
+_____________ test_context_settings_and_parameter_source[<lambda>] _____________
+
+runner = <click.testing.CliRunner object at 0xffffa3272390>
+value = <function <lambda> at 0xffffa8845da0>
+
+    @pytest.mark.parametrize("value", ["config", None, lambda: "config"])
+    def test_context_settings_and_parameter_source(runner, value):
+        """The setting is inherited by subcommands, and the value overrides the
+        parameter's default even if it is ``None``."""
+    
+        @click.group(context_settings={"normalize_default_map_keys": True})
+        def cli():
+            pass
+    
+        @cli.command("run-tests")
+        @click.option("--my-name", default="default")
+        @click.pass_context
+        def run_tests(ctx, my_name):
+            assert ctx.get_parameter_source("my_name") is ParameterSource.DEFAULT_MAP
+            return my_name
+    
+        result = runner.invoke(
+            cli,
+            ["run-tests"],
+            default_map={"run_tests": {"my-name": value}},
+            standalone_mode=False,
+        )
+>       assert result.exception is None
+E       assert TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") is None
+E        +  where TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'")>.exception
+
+tests/test_feature_default_map_key_normalization.py:140: AssertionError
+______ test_precedence_and_envvar_unaffected[args0-env0-cli COMMANDLINE] _______
+
+runner = <click.testing.CliRunner object at 0xffffa3270bf0>
+args = ['--my-name', 'cli'], env = {'APP_MY_NAME': 'env'}
+expect = 'cli COMMANDLINE'
+
+    @pytest.mark.parametrize(
+        ("args", "env", "expect"),
+        [
+            (["--my-name", "cli"], {"APP_MY_NAME": "env"}, "cli COMMANDLINE"),
+            ([], {"APP_MY_NAME": "env"}, "env ENVIRONMENT"),
+            ([], {"APP_MY-NAME": "env"}, "config DEFAULT_MAP"),
+        ],
+    )
+    def test_precedence_and_envvar_unaffected(runner, args, env, expect):
+        @click.command(
+            context_settings={
+                "normalize_default_map_keys": True,
+                "auto_envvar_prefix": "APP",
+                "default_map": {"my-name": "config"},
+            }
+        )
+        @click.option("--my-name")
+        @click.pass_context
+        def cli(ctx, my_name):
+            click.echo(f"{my_name} {ctx.get_parameter_source('my_name').name}")
+    
+        result = runner.invoke(cli, args, env=env)
+>       assert result.output == f"{expect}\n"
+E       AssertionError: assert '' == 'cli COMMANDLINE\n'
+E         
+E         - cli COMMANDLINE
+
+tests/test_feature_default_map_key_normalization.py:166: AssertionError
+______ test_precedence_and_envvar_unaffected[args1-env1-env ENVIRONMENT] _______
+
+runner = <click.testing.CliRunner object at 0xffffa32716a0>, args = []
+env = {'APP_MY_NAME': 'env'}, expect = 'env ENVIRONMENT'
+
+    @pytest.mark.parametrize(
+        ("args", "env", "expect"),
+        [
+            (["--my-name", "cli"], {"APP_MY_NAME": "env"}, "cli COMMANDLINE"),
+            ([], {"APP_MY_NAME": "env"}, "env ENVIRONMENT"),
+            ([], {"APP_MY-NAME": "env"}, "config DEFAULT_MAP"),
+        ],
+    )
+    def test_precedence_and_envvar_unaffected(runner, args, env, expect):
+        @click.command(
+            context_settings={
+                "normalize_default_map_keys": True,
+                "auto_envvar_prefix": "APP",
+                "default_map": {"my-name": "config"},
+            }
+        )
+        @click.option("--my-name")
+        @click.pass_context
+        def cli(ctx, my_name):
+            click.echo(f"{my_name} {ctx.get_parameter_source('my_name').name}")
+    
+        result = runner.invoke(cli, args, env=env)
+>       assert result.output == f"{expect}\n"
+E       AssertionError: assert '' == 'env ENVIRONMENT\n'
+E         
+E         - env ENVIRONMENT
+
+tests/test_feature_default_map_key_normalization.py:166: AssertionError
+_____ test_precedence_and_envvar_unaffected[args2-env2-config DEFAULT_MAP] _____
+
+runner = <click.testing.CliRunner object at 0xffffa32711c0>, args = []
+env = {'APP_MY-NAME': 'env'}, expect = 'config DEFAULT_MAP'
+
+    @pytest.mark.parametrize(
+        ("args", "env", "expect"),
+        [
+            (["--my-name", "cli"], {"APP_MY_NAME": "env"}, "cli COMMANDLINE"),
+            ([], {"APP_MY_NAME": "env"}, "env ENVIRONMENT"),
+            ([], {"APP_MY-NAME": "env"}, "config DEFAULT_MAP"),
+        ],
+    )
+    def test_precedence_and_envvar_unaffected(runner, args, env, expect):
+        @click.command(
+            context_settings={
+                "normalize_default_map_keys": True,
+                "auto_envvar_prefix": "APP",
+                "default_map": {"my-name": "config"},
+            }
+        )
+        @click.option("--my-name")
+        @click.pass_context
+        def cli(ctx, my_name):
+            click.echo(f"{my_name} {ctx.get_parameter_source('my_name').name}")
+    
+        result = runner.invoke(cli, args, env=env)
+>       assert result.output == f"{expect}\n"
+E       AssertionError: assert '' == 'config DEFAULT_MAP\n'
+E         
+E         - config DEFAULT_MAP
+
+tests/test_feature_default_map_key_normalization.py:166: AssertionError
+_________________________ test_help_and_invalid_value __________________________
+
+runner = <click.testing.CliRunner object at 0xffffa882cf80>
+
+    def test_help_and_invalid_value(runner):
+        """Help output and error messages treat the value like any other default."""
+    
+        @click.command(
+            context_settings={"normalize_default_map_keys": True, "show_default": True}
+        )
+        @click.option("--max-count", type=int, default=1)
+        def cli(max_count):
+            pass
+    
+        result = runner.invoke(cli, ["--help"], default_map={"max-count": 5})
+>       assert "[default: 5]" in result.output
+E       assert '[default: 5]' in ''
+E        +  where '' = <Result TypeError("Context.__init__() got an unexpected keyword argument 'normalize_default_map_keys'")>.output
+
+tests/test_feature_default_map_key_normalization.py:180: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_default_map_key_normalization.py::test_setting_resolution[None-None-False]
+FAILED tests/test_feature_default_map_key_normalization.py::test_setting_resolution[None-True-True]
+FAILED tests/test_feature_default_map_key_normalization.py::test_setting_resolution[True-None-True]
+FAILED tests/test_feature_default_map_key_normalization.py::test_setting_resolution[True-False-False]
+FAILED tests/test_feature_default_map_key_normalization.py::test_setting_resolution[False-True-True]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_dashed_key
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_exact_key_wins[exact]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_exact_key_wins[None]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_exact_key_wins[False]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_exact_key_wins[0]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_exact_key_wins[]
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_only_replaces_underscores
+FAILED tests/test_feature_default_map_key_normalization.py::test_lookup_default_callable
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_key_order[a-b_c-keys0-a-b_c]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_key_order[a-b_c-keys1-a_b_c]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_key_order[a-b_c-keys2-a-b-c]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_key_order[run-tests-keys3-run_tests]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_key_order[run_tests-keys4-run-tests]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_first_present_key[exact0]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_first_present_key[None]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_uses_child_setting[True]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_default_map_uses_child_setting[False]
+FAILED tests/test_feature_default_map_key_normalization.py::test_child_explicit_default_map_is_kept
+FAILED tests/test_feature_default_map_key_normalization.py::test_context_settings_and_parameter_source[config]
+FAILED tests/test_feature_default_map_key_normalization.py::test_context_settings_and_parameter_source[None]
+FAILED tests/test_feature_default_map_key_normalization.py::test_context_settings_and_parameter_source[<lambda>]
+FAILED tests/test_feature_default_map_key_normalization.py::test_precedence_and_envvar_unaffected[args0-env0-cli COMMANDLINE]
+FAILED tests/test_feature_default_map_key_normalization.py::test_precedence_and_envvar_unaffected[args1-env1-env ENVIRONMENT]
+FAILED tests/test_feature_default_map_key_normalization.py::test_precedence_and_envvar_unaffected[args2-env2-config DEFAULT_MAP]
+FAILED tests/test_feature_default_map_key_normalization.py::test_help_and_invalid_value
+30 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.01s

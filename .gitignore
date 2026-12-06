@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.pyc
+runs/latest
+runs/*/.llm_calls.lock
+.DS_Store

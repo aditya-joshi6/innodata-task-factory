@@ -1,0 +1,137 @@
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1.2.3K] - Attr...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[-1_0] - Attrib...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[-1K] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[+1K] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1e3] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1_000] - Attri...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1,5K] - Attrib...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[0x10] - Attrib...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[inf] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[nan] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[\u0661K] - Att...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1\u212a] - Att...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[too many digits]
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[ 10X ] - Attri...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[-1_1] - Attrib...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[True] - Attrib...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[False] - Attri...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1.5] - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[1K] - Attribut...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[value33] - Att...
+FAILED tests/test_feature_bytesize_param_type.py::test_invalid[value34] - Att...
+FAILED tests/test_feature_bytesize_param_type.py::test_cli_error[10X] - Attri...
+FAILED tests/test_feature_bytesize_param_type.py::test_cli_error[-1K] - Attri...
+FAILED tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args0-2048]
+FAILED tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args1-1610612736]
+FAILED tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args2-1024]
+FAILED tests/test_feature_bytesize_param_type.py::test_help_metavar - Attribu...
+FAILED tests/test_feature_bytesize_param_type.py::test_info_dict[False] - Att...
+FAILED tests/test_feature_bytesize_param_type.py::test_info_dict[True] - Attr...
+93 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.20s
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 93,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_bytesize_param_type.py::test_cli_error[-1K]",
+   "tests/test_feature_bytesize_param_type.py::test_cli_error[10X]",
+   "tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args0-2048]",
+   "tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args1-1610612736]",
+   "tests/test_feature_bytesize_param_type.py::test_cli_value_and_default[args2-1024]",
+   "tests/test_feature_bytesize_param_type.py::test_conversion_is_exact[0.99999999999999999999999999999999-0]",
+   "tests/test_feature_bytesize_param_type.py::test_conversion_is_exact[1.001K-1001]",
+   "tests/test_feature_bytesize_param_type.py::test_conversion_is_exact[1234567890123456789012345678901K-1234567890123456789012345678901000]",
+   "tests/test_feature_bytesize_param_type.py::test_conversion_is_exact[2.01K-2010]",
+   "tests/test_feature_bytesize_param_type.py::test_conversion_is_exact[9007199254740993-9007199254740993]",
+   "tests/test_feature_bytesize_param_type.py::test_exported",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[.5K-500]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[0-0]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[0.0001K-0]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[007-7]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[1.5K-1500]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[1.5KiB-1536]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[1.9-1]",
+   "tests/test_feature_bytesize_param_type.py::test_fraction_truncates[1.9999K-1999]",
+   "tests/test_feature_bytesize_param_type.py::test_help_metavar",
+   "tests/test_feature_bytesize_param_type.py::test_info_dict[False]",
+   "tests/test_feature_bytesize_param_type.py::test_info_dict[True]",
+   "tests/test_feature_bytesize_param_type.py::test_int_unchanged[0]",
+   "tests/test_feature_bytesize_param_type.py::test_int_unchanged[1000000000000000000000000000000]",
+   "tests/test_feature_bytesize_param_type.py::test_int_unchanged[1]",
+   "tests/test_feature_bytesize_param_type.py::test_int_unchanged[5000]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[ 10X ]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[ ]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[+1K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[-1K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[-1_0]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[-1_1]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[.K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[.]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[0x10]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1 0K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1,5K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1.2.3K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1.5]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1.]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10BB]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10K B]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10KBs]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10Ki]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10P]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10X]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[10iB]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1\\u212a]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1_000]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[1e3]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[False]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[True]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[\\u0661K]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[inf]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[nan]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[too many digits]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[value33]",
+   "tests/test_feature_bytesize_param_type.py::test_invalid[value34]",
+   "tests/test_feature_bytesize_param_type.py::test_units[-1-1-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[-1-1-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[B-1-1-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[B-1-1-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[G-1000000000-1073741824-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[G-1000000000-1073741824-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[GB-1000000000-1073741824-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[GB-1000000000-1073741824-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[GiB-1073741824-1073741824-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[GiB-1073741824-1073741824-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[K-1000-1024-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[K-1000-1024-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[KB-1000-1024-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[KB-1000-1024-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[KiB-1024-1024-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[KiB-1024-1024-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[M-1000000-1048576-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[M-1000000-1048576-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[MB-1000000-1048576-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[MB-1000000-1048576-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[MiB-1048576-1048576-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[MiB-1048576-1048576-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[T-1000000000000-1099511627776-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[T-1000000000000-1099511627776-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[TB-1000000000000-1099511627776-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[TB-1000000000000-1099511627776-True]",
+   "tests/test_feature_bytesize_param_type.py::test_units[TiB-1099511627776-1099511627776-False]",
+   "tests/test_feature_bytesize_param_type.py::test_units[TiB-1099511627776-1099511627776-True]",
+   "tests/test_feature_bytesize_param_type.py::test_whitespace[  2K]",
+   "tests/test_feature_bytesize_param_type.py::test_whitespace[2 K]",
+   "tests/test_feature_bytesize_param_type.py::test_whitespace[2K  ]",
+   "tests/test_feature_bytesize_param_type.py::test_whitespace[\\t2 \\t K\\n]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

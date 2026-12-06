@@ -1,0 +1,11 @@
+[22:01:59] run dir: ~/innodata-hack/task-factory/runs/dev1
+[22:01:59] === building result-check-exit-code [testing-utilities]
+[22:01:59] llm[implement-result-check-exit-code] model=claude-opus-5-5 tools=yes auth=claude login
+[22:02:50] llm[implement-result-check-exit-code] done in 51s cost=$0.36
+[22:02:56] [result-check-exit-code] verify attempt 1: OK
+[22:02:56] [result-check-exit-code] mutation score 1.0 (10/10)
+[22:02:56] llm[instruction] model=claude-opus-5-5 tools=no auth=claude login
+[22:03:09] llm[instruction] done in 13s cost=$0.08
+[22:03:09] llm[review] model=claude-sonnet-5-5 tools=no auth=claude login
+[22:03:13] llm[review] done in 4s cost=$0.02
+[22:03:13] packaged ~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/result-check-exit-code

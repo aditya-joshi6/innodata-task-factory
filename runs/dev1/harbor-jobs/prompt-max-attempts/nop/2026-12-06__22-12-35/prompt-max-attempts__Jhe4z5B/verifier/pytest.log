@@ -1,0 +1,484 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFF......................................................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...................................................sssssssssssssssssssss [ 64%]
+..................ss.................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+......................s................................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_aborts_after_limit ____________________________
+
+runner = <click.testing.CliRunner object at 0xffffa564ec30>
+
+    def test_aborts_after_limit(runner):
+        """The last error is shown, then the prompt aborts with input left over."""
+        cli = prompt_command(type=int, max_attempts=3)
+        result = runner.invoke(cli, input="x\n" * 3 + "5\n")
+        assert result.exit_code == 1
+>       assert result.output == f"N: x\n{invalid_int('x')}" * 3 + "Aborted!\n"
+E       assert '' == "N: x\nError:....\nAborted!\n"
+E         
+E         - N: x
+E         - Error: 'x' is not a valid integer.
+E         - N: x
+E         - Error: 'x' is not a valid integer.
+E         - N: x
+E         - Error: 'x' is not a valid integer.
+E         - Aborted!
+
+tests/test_feature_prompt_max_attempts.py:27: AssertionError
+______________________________ test_raises_abort _______________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5d34e30>
+
+    def test_raises_abort(runner):
+        cli = prompt_command(type=int, max_attempts=1)
+        result = runner.invoke(cli, input="x\n5\n", standalone_mode=False)
+>       assert isinstance(result.exception, click.Abort)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), <class 'click.exceptions.Abort'>)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+E        +    and   <class 'click.exceptions.Abort'> = click.Abort
+
+tests/test_feature_prompt_max_attempts.py:33: AssertionError
+_________________________ test_success_on_last_attempt _________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5653590>
+
+    def test_success_on_last_attempt(runner):
+        cli = prompt_command(type=int, max_attempts=3)
+        result = runner.invoke(cli, input="x\ny\n5\n")
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:40: AssertionError
+____________________________ test_none_is_unlimited ____________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5653ce0>
+
+    def test_none_is_unlimited(runner):
+        cli = prompt_command(type=int, max_attempts=None)
+        result = runner.invoke(cli, input="x\n" * 50 + "5\n")
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:49: AssertionError
+_________________________ test_prompt_invalid_limit[0] _________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5651190>, value = 0
+
+    @pytest.mark.parametrize("value", [0, -1])
+    def test_prompt_invalid_limit(runner, value):
+        cli = prompt_command(max_attempts=value)
+        result = runner.invoke(cli, input="a\n")
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:58: AssertionError
+________________________ test_prompt_invalid_limit[-1] _________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5d623c0>, value = -1
+
+    @pytest.mark.parametrize("value", [0, -1])
+    def test_prompt_invalid_limit(runner, value):
+        cli = prompt_command(max_attempts=value)
+        result = runner.invoke(cli, input="a\n")
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:58: AssertionError
+_______________________ test_empty_input_does_not_count ________________________
+
+runner = <click.testing.CliRunner object at 0xffffa564ca10>
+
+    def test_empty_input_does_not_count(runner):
+        cli = prompt_command(type=int, max_attempts=2)
+        result = runner.invoke(cli, input="\n\n\nx\n\n\n5\n")
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:66: AssertionError
+_________________________ test_invalid_default_counts __________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5653da0>
+
+    def test_invalid_default_counts(runner):
+        """Accepting a default that fails conversion is a failed attempt."""
+        cli = prompt_command(type=int, default="bad", max_attempts=2)
+        result = runner.invoke(cli, input="\n\n5\n")
+        assert result.exit_code == 1
+>       assert result.output == f"N [bad]: \n{invalid_int('bad')}" * 2 + "Aborted!\n"
+E       AssertionError: assert '' == 'N [bad]: \nE....\nAborted!\n'
+E         
+E         - N [bad]: 
+E         - Error: 'bad' is not a valid integer.
+E         - N [bad]: 
+E         - Error: 'bad' is not a valid integer.
+E         - Aborted!
+
+tests/test_feature_prompt_max_attempts.py:76: AssertionError
+______________________ test_confirmation_mismatch_counts _______________________
+
+runner = <click.testing.CliRunner object at 0xffffa56516d0>
+
+    def test_confirmation_mismatch_counts(runner):
+        """Mismatches and invalid values share one count. An empty confirmation
+        is asked again without counting.
+        """
+        cli = prompt_command(type=int, confirmation_prompt=True, max_attempts=2)
+        result = runner.invoke(cli, input="x\n1\n\n2\n3\n3\n")
+        assert result.exit_code == 1
+>       assert result.output == (
+            f"N: x\n{invalid_int('x')}"
+            "N: 1\nRepeat for confirmation: \nRepeat for confirmation: 2\n"
+            f"{MISMATCH}Aborted!\n"
+        )
+E       assert '' == "N: x\nError:....\nAborted!\n"
+E         
+E         - N: x
+E         - Error: 'x' is not a valid integer.
+E         - N: 1
+E         - Repeat for confirmation: 
+E         - Repeat for confirmation: 2
+E         - Error: The two entered values do not match.
+E         - Aborted!
+
+tests/test_feature_prompt_max_attempts.py:86: AssertionError
+_________________________ test_only_usage_error_counts _________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5653740>
+
+    def test_only_usage_error_counts(runner):
+        """Other exceptions from ``value_proc`` still propagate."""
+    
+        def convert(value):
+            if value == "usage":
+                raise click.UsageError("nope")
+            raise RuntimeError("boom")
+    
+        cli = prompt_command(value_proc=convert, max_attempts=2)
+        result = runner.invoke(cli, input="usage\nother\n")
+>       assert isinstance(result.exception, RuntimeError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), RuntimeError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:103: AssertionError
+__________________________ test_option_forwards_limit __________________________
+
+runner = <click.testing.CliRunner object at 0xffffa5652060>
+
+    def test_option_forwards_limit(runner):
+        @click.command()
+>       @click.option("--n", type=int, prompt=True, prompt_max_attempts=2)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_prompt_max_attempts.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffa5652390>
+param_decls = ('--n',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_max_attempts': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+
+src/click/core.py:3004: TypeError
+_____________________ test_option_attribute_and_info_dict ______________________
+
+    def test_option_attribute_and_info_dict():
+        plain = click.Option(["--n"], prompt=True)
+>       limited = click.Option(["--n"], prompt=True, prompt_max_attempts=3)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_prompt_max_attempts.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffa56539b0>
+param_decls = ['--n'], show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_max_attempts': 3}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+
+src/click/core.py:3004: TypeError
+______________________ test_option_invalid_limit[True-0] _______________________
+
+prompt = True, value = 0
+
+    @pytest.mark.parametrize(("prompt", "value"), [(True, 0), (False, -1)])
+    def test_option_invalid_limit(prompt, value):
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--n"], prompt=prompt, prompt_max_attempts=value)
+
+tests/test_feature_prompt_max_attempts.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffa5d50e30>
+param_decls = ['--n'], show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_max_attempts': 0}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+
+src/click/core.py:3004: TypeError
+_____________________ test_option_invalid_limit[False--1] ______________________
+
+prompt = False, value = -1
+
+    @pytest.mark.parametrize(("prompt", "value"), [(True, 0), (False, -1)])
+    def test_option_invalid_limit(prompt, value):
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--n"], prompt=prompt, prompt_max_attempts=value)
+
+tests/test_feature_prompt_max_attempts.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffa56501a0>
+param_decls = ['--n'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'prompt_max_attempts': -1}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+
+src/click/core.py:3004: TypeError
+___________________ test_boolean_flag_confirm_is_not_limited ___________________
+
+runner = <click.testing.CliRunner object at 0xffffa5650fe0>
+
+    def test_boolean_flag_confirm_is_not_limited(runner):
+        @click.command()
+>       @click.option("--yes/--no", prompt=True, default=None, prompt_max_attempts=1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_prompt_max_attempts.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffa5652870>
+param_decls = ('--yes/--no',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': None, 'prompt_max_attempts': 1}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'prompt_max_attempts'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_prompt_max_attempts.py::test_aborts_after_limit - a...
+FAILED tests/test_feature_prompt_max_attempts.py::test_raises_abort - assert ...
+FAILED tests/test_feature_prompt_max_attempts.py::test_success_on_last_attempt
+FAILED tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited - as...
+FAILED tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[0]
+FAILED tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[-1]
+FAILED tests/test_feature_prompt_max_attempts.py::test_empty_input_does_not_count
+FAILED tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts
+FAILED tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts
+FAILED tests/test_feature_prompt_max_attempts.py::test_only_usage_error_counts
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_forwards_limit
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_attribute_and_info_dict
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_invalid_limit[True-0]
+FAILED tests/test_feature_prompt_max_attempts.py::test_option_invalid_limit[False--1]
+FAILED tests/test_feature_prompt_max_attempts.py::test_boolean_flag_confirm_is_not_limited
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.02s

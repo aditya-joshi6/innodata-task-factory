@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B91C1C"/>
+    </marker>
+    <style>
+      .t  { font-size: 19px; font-weight: 700; fill: #111827; }
+      .b  { font-size: 15px; fill: #1F2937; }
+      .s  { font-size: 13px; fill: #4B5563; }
+      .m  { font-size: 14px; font-family: Menlo, Consolas, monospace; fill: #111827; }
+      .mc { font-size: 13px; font-family: Helvetica, Arial, sans-serif; fill: #6B7280; }
+      .llm  { fill: #FFF4E5; stroke: #D97706; stroke-width: 2; }
+      .det  { fill: #EAF2FB; stroke: #2563EB; stroke-width: 2; }
+      .dock { fill: #E8F5EE; stroke: #15803D; stroke-width: 2; }
+      .io   { fill: #F3F4F6; stroke: #4B5563; stroke-width: 2; }
+      .line { stroke: #374151; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#111827">task-factory: pipeline stages and Harbor task package</text>
+  <text x="40" y="78" class="s">python3 -m factory all  =  baseline → propose → build (per task) → validate → report</text>
+
+  <!-- Row A -->
+  <rect x="40" y="105" width="260" height="140" rx="10" class="io"/>
+  <text x="58" y="135" class="t">Input</text>
+  <text x="58" y="162" class="b">pallets/click, tag 8.5.1</text>
+  <text x="58" y="184" class="m">cf19179e8e2f…</text>
+  <text x="58" y="206" class="b">factory.toml</text>
+  <text x="58" y="228" class="s">tag must resolve to the hash</text>
+
+  <rect x="340" y="105" width="300" height="140" rx="10" class="dock"/>
+  <text x="358" y="135" class="t">1  Baseline</text>
+  <text x="358" y="162" class="b">build task image (Py 3.12)</text>
+  <text x="358" y="184" class="b">run upstream suite twice</text>
+  <text x="358" y="206" class="b">flaky tests excluded</text>
+  <text x="358" y="228" class="s">2434 regression tests pass</text>
+
+  <rect x="680" y="105" width="340" height="140" rx="10" class="llm"/>
+  <text x="698" y="135" class="t">2  Propose (Opus)</text>
+  <text x="698" y="162" class="b">12 ideas over 8 categories</text>
+  <text x="698" y="184" class="b">rules, API, symbols, test plan</text>
+  <text x="698" y="206" class="b">novelty: git grep symbols</text>
+  <text x="698" y="228" class="s">on upstream main vs base</text>
+
+  <rect x="1060" y="105" width="320" height="140" rx="10" class="det"/>
+  <text x="1078" y="135" class="t">3  Select</text>
+  <text x="1078" y="162" class="b">distinct category first</text>
+  <text x="1078" y="184" class="b">Jaccard text overlap ≤ 0.3</text>
+  <text x="1078" y="206" class="b">ordered list, so a failed</text>
+  <text x="1078" y="228" class="b">idea is replaced by the next</text>
+
+  <line x1="300" y1="175" x2="338" y2="175" class="line" marker-end="url(#arr)"/>
+  <line x1="640" y1="175" x2="678" y2="175" class="line" marker-end="url(#arr)"/>
+  <line x1="1020" y1="175" x2="1058" y2="175" class="line" marker-end="url(#arr)"/>
+  <path d="M1220,245 V275 H160 V318" class="line" marker-end="url(#arr)"/>
+
+  <!-- Row B container -->
+  <rect x="25" y="290" width="1530" height="275" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="1540" y="312" class="s" text-anchor="end">per task, until 5 are packaged · each attempt in its own git worktree</text>
+
+  <rect x="40" y="320" width="250" height="160" rx="10" class="llm"/>
+  <text x="58" y="350" class="t">4  Implement</text>
+  <text x="58" y="374" class="s">Claude Code agent (Opus)</text>
+  <text x="58" y="400" class="b">edit src/</text>
+  <text x="58" y="422" class="b">write tests/</text>
+  <text x="58" y="444" class="m">test_feature_&lt;id&gt;.py</text>
+
+  <rect x="330" y="320" width="260" height="160" rx="10" class="det"/>
+  <text x="348" y="350" class="t">5  Extract</text>
+  <text x="348" y="378" class="b">revert edits to existing</text>
+  <text x="348" y="400" class="b">tests; drop stray files</text>
+  <text x="348" y="428" class="b">solution.patch =</text>
+  <text x="348" y="450" class="b">git diff minus tests/</text>
+
+  <rect x="630" y="320" width="320" height="160" rx="10" class="dock"/>
+  <text x="648" y="350" class="t">6  Verify in Docker</text>
+  <text x="648" y="376" class="b">feature tests at base: fail</text>
+  <text x="648" y="398" class="b">full suite + solution: pass</text>
+  <text x="648" y="420" class="b">feature rerun: not flaky</text>
+  <text x="648" y="442" class="b">≥ 3 fail_to_pass</text>
+  <text x="648" y="466" class="s">--network none</text>
+
+  <rect x="990" y="320" width="260" height="160" rx="10" class="dock"/>
+  <text x="1008" y="350" class="t">7  Mutation test</text>
+  <text x="1008" y="376" class="b">≤ 12 line mutants</text>
+  <text x="1008" y="398" class="b">deterministic, no LLM</text>
+  <text x="1008" y="420" class="b">score &lt; 0.6: agent may</text>
+  <text x="1008" y="442" class="b">strengthen tests only</text>
+  <text x="1008" y="466" class="s">kept if patch unchanged</text>
+
+  <rect x="1290" y="320" width="250" height="160" rx="10" class="llm"/>
+  <text x="1308" y="350" class="t">8  Instruction</text>
+  <text x="1308" y="376" class="b">Opus writes</text>
+  <text x="1308" y="398" class="b">instruction.md</text>
+  <text x="1308" y="420" class="b">Sonnet lists gaps</text>
+  <text x="1308" y="442" class="b">≤ 2 revise rounds</text>
+
+  <line x1="290" y1="400" x2="328" y2="400" class="line" marker-end="url(#arr)"/>
+  <line x1="590" y1="400" x2="628" y2="400" class="line" marker-end="url(#arr)"/>
+  <line x1="950" y1="400" x2="988" y2="400" class="line" marker-end="url(#arr)"/>
+  <line x1="1250" y1="400" x2="1288" y2="400" class="line" marker-end="url(#arr)"/>
+
+  <path d="M790,480 V535 H165 V482" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrRed)"/>
+  <text x="200" y="527" font-size="14" fill="#B91C1C">fail: problems + pytest tail → same agent session (≤ 2 repairs)</text>
+
+  <path d="M1415,480 V590 H170 V618" class="line" marker-end="url(#arr)"/>
+
+  <!-- Row C -->
+  <rect x="40" y="620" width="260" height="140" rx="10" class="det"/>
+  <text x="58" y="650" class="t">9  Package</text>
+  <text x="58" y="676" class="b">Harbor 0.25 task dir</text>
+  <text x="58" y="698" class="b">fail_to_pass.json</text>
+  <text x="58" y="720" class="b">pass_to_pass.json</text>
+
+  <rect x="340" y="620" width="330" height="140" rx="10" class="dock"/>
+  <text x="358" y="650" class="t">10  Harbor validation</text>
+  <text x="358" y="676" class="b">nop → expect 0.0 and</text>
+  <text x="358" y="698" class="b">  0 regression failures</text>
+  <text x="358" y="720" class="b">oracle → expect 1.0</text>
+  <text x="358" y="742" class="s">plus harbor lint</text>
+
+  <rect x="710" y="620" width="280" height="140" rx="10" class="det"/>
+  <text x="728" y="650" class="t">11  Report</text>
+  <text x="728" y="676" class="b">REPORT.md, summary.json</text>
+  <text x="728" y="698" class="b">failure cases, repairs</text>
+  <text x="728" y="720" class="b">surviving mutants</text>
+  <text x="728" y="742" class="b">model cost per call</text>
+
+  <line x1="300" y1="690" x2="338" y2="690" class="line" marker-end="url(#arr)"/>
+  <line x1="670" y1="690" x2="708" y2="690" class="line" marker-end="url(#arr)"/>
+  <path d="M170,760 V800 H1018" class="line" marker-end="url(#arr)"/>
+  <text x="560" y="820" class="s">writes</text>
+
+  <!-- Task package -->
+  <rect x="1020" y="600" width="550" height="380" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <text x="1040" y="630" class="t">Harbor task package (one per task)</text>
+  <text x="1040" y="660" class="m">tasks/click@8.5.1-cf19179/&lt;id&gt;/</text>
+  <text x="1060" y="688" class="m">instruction.md</text><text x="1300" y="688" class="mc">only file the solver sees</text>
+  <text x="1060" y="714" class="m">task.toml</text><text x="1300" y="714" class="mc">base_commit, license, metadata</text>
+  <text x="1060" y="740" class="m">environment/Dockerfile</text><text x="1300" y="740" class="mc">base commit only, no remote</text>
+  <text x="1060" y="766" class="m">solution/solve.sh</text><text x="1300" y="766" class="mc">git apply solution.patch</text>
+  <text x="1060" y="792" class="m">solution/solution.patch</text>
+  <text x="1060" y="818" class="m">tests/test.sh</text><text x="1300" y="818" class="mc">git checkout base -- tests/</text>
+  <text x="1060" y="844" class="m">tests/grade.py</text><text x="1300" y="844" class="mc">p2p fail → 0, else f2p share</text>
+  <text x="1060" y="870" class="m">tests/harbor_collect.py</text><text x="1300" y="870" class="mc">per-test outcomes</text>
+  <text x="1060" y="896" class="m">tests/feature/test_feature_*.py</text>
+  <text x="1060" y="922" class="m">tests/fail_to_pass.json</text>
+  <text x="1060" y="948" class="m">tests/pass_to_pass.json</text>
+
+  <!-- Legend -->
+  <rect x="40" y="860" width="24" height="18" rx="3" class="llm"/>
+  <text x="74" y="875" class="b">model step (Claude Code CLI: claude-opus-5-5, claude-sonnet-5-5)</text>
+  <rect x="40" y="892" width="24" height="18" rx="3" class="det"/>
+  <text x="74" y="907" class="b">deterministic Python (git, diff, selection, grading)</text>
+  <rect x="40" y="924" width="24" height="18" rx="3" class="dock"/>
+  <text x="74" y="939" class="b">runs in Docker (same Dockerfile Harbor builds)</text>
+  <text x="40" y="972" class="s">Evidence per run: runs/&lt;run&gt;/llm/ (every prompt and reply), llm_calls.json, harbor-jobs/, validation.json, REPORT.md</text>
+</svg>

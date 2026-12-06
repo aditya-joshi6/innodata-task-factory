@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/command-aliases"
+    },
+    "trial_name": "command-aliases__7awfVPp",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/command-aliases/oracle/2026-12-06__22-11-19",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b7ba32f1-8ae4-4ac7-b70f-11adb9c58a9d"
+}

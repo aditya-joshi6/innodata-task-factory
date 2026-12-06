@@ -1,0 +1,260 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFF......................................................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...................................................sssssssssssssssssssss [ 64%]
+..................ss.................................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+......................s................................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_success_returns_self ___________________________
+
+runner = <click.testing.CliRunner object at 0xffffb51a6780>
+
+    def test_success_returns_self(runner):
+        result = runner.invoke(exits, ["0"])
+>       assert result.check() is result
+               ^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:40: AttributeError
+______________________ test_expected_nonzero_returns_self ______________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefa930>
+
+    def test_expected_nonzero_returns_self(runner):
+        result = runner.invoke(exits, ["3"])
+>       assert result.check(3) is result
+               ^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:46: AttributeError
+___________ test_expected_code_with_unhandled_exception_returns_self ___________
+
+runner = <click.testing.CliRunner object at 0xffffaeefc470>
+
+    def test_expected_code_with_unhandled_exception_returns_self(runner):
+        """Only the exit code matters, not whether an exception was captured."""
+        result = runner.invoke(crashes)
+>       assert result.check(1) is result
+               ^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:53: AttributeError
+_______________________ test_exit_mismatch_message[0-3] ________________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefc0e0>, expected = 0
+actual = 3
+
+    @pytest.mark.parametrize(("expected", "actual"), [(0, 3), (2, 3)])
+    def test_exit_mismatch_message(runner, expected, actual):
+        result = runner.invoke(exits, [str(actual)])
+        assert isinstance(result.exception, SystemExit)
+        assert result.exc_info is not None
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           result.check(expected)
+            ^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:63: AttributeError
+_______________________ test_exit_mismatch_message[2-3] ________________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefd730>, expected = 2
+actual = 3
+
+    @pytest.mark.parametrize(("expected", "actual"), [(0, 3), (2, 3)])
+    def test_exit_mismatch_message(runner, expected, actual):
+        result = runner.invoke(exits, [str(actual)])
+        assert isinstance(result.exception, SystemExit)
+        assert result.exc_info is not None
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           result.check(expected)
+            ^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:63: AttributeError
+_______________________ test_unhandled_exception_message _______________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefe270>
+
+    def test_unhandled_exception_message(runner):
+        result = runner.invoke(crashes)
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           result.check()
+            ^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:75: AttributeError
+_______________________ test_chained_exception_traceback _______________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefed20>
+
+    def test_chained_exception_traceback(runner):
+        @click.command()
+        def cli():
+            try:
+                raise KeyError("cause")
+            except KeyError as e:
+                raise RuntimeError("effect") from e
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           runner.invoke(cli).check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:96: AttributeError
+_______________________ test_unexpected_success_message ________________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefb740>
+
+    def test_unexpected_success_message(runner):
+        """A successful exit leaves ``exception`` as ``None`` while ``exc_info`` is
+        set, so the traceback is shown.
+        """
+        result = runner.invoke(exits, ["0"])
+        assert result.exception is None
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           result.check(1)
+            ^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:111: AttributeError
+______________________ test_no_exc_info_has_no_traceback _______________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefd8e0>
+
+    def test_no_exc_info_has_no_traceback(runner):
+        result = make_result(runner, b"out\n", exception=ValueError("broken"))
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           result.check()
+            ^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:123: AttributeError
+________________________ test_output_is_not_stripped[] _________________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefe720>, output = ''
+
+    @pytest.mark.parametrize("output", ["", "  \n\n padded \t\n\n", "no newline"])
+    def test_output_is_not_stripped(runner, output):
+        with pytest.raises(AssertionError) as exc_info:
+>           make_result(runner, output.encode()).check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:131: AttributeError
+______________ test_output_is_not_stripped[  \n\n padded \t\n\n] _______________
+
+runner = <click.testing.CliRunner object at 0xffffaeeffda0>
+output = '  \n\n padded \t\n\n'
+
+    @pytest.mark.parametrize("output", ["", "  \n\n padded \t\n\n", "no newline"])
+    def test_output_is_not_stripped(runner, output):
+        with pytest.raises(AssertionError) as exc_info:
+>           make_result(runner, output.encode()).check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:131: AttributeError
+___________________ test_output_is_not_stripped[no newline] ____________________
+
+runner = <click.testing.CliRunner object at 0xffffaeefc8f0>
+output = 'no newline'
+
+    @pytest.mark.parametrize("output", ["", "  \n\n padded \t\n\n", "no newline"])
+    def test_output_is_not_stripped(runner, output):
+        with pytest.raises(AssertionError) as exc_info:
+>           make_result(runner, output.encode()).check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:131: AttributeError
+_____________________ test_output_mixes_stdout_and_stderr ______________________
+
+runner = <click.testing.CliRunner object at 0xffffaeeffef0>
+
+    def test_output_mixes_stdout_and_stderr(runner):
+        @click.command()
+        def cli():
+            click.echo("one")
+            click.echo("two", err=True)
+            click.echo("three")
+            raise SystemExit(4)
+    
+        with pytest.raises(AssertionError) as exc_info:
+>           runner.invoke(cli).check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:145: AttributeError
+___________________________ test_undecodable_output ____________________________
+
+    def test_undecodable_output():
+        """Output that is invalid in the runner's charset doesn't hide the failure."""
+        with pytest.raises(AssertionError) as exc_info:
+>           make_result(CliRunner(charset="utf-8"), b"\xff\r\n").check()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:155: AttributeError
+_________________________ test_result_is_not_modified __________________________
+
+runner = <click.testing.CliRunner object at 0xffffaef05b20>
+
+    def test_result_is_not_modified(runner):
+        result = runner.invoke(crashes)
+        before = dict(vars(result))
+>       result.check(1)
+        ^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'check'
+
+tests/test_feature_result_check_exit_code.py:163: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_result_check_exit_code.py::test_success_returns_self
+FAILED tests/test_feature_result_check_exit_code.py::test_expected_nonzero_returns_self
+FAILED tests/test_feature_result_check_exit_code.py::test_expected_code_with_unhandled_exception_returns_self
+FAILED tests/test_feature_result_check_exit_code.py::test_exit_mismatch_message[0-3]
+FAILED tests/test_feature_result_check_exit_code.py::test_exit_mismatch_message[2-3]
+FAILED tests/test_feature_result_check_exit_code.py::test_unhandled_exception_message
+FAILED tests/test_feature_result_check_exit_code.py::test_chained_exception_traceback
+FAILED tests/test_feature_result_check_exit_code.py::test_unexpected_success_message
+FAILED tests/test_feature_result_check_exit_code.py::test_no_exc_info_has_no_traceback
+FAILED tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[]
+FAILED tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[  \n\n padded \t\n\n]
+FAILED tests/test_feature_result_check_exit_code.py::test_output_is_not_stripped[no newline]
+FAILED tests/test_feature_result_check_exit_code.py::test_output_mixes_stdout_and_stderr
+FAILED tests/test_feature_result_check_exit_code.py::test_undecodable_output
+FAILED tests/test_feature_result_check_exit_code.py::test_result_is_not_modified
+15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 1.96s

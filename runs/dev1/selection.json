@@ -1,0 +1,14 @@
+[
+  "option-exclusive-with",
+  "group-command-sections",
+  "command-aliases",
+  "default-map-key-normalization",
+  "prompt-max-attempts",
+  "bytesize-param-type",
+  "result-check-exit-code",
+  "choice-completion-help",
+  "option-multiple-separator",
+  "group-prefix-matching",
+  "key-value-param-type",
+  "command-examples-section"
+]

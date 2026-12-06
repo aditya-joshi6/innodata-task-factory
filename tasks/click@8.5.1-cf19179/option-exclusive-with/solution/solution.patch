@@ -1,0 +1,187 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..f9f337f 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Option` accepts a new `exclusive_with` argument, naming the parameters that
++  cannot be used together with it. Explicitly providing conflicting parameters, on the
++  command line or through environment variables, is a usage error.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/options.md b/docs/options.md
+index df78abb..9f5cc40 100644
+--- a/docs/options.md
++++ b/docs/options.md
+@@ -566,6 +566,30 @@ wins the parameter slot. The full arbitration policy (source precedence,
+ explicit-beats-auto tie-break, last-declared fallback) is enumerated under
+ [Option value resolution](#option-value-resolution).
+ 
++## Mutually Exclusive Options
++
++Use `exclusive_with` to reject options that must not be combined. It takes the name of
++another parameter, or a sequence of names. These are the Python names of the parameters,
++not their flags. The relation is symmetric, so declare it on only one of the options.
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.option('--json', is_flag=True, exclusive_with='yaml')
++    @click.option('--yaml', is_flag=True)
++    def export(json, yaml):
++        click.echo(f"json={json} yaml={yaml}")
++
++.. click:run::
++
++    invoke(export, args=['--json'])
++    invoke(export, args=['--yaml', '--json'])
++```
++
++Only values given on the command line or through environment variables conflict. Values
++from defaults, `default_map`, and prompts don't.
++
+ ## Option value resolution
+ 
+ This section enumerates the rules Click applies when computing the value
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8c1da8d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,7 +1371,9 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params = self.get_params(ctx)
++
++        for param in iter_params_for_processing(param_order, params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -1384,6 +1386,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_exclusive_options(ctx, param_order, params)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1402,62 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_exclusive_options(
++        self,
++        ctx: Context,
++        param_order: cabc.Sequence[Parameter],
++        params: cabc.Sequence[Parameter],
++    ) -> None:
++        """Fail on the first pair of explicitly provided parameters that conflict
++        according to :attr:`Option.exclusive_with`.
++
++        :param param_order: Parameters in the order the user invoked them.
++        :param params: Parameters in the order they were declared.
++        """
++
++        def is_explicit(name: str) -> bool:
++            return ctx.get_parameter_source(name) in {
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++            }
++
++        # Several options can share a name (feature switches). Prefer the one the user
++        # invoked, so that the error doesn't mention an option they didn't use.
++        params_by_name: dict[str, Parameter] = {}
++
++        for param in (*param_order, *params):
++            params_by_name.setdefault(param.name, param)
++
++        for param in params:
++            if not isinstance(param, Option) or not is_explicit(param.name):
++                continue
++
++            for other_name in param.exclusive_with:
++                other = params_by_name.get(other_name)
++
++                # A parameter can't conflict with itself.
++                if (
++                    other is None
++                    or other_name == param.name
++                    or not is_explicit(other_name)
++                ):
++                    continue
++
++                if isinstance(other, Option) and other.opts:
++                    other_hint = other.opts[0]
++                else:
++                    other_hint = other.human_readable_name
++
++                ctx.fail(
++                    _(
++                        "Option '{option}' cannot be used together with '{other}'."
++                    ).format(
++                        # Only secondary flags were declared if ``opts`` is empty.
++                        option=param.opts[0] if param.opts else param.name,
++                        other=other_hint,
++                    )
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,8 +2993,17 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param exclusive_with: The name, or a sequence of names, of parameters that
++        cannot be used together with this option. These are parameter names,
++        such as ``"yaml"``, not flags. Only values from the command line or
++        environment variables conflict. The relation is symmetric, so it only
++        needs to be declared on one side. Names that don't match a parameter of
++        the command are ignored.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``exclusive_with`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3049,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    exclusive_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3070,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3126,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if exclusive_with is None:
++            self.exclusive_with = ()
++        elif isinstance(exclusive_with, str):
++            self.exclusive_with = (exclusive_with,)
++        else:
++            self.exclusive_with = tuple(exclusive_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

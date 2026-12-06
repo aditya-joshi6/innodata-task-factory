@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/bytesize-param-type"
+    },
+    "trial_name": "bytesize-param-type__JRHFcQ5",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/bytesize-param-type/oracle/2026-12-06__22-10-57",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "24ca86ec-55f1-4ee9-9487-ba1dd22788ba"
+}

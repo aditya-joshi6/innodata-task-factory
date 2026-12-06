@@ -1,0 +1,27 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 13,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_group_command_sections.py::test_command_collection_groups_across_sources",
+   "tests/test_feature_group_command_sections.py::test_commands_section_merges_with_default",
+   "tests/test_feature_group_command_sections.py::test_decorators_full_help_page",
+   "tests/test_feature_group_command_sections.py::test_hidden_commands_do_not_affect_sections",
+   "tests/test_feature_group_command_sections.py::test_info_dict_unchanged",
+   "tests/test_feature_group_command_sections.py::test_no_default_heading_if_all_custom",
+   "tests/test_feature_group_command_sections.py::test_only_default_heading_is_translated",
+   "tests/test_feature_group_command_sections.py::test_only_default_sections_match_plain_output",
+   "tests/test_feature_group_command_sections.py::test_order_follows_list_commands[DefinitionOrderGroup-Commands:\\n  c  Do c.\\n\\nZeta:\\n  e  Do e.\\n  b  Do b.\\n\\nAlpha:\\n  d  Do d.\\n  a  Do a.\\n]",
+   "tests/test_feature_group_command_sections.py::test_order_follows_list_commands[Group-Commands:\\n  c  Do c.\\n\\nAlpha:\\n  a  Do a.\\n  d  Do d.\\n\\nZeta:\\n  b  Do b.\\n  e  Do e.\\n]",
+   "tests/test_feature_group_command_sections.py::test_section_attribute",
+   "tests/test_feature_group_command_sections.py::test_section_name_is_used_exactly",
+   "tests/test_feature_group_command_sections.py::test_widths_per_section_but_shared_short_help_limit"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

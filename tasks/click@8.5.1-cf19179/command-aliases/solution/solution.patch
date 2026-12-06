@@ -1,0 +1,210 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..3df6de1 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Command` accepts a new `aliases` argument, a list of alternative names.
++  {class}`Group` resolves subcommands by their aliases, and shows them next to the
++  command's name in its help.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/extending-click.md b/docs/extending-click.md
+index 41bde26..064ab90 100644
+--- a/docs/extending-click.md
++++ b/docs/extending-click.md
+@@ -75,10 +75,31 @@ def cli():
+ Many tools support aliases for commands. For example, you can configure `git` to accept `git ci` as alias for
+ `git commit`. Other tools also support auto-discovery for aliases by automatically shortening them.
+ 
+-It's possible to customize {class}`Group` to provide this functionality. As explained in {ref}`custom-groups`, a group
+-provides two methods: {meth}`~Group.list_commands` and {meth}`~Group.get_command`. In this particular case, you only
+-need to override the latter as you generally don't want to enumerate the aliases on the help page in order to avoid
+-confusion.
++To give a command a fixed set of aliases, pass `aliases` when declaring it. The aliases are shown next to the command's
++name in the group's help, and are not offered by shell completion.
++
++```{eval-rst}
++.. click:example::
++
++    @click.group()
++    def cli():
++        pass
++
++    @cli.command(aliases=["rm", "del"])
++    def remove():
++        """Remove a file."""
++        click.echo("Removed.")
++
++.. click:run::
++
++    invoke(cli, args=["--help"])
++    invoke(cli, args=["rm"])
++```
++
++For other behavior, such as shortened names, it's possible to customize {class}`Group`. As explained in
++{ref}`custom-groups`, a group provides two methods: {meth}`~Group.list_commands` and {meth}`~Group.get_command`. In this
++particular case, you only need to override the latter as you generally don't want to enumerate every accepted prefix on
++the help page in order to avoid confusion.
+ 
+ The following example implements a subclass of {class}`Group` that accepts a prefix for a command. If there was a
+ command called `push`, it would accept `pus` as an alias (so long as it was unique):
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..23ac9ce 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -984,6 +984,12 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param aliases: alternative names that a :class:`Group` accepts for this
++                    command. They are shown next to the command's name in the
++                    group's help.
++
++    .. versionchanged:: 8.6.0
++        Added the ``aliases`` parameter.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1038,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    aliases: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1054,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1084,11 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: alternative names a :class:`Group` accepts for this command, in
++        #: the order they are shown in the group's help.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.aliases = tuple(aliases) if aliases is not None else ()
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1959,8 +1972,45 @@ class Group(Command):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
++
++        If no command is registered as ``cmd_name``, commands are matched by
++        their :attr:`~Command.aliases`. If multiple commands declare the same
++        alias, the last one added is returned.
++
++        .. versionchanged:: 8.6.0
++            Commands can be looked up by their aliases.
+         """
+-        return self.commands.get(cmd_name)
++        rv = self.commands.get(cmd_name)
++
++        if rv is not None:
++            return rv
++
++        for cmd in reversed(list(self.commands.values())):
++            if cmd_name in cmd.aliases:
++                return cmd
++
++        return None
++
++    def _is_alias(self, ctx: Context, cmd_name: str, cmd: Command) -> bool:
++        """Whether looking up ``cmd_name`` found ``cmd`` by one of its aliases
++        rather than by a name it is registered as.
++        """
++        return cmd_name in cmd.aliases and cmd_name not in self.list_commands(ctx)
++
++    def _get_primary_name(self, ctx: Context, cmd_name: str, cmd: Command) -> str:
++        """Get the name ``cmd`` is registered as if ``cmd_name`` is one of its
++        aliases. Otherwise, return ``cmd_name`` unchanged.
++        """
++        if not self._is_alias(ctx, cmd_name, cmd):
++            return cmd_name
++
++        # A command can be registered as something other than its own name.
++        # Try its own name first, it's the most likely.
++        for name in sorted(self.list_commands(ctx), key=lambda x: x != cmd.name):
++            if self.get_command(ctx, name) is cmd:
++                return name
++
++        return cmd.name or cmd_name
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1988,6 +2038,9 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
++            if cmd.aliases:
++                subcommand = f"{subcommand} ({', '.join(cmd.aliases)})"
++
+             commands.append((subcommand, cmd))
+ 
+         # allow for 3 times the default spacing
+@@ -2109,7 +2162,11 @@ class Group(Command):
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+-        return cmd_name if cmd else None, cmd, args[1:]
++
++        if cmd is None:
++            return None, None, args[1:]
++
++        return self._get_primary_name(ctx, cmd_name, cmd), cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks
+@@ -2173,19 +2230,31 @@ class CommandCollection(Group):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         rv = super().get_command(ctx, cmd_name)
+ 
+-        if rv is not None:
++        if rv is not None and cmd_name in self.commands:
+             return rv
+ 
++        # A name in any source takes precedence over an alias, so keep looking
++        # after finding an alias.
+         for source in self.sources:
+-            rv = source.get_command(ctx, cmd_name)
++            cmd = source.get_command(ctx, cmd_name)
+ 
+-            if rv is not None:
+-                if self.chain:
+-                    _check_nested_chain(self, cmd_name, rv)
++            if cmd is None:
++                continue
+ 
+-                return rv
++            is_alias = source._is_alias(ctx, cmd_name, cmd)
+ 
+-        return None
++            if is_alias and rv is not None:
++                continue
++
++            if self.chain:
++                _check_nested_chain(self, cmd_name, cmd)
++
++            rv = cmd
++
++            if not is_alias:
++                break
++
++        return rv
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         rv: set[str] = set(super().list_commands(ctx))

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/command-aliases"
+    },
+    "trial_name": "command-aliases__X9y3hdG",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/command-aliases/nop/2026-12-06__22-11-09",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7257320e-b8fc-4a69-94c1-8f9521823997"
+}

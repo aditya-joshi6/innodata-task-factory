@@ -1,0 +1,190 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..9ca7b3c 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `normalize_default_map_keys` parameter to {class}`Context`. When enabled,
++  `default_map` keys for parameters and subcommands can be written with either
++  dashes or underscores.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/commands.md b/docs/commands.md
+index ba064f5..ffaf4e9 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -380,6 +380,30 @@ default_map = {
+ }
+ ```
+ 
++### Dashes and underscores in keys
++
++```{versionadded} 8.6.0
++```
++
++Configuration files often spell keys with dashes, such as `dry-run`, while the
++parameter is named `dry_run`. Set `normalize_default_map_keys=True` on the
++{class}`Context`, for example through `context_settings`, to accept either
++spelling for parameter and subcommand names. Subcommands inherit the setting. If
++both spellings are present, the one that matches the name exactly is used.
++
++```python
++@click.group(context_settings={"normalize_default_map_keys": True})
++def cli():
++    pass
++
++@cli.command("run-tests")
++@click.option("--dry-run", is_flag=True)
++def run_tests(dry_run):
++    click.echo(dry_run)
++
++cli(default_map={"run_tests": {"dry-run": True}})
++```
++
+ ## Context Defaults
+ 
+ ```{versionadded} 2.0
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c1cb4a6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,14 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param normalize_default_map_keys: Allow keys in :attr:`default_map` to
++        be written with dashes or underscores, for both parameter and
++        subcommand names. An exact match always takes precedence. If this
++        value is not set, it defaults to the value from the parent context,
++        or ``False`` if there is no parent.
++
++    .. versionchanged:: 8.6.0
++        Added the ``normalize_default_map_keys`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +344,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    normalize_default_map_keys: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +369,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        normalize_default_map_keys: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -387,6 +397,18 @@ class Context:
+         self.obj = obj
+         self._meta = getattr(parent, "meta", {})
+ 
++        if normalize_default_map_keys is None:
++            if parent is not None:
++                normalize_default_map_keys = parent.normalize_default_map_keys
++            else:
++                normalize_default_map_keys = False
++
++        #: Indicates if :attr:`default_map` keys can be written with either
++        #: dashes or underscores.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.normalize_default_map_keys = normalize_default_map_keys
++
+         #: A dictionary (-like object) with defaults for parameters.
+         if (
+             default_map is None
+@@ -394,7 +416,19 @@ class Context:
+             and parent is not None
+             and parent.default_map is not None
+         ):
+-            default_map = parent.default_map.get(info_name)
++            default_map_key = info_name
++
++            if normalize_default_map_keys:
++                for key in (
++                    info_name,
++                    info_name.replace("-", "_"),
++                    info_name.replace("_", "-"),
++                ):
++                    if key in parent.default_map:
++                        default_map_key = key
++                        break
++
++            default_map = parent.default_map.get(default_map_key)
+ 
+         self.default_map = default_map
+ 
+@@ -762,6 +796,25 @@ class Context:
+             self.obj = rv = object_type()
+         return rv
+ 
++    def _default_map_key(self, name: str) -> str:
++        """Get the key to use to look up the parameter ``name`` in
++        :attr:`default_map`.
++
++        This is ``name`` itself, unless :attr:`normalize_default_map_keys` is
++        enabled and only the spelling with dashes is present.
++        """
++        if (
++            self.normalize_default_map_keys
++            and self.default_map is not None
++            and name not in self.default_map
++        ):
++            dashed_name = name.replace("_", "-")
++
++            if dashed_name in self.default_map:
++                return dashed_name
++
++        return name
++
+     def _default_map_has(self, name: str | None) -> bool:
+         """Check if :attr:`default_map` contains a real value for ``name``.
+ 
+@@ -769,12 +822,11 @@ class Context:
+         ``name`` is ``None``, or the stored value is the internal
+         :data:`UNSET` sentinel.
+         """
+-        return (
+-            name is not None
+-            and self.default_map is not None
+-            and name in self.default_map
+-            and self.default_map[name] is not UNSET
+-        )
++        if name is None or self.default_map is None:
++            return False
++
++        key = self._default_map_key(name)
++        return key in self.default_map and self.default_map[key] is not UNSET
+ 
+     @t.overload
+     def lookup_default(
+@@ -793,6 +845,10 @@ class Context:
+         :param call: If the default is a callable, call it. Disable to
+             return the callable instead.
+ 
++        .. versionchanged:: 8.6.0
++            A key written with dashes is matched if
++            :attr:`normalize_default_map_keys` is enabled.
++
+         .. versionchanged:: 8.0
+             Added the ``call`` parameter.
+         """
+@@ -801,7 +857,7 @@ class Context:
+ 
+         # Assert to make the type checker happy.
+         assert self.default_map is not None
+-        value = self.default_map[name]
++        value = self.default_map[self._default_map_key(name)]
+ 
+         if call and callable(value):
+             return value()

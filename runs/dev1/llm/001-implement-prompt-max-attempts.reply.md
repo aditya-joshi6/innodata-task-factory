@@ -1,0 +1,5 @@
+The feature works, but **your exact full-suite command still fails**. It stops while collecting `tests/test_deprecations.py` because `click` isn't installed in that venv, and it fails the same way on untouched 8.5.1. With temporary package metadata on `PYTHONPATH` (venv not modified), the full suite passes: 2448 passed, 25 skipped, 1 xfailed. To fix it for good, install the checkout into the venv.
+
+1. **Source:** `prompt()` takes `max_attempts` and raises `Abort` once invalid values and confirmation mismatches together reach the limit. `Option` validates, stores and forwards `prompt_max_attempts`, which has no effect on boolean flags because they use `confirm()`.
+2. **Tests:** `tests/test_feature_prompt_max_attempts.py` has 15 test cases; all fail on the original source and pass now. No existing test files were changed.
+3. **Docs:** I updated the docstrings, added a "Limiting Attempts" section to `docs/prompts.md`, and started an unreleased 8.6.0 section in `CHANGES.md`, since 8.5.1 is already released. Nothing is committed.

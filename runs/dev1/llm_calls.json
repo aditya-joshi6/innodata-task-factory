@@ -1,0 +1,178 @@
+[
+  {
+    "tag": "propose",
+    "model": "claude-opus-5-5",
+    "seconds": 9691.7,
+    "cost_usd": 1.2926650000000002,
+    "turns": 4,
+    "session_id": "c17725ba-2533-4d7a-9fac-db6224898c3d"
+  },
+  {
+    "tag": "implement-result-check-exit-code",
+    "model": "claude-opus-5-5",
+    "seconds": 50.9,
+    "cost_usd": 0.36344,
+    "turns": 4,
+    "session_id": "c558c1ab-3530-4f98-8b96-9db2aa808c45"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 13.1,
+    "cost_usd": 0.0831336,
+    "turns": 1,
+    "session_id": "25fd616a-2e1b-41c3-942c-73f293973491"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 3.8,
+    "cost_usd": 0.020300699999999998,
+    "turns": 1,
+    "session_id": "122380c8-e399-4add-8e0c-819b296bdd95"
+  },
+  {
+    "tag": "implement-group-command-sections",
+    "model": "claude-opus-5-5",
+    "seconds": 65.3,
+    "cost_usd": 0.5369337999999999,
+    "turns": 8,
+    "session_id": "6b3486c1-f7d4-4f37-948c-a59f0fceda49"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 12.6,
+    "cost_usd": 0.09416160000000001,
+    "turns": 1,
+    "session_id": "95353d81-75d0-4048-b3c2-e31892de9724"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 6.7,
+    "cost_usd": 0.0347809,
+    "turns": 1,
+    "session_id": "4e15950e-8886-48dd-9e36-4606dfef62ce"
+  },
+  {
+    "tag": "implement-default-map-key-normalization",
+    "model": "claude-opus-5-5",
+    "seconds": 63.5,
+    "cost_usd": 0.46042779999999994,
+    "turns": 6,
+    "session_id": "505bc92f-5c3c-43f6-b2c8-058f3b2999dd"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 13.3,
+    "cost_usd": 0.08639720000000001,
+    "turns": 1,
+    "session_id": "c9d8603d-2eae-44aa-944b-33f965a4dd08"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 7.3,
+    "cost_usd": 0.028320699999999997,
+    "turns": 1,
+    "session_id": "f703350c-e317-4f69-bad3-29d87b44ff9a"
+  },
+  {
+    "tag": "implement-prompt-max-attempts",
+    "model": "claude-opus-5-5",
+    "seconds": 63.8,
+    "cost_usd": 0.4795804,
+    "turns": 5,
+    "session_id": "bcd2520e-cac4-4c73-919c-c389a63d7abf"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 13.7,
+    "cost_usd": 0.0862092,
+    "turns": 1,
+    "session_id": "db9dbe69-5188-4e09-ab8f-1a7e68fd214b"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 6.7,
+    "cost_usd": 0.0260047,
+    "turns": 1,
+    "session_id": "64a6c7d9-531e-4bee-8558-f1dcfa98acac"
+  },
+  {
+    "tag": "implement-bytesize-param-type",
+    "model": "claude-opus-5-5",
+    "seconds": 81.8,
+    "cost_usd": 0.5087284,
+    "turns": 7,
+    "session_id": "824a302b-85ff-47fd-b9a7-6f35130254a7"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 16.8,
+    "cost_usd": 0.0927332,
+    "turns": 1,
+    "session_id": "90e6c275-cd93-4f5a-8ab5-e7043176055d"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 7.0,
+    "cost_usd": 0.0249667,
+    "turns": 1,
+    "session_id": "a165e069-b68a-4832-aa26-05142ca19b67"
+  },
+  {
+    "tag": "implement-command-aliases",
+    "model": "claude-opus-5-5",
+    "seconds": 88.8,
+    "cost_usd": 0.6108836,
+    "turns": 6,
+    "session_id": "66beb693-80e3-4d0d-ab13-8fa68efdb942"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 16.9,
+    "cost_usd": 0.1041972,
+    "turns": 1,
+    "session_id": "8343610b-54b8-4c8d-a015-ca183fbb6d5c"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 9.4,
+    "cost_usd": 0.030906700000000002,
+    "turns": 1,
+    "session_id": "f2d538c0-28ad-4b31-b7cf-f146331485fb"
+  },
+  {
+    "tag": "implement-option-exclusive-with",
+    "model": "claude-opus-5-5",
+    "seconds": 95.2,
+    "cost_usd": 0.7739164000000001,
+    "turns": 10,
+    "session_id": "314692d2-8271-42bb-aac2-42479775bd39"
+  },
+  {
+    "tag": "instruction",
+    "model": "claude-opus-5-5",
+    "seconds": 17.2,
+    "cost_usd": 0.1028812,
+    "turns": 1,
+    "session_id": "af9aebec-66c3-4e5f-b4cc-e43152be4f87"
+  },
+  {
+    "tag": "review",
+    "model": "claude-sonnet-5-5",
+    "seconds": 7.3,
+    "cost_usd": 0.031054699999999998,
+    "turns": 1,
+    "session_id": "37f4d6f6-fbaa-4170-b791-33122c6b6744"
+  }
+]
