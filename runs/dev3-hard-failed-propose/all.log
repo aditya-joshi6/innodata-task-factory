@@ -1,0 +1,23 @@
+[23:02:50] run dir: runs/dev3-hard
+[23:02:50] baseline ok: 2434 regression tests at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[23:02:52] llm[propose] model=claude-opus-5-5 tools=no auth=claude login
+[23:03:00] llm[propose] done in 9s cost=$0.10
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "~/innodata-hack/task-factory/factory/__main__.py", line 3, in <module>
+    main()
+    ~~~~^^
+  File "~/innodata-hack/task-factory/factory/cli.py", line 191, in main
+    globals()[f"cmd_{args.command}"](cfg, run, args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/innodata-hack/task-factory/factory/cli.py", line 167, in cmd_all
+    cmd_propose(cfg, run, args)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "~/innodata-hack/task-factory/factory/cli.py", line 55, in cmd_propose
+    ideas = propose.propose(cfg, llm, cfg.gen["n_candidates"])
+  File "~/innodata-hack/task-factory/factory/propose.py", line 83, in propose
+    idea["id"] = re.sub(r"[^a-z0-9-]+", "-", idea["id"].lower()).strip("-")[:48]
+                                             ~~~~^^^^^^
+KeyError: 'id'
+all exit=1
