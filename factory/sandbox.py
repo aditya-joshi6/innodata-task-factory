@@ -7,6 +7,7 @@ so pipeline-side verification sees exactly the environment Harbor will build.
 from __future__ import annotations
 
 import json
+import subprocess
 import shutil
 import tempfile
 from pathlib import Path
@@ -36,9 +37,24 @@ def build_base_image(cfg: Config, force: bool = False) -> str:
 
 
 def _docker(cfg: Config, work: Path, script: str, timeout: float = 900) -> None:
-    run(["docker", "run", "--rm", "--network", "none",
-         "-v", f"{work}:/work", "-v", f"{TEMPLATES}:/harness:ro",
-         cfg.base_image, "bash", "-c", script], check=False, timeout=timeout)
+    """Run `script` in a fresh, offline container of the base image.
+
+    Inputs and outputs move with `docker cp` instead of bind mounts, so the
+    pipeline also works when it runs inside a container that talks to the
+    host's Docker daemon (Docker-out-of-Docker), where host paths differ.
+    """
+    cid = run(["docker", "create", "--network", "none", cfg.base_image, "bash", "-c", script]).stdout.strip()
+    try:
+        run(["docker", "cp", f"{work}/.", f"{cid}:/work"])
+        run(["docker", "cp", f"{TEMPLATES}/.", f"{cid}:/harness"])
+        try:
+            run(["docker", "start", "-a", cid], check=False, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            log(f"container {cid[:12]} timed out after {timeout}s")
+            run(["docker", "kill", cid], check=False)
+        run(["docker", "cp", f"{cid}:/work/.", str(work)], check=False)
+    finally:
+        run(["docker", "rm", "-f", cid], check=False)
 
 
 def run_tests(cfg: Config, patches: list[str] = (), feature_tests: dict[str, str] | None = None,
