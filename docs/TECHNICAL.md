@@ -130,8 +130,11 @@ Result: 7 tasks were built and validated. The primary five are build-order items
 | Fairness review | `build.write_instruction` | Tested behaviour is stated in the instruction |
 | Harbor nop | `harbor_check` | Reward 0.0 and zero regression failures on the untouched repo |
 | Harbor oracle | `harbor_check` | Reward 1.0 with the reference patch |
+| Crash → null reward | `templates/grade.py` | If pytest produces no results file, no reward is written, so Harbor reports null (the spec's "environmental crash") instead of 0.0 |
 | harbor lint | `harbor_check.lint` | Output stored in `validation.json` |
 | Upstream test restore | `templates/test.sh` | Solver edits to existing tests have no effect |
+| Integrity check | `scripts/integrity_check.py` | Planted conftest, edited conftest and moved-tag cheats score 0.0; two of them scored 1.0 before hardening |
+| Docker-out-of-Docker run | `sandbox._docker` | Verification works inside a container using the host Docker socket (`docker cp`, no bind mounts) |
 | Shallow image, no remote | `templates/Dockerfile` | No future upstream history visible to the solver |
 
 Mutation results (score, killed/total, each mutant with file, line, operator and killer tests) are stored in the per-task state, summarised in `task.toml` (`mutation_score`) and `REPORT.md`.
@@ -156,6 +159,10 @@ The guidelines ask for documented manual fixes. Generated task files are not edi
 
 The REPORT.md "Failure cases" section is empty for `dev1` because every task passed verification on its first attempt. The four problems above were found by the pipeline's own checks (baseline, Docker verification, mutation results that looked too good) before the final run.
 
+## 9b. Repeatability
+
+A second run from scratch with one command (`python3 -m factory all --run dev2 --jobs 5 --tasks-dir runs/dev2/packages`) took 8 minutes and $4.42. It proposed a new set of 12 ideas and built 5 tasks; 5/5 pass the Harbor matrix, all on the first verification attempt, with mutation scores from 0.727 to 1.0 (`runs/dev2/REPORT.md`). Combined with `dev1`: 12/12 tasks pass.
+
 ## 10. Known limitations
 
 - **Mutation threshold does not reject tasks.** Below 0.6 the pipeline asks for stronger tests once. If the score stays low, the task is still packaged with its score recorded in `task.toml` and `REPORT.md`. In `dev1` every task scored 0.75 or higher, so this path did not trigger.
@@ -165,8 +172,6 @@ The REPORT.md "Failure cases" section is empty for `dev1` because every task pas
 - **Novelty check is symbol based.** It catches an upstream feature that introduced the same identifier. Common words (`section`, `check`, `separator`, `examples`) already exist at the base commit, so for those ideas the check passes without proving anything; the manual changelog review in A7 covers them for this run.
 - **Feature-vs-bug-fix is enforced by prompt and human review only.**
 - **Verifier hardening, residual risk.** The verifier closes the tag-move and planted-conftest routes (see section on the verifier). The environment is `shared` and the agent runs as root, so a determined solver could still modify site-packages or the Python install; that is the standard residual risk of SWE-bench-style in-container verifiers.
-- **An environment crash gives reward 0.0, not null.** If pytest writes no results file, `grade.py` treats all tests as not passing.
-- **Docker-in-Docker.** The pipeline bind-mounts host temp directories into containers. Inside a container that uses the host Docker socket, those paths do not exist on the host.
 - **The implementing agent runs on the host** with Bash allowed, scoped to the worktree by its working directory but not sandboxed.
 - **Image reproducibility.** `python:3.12-slim` is a floating tag and pytest's own dependencies are not pinned.
 - **Runtime.** Model calls dominate. In `dev1` the proposal took a few minutes and the 7 builds ran in parallel in about 2 minutes. `llm_calls.json` reports 10,353 s of model time, inflated because the laptop slept during the proposal call.

@@ -1,0 +1,29 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 15,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_strict_default_map.py::test_all_params_are_known",
+   "tests/test_feature_strict_default_map.py::test_empty_map_passes[None]",
+   "tests/test_feature_strict_default_map.py::test_empty_map_passes[default_map1]",
+   "tests/test_feature_strict_default_map.py::test_error_order",
+   "tests/test_feature_strict_default_map.py::test_group_checked_before_callback_and_subcommand",
+   "tests/test_feature_strict_default_map.py::test_group_looks_up_only_non_param_keys",
+   "tests/test_feature_strict_default_map.py::test_map_assigned_by_eager_callback",
+   "tests/test_feature_strict_default_map.py::test_param_sharing_subcommand_name",
+   "tests/test_feature_strict_default_map.py::test_setting_resolution",
+   "tests/test_feature_strict_default_map.py::test_skipped_for_resilient_parsing_and_help",
+   "tests/test_feature_strict_default_map.py::test_subcommand_section_checked_when_invoked",
+   "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map0-Unknown default_map key 'nmae'.]",
+   "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map1-Unknown default_map keys 'z', \"it's\", 'a'.]",
+   "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map2-Unknown default_map key '--name'.]",
+   "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map3-Unknown default_map key 1.]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

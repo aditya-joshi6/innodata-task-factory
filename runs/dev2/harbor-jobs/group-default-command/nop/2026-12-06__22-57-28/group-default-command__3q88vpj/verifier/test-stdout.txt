@@ -1,0 +1,72 @@
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_default_command.py::test_no_remaining_args[args0-False]
+FAILED tests/test_feature_group_default_command.py::test_no_remaining_args[args1-True]
+FAILED tests/test_feature_group_default_command.py::test_no_remaining_args[args2-False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args0-run files=['file.txt'] upper=True]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args1-run files=['a', 'status'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args2-run files=[''] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args3-run files=['-'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args4-run files=['file.txt'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args5-run files=['a'] upper=True]
+FAILED tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args6-run files=['--upper'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_known_subcommand[args0-status-status]
+FAILED tests/test_feature_group_default_command.py::test_known_subcommand[args1-status-status]
+FAILED tests/test_feature_group_default_command.py::test_known_subcommand[args2-status-status]
+FAILED tests/test_feature_group_default_command.py::test_known_subcommand[args3-run-run files=['status'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_known_subcommand[args4-run-run files=['File.TXT'] upper=False]
+FAILED tests/test_feature_group_default_command.py::test_unknown_group_option_is_not_forwarded
+FAILED tests/test_feature_group_default_command.py::test_default_command_usage
+FAILED tests/test_feature_group_default_command.py::test_no_args_is_help - Ty...
+FAILED tests/test_feature_group_default_command.py::test_group_help[kwargs0-[COMMAND] [ARGS]...]
+FAILED tests/test_feature_group_default_command.py::test_group_help[kwargs1-CMD]
+FAILED tests/test_feature_group_default_command.py::test_lookup_uses_get_command
+FAILED tests/test_feature_group_default_command.py::test_missing_default_command[args0]
+FAILED tests/test_feature_group_default_command.py::test_missing_default_command[args1]
+FAILED tests/test_feature_group_default_command.py::test_incompatible_parameters[chain]
+FAILED tests/test_feature_group_default_command.py::test_incompatible_parameters[invoke_without_command]
+FAILED tests/test_feature_group_default_command.py::test_result_callback - Ty...
+FAILED tests/test_feature_group_default_command.py::test_to_info_dict_unchanged
+FAILED tests/test_feature_group_default_command.py::test_shell_complete - Typ...
+28 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.49s
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 28,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_group_default_command.py::test_default_command_usage",
+   "tests/test_feature_group_default_command.py::test_group_help[kwargs0-[COMMAND] [ARGS]...]",
+   "tests/test_feature_group_default_command.py::test_group_help[kwargs1-CMD]",
+   "tests/test_feature_group_default_command.py::test_incompatible_parameters[chain]",
+   "tests/test_feature_group_default_command.py::test_incompatible_parameters[invoke_without_command]",
+   "tests/test_feature_group_default_command.py::test_known_subcommand[args0-status-status]",
+   "tests/test_feature_group_default_command.py::test_known_subcommand[args1-status-status]",
+   "tests/test_feature_group_default_command.py::test_known_subcommand[args2-status-status]",
+   "tests/test_feature_group_default_command.py::test_known_subcommand[args3-run-run files=['status'] upper=False]",
+   "tests/test_feature_group_default_command.py::test_known_subcommand[args4-run-run files=['File.TXT'] upper=False]",
+   "tests/test_feature_group_default_command.py::test_lookup_uses_get_command",
+   "tests/test_feature_group_default_command.py::test_missing_default_command[args0]",
+   "tests/test_feature_group_default_command.py::test_missing_default_command[args1]",
+   "tests/test_feature_group_default_command.py::test_no_args_is_help",
+   "tests/test_feature_group_default_command.py::test_no_remaining_args[args0-False]",
+   "tests/test_feature_group_default_command.py::test_no_remaining_args[args1-True]",
+   "tests/test_feature_group_default_command.py::test_no_remaining_args[args2-False]",
+   "tests/test_feature_group_default_command.py::test_result_callback",
+   "tests/test_feature_group_default_command.py::test_shell_complete",
+   "tests/test_feature_group_default_command.py::test_to_info_dict_unchanged",
+   "tests/test_feature_group_default_command.py::test_unknown_group_option_is_not_forwarded",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args0-run files=['file.txt'] upper=True]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args1-run files=['a', 'status'] upper=False]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args2-run files=[''] upper=False]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args3-run files=['-'] upper=False]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args4-run files=['file.txt'] upper=False]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args5-run files=['a'] upper=True]",
+   "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args6-run files=['--upper'] upper=False]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

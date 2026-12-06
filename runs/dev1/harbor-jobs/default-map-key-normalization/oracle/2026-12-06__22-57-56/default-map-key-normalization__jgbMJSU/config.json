@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/default-map-key-normalization"
+    },
+    "trial_name": "default-map-key-normalization__jgbMJSU",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/default-map-key-normalization/oracle/2026-12-06__22-57-56",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bbccdaec-129e-49bf-929d-a15720c4edc7"
+}

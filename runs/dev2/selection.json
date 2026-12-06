@@ -1,0 +1,14 @@
+[
+  "duration-param-type",
+  "option-value-separator",
+  "group-default-command",
+  "strict-default-map",
+  "prompt-max-attempts",
+  "option-help-group",
+  "result-check-exit-code",
+  "choice-descriptions",
+  "option-requires",
+  "command-aliases",
+  "choice-allow-prefix",
+  "command-examples"
+]

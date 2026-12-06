@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/prompt-max-attempts"
+    },
+    "trial_name": "prompt-max-attempts__RAukmxq",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/prompt-max-attempts/oracle/2026-12-06__22-59-33",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "33a6d42e-6fbb-48d7-9355-5c81f95da4eb"
+}

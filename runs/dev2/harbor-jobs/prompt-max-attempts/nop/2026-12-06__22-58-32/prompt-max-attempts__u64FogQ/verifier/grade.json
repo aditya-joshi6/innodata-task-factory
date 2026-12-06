@@ -1,0 +1,32 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 18,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_prompt_max_attempts.py::test_abort_with_attempts_left[EOFError]",
+   "tests/test_feature_prompt_max_attempts.py::test_abort_with_attempts_left[KeyboardInterrupt]",
+   "tests/test_feature_prompt_max_attempts.py::test_bool_flag_unaffected",
+   "tests/test_feature_prompt_max_attempts.py::test_conversion_and_confirmation_share_limit",
+   "tests/test_feature_prompt_max_attempts.py::test_conversion_limit[1]",
+   "tests/test_feature_prompt_max_attempts.py::test_conversion_limit[3]",
+   "tests/test_feature_prompt_max_attempts.py::test_empty_input_not_counted",
+   "tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts",
+   "tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited",
+   "tests/test_feature_prompt_max_attempts.py::test_option_callback_counts",
+   "tests/test_feature_prompt_max_attempts.py::test_option_limit",
+   "tests/test_feature_prompt_max_attempts.py::test_option_validation",
+   "tests/test_feature_prompt_max_attempts.py::test_password_option",
+   "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[-1]",
+   "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[0]",
+   "tests/test_feature_prompt_max_attempts.py::test_valid_on_last_attempt[1]",
+   "tests/test_feature_prompt_max_attempts.py::test_valid_on_last_attempt[3]",
+   "tests/test_feature_prompt_max_attempts.py::test_value_proc_usage_error_counts"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

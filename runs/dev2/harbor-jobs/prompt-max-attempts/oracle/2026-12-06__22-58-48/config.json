@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/prompt-max-attempts/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "~/innodata-hack/task-factory/runs/dev2/packages/prompt-max-attempts"
+        }
+    ]
+}

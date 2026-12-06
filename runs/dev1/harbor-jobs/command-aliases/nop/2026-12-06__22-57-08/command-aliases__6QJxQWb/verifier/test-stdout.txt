@@ -1,0 +1,57 @@
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_command_aliases.py::test_aliases_attribute - TypeEr...
+FAILED tests/test_feature_command_aliases.py::test_invoke_by_alias - TypeErro...
+FAILED tests/test_feature_command_aliases.py::test_alias_in_nested_and_chained_groups
+FAILED tests/test_feature_command_aliases.py::test_name_takes_precedence_over_alias[True]
+FAILED tests/test_feature_command_aliases.py::test_name_takes_precedence_over_alias[False]
+FAILED tests/test_feature_command_aliases.py::test_last_added_wins_for_shared_alias
+FAILED tests/test_feature_command_aliases.py::test_aliases_follow_registered_commands
+FAILED tests/test_feature_command_aliases.py::test_primary_name_is_registered_name
+FAILED tests/test_feature_command_aliases.py::test_help_shows_aliases - TypeE...
+FAILED tests/test_feature_command_aliases.py::test_aliases_not_listed_completed_or_in_info_dict
+FAILED tests/test_feature_command_aliases.py::test_no_such_command_suggests_only_names
+FAILED tests/test_feature_command_aliases.py::test_token_normalize_func - Typ...
+FAILED tests/test_feature_command_aliases.py::test_command_collection - TypeE...
+13 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.19s
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 13,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_command_aliases.py::test_alias_in_nested_and_chained_groups",
+   "tests/test_feature_command_aliases.py::test_aliases_attribute",
+   "tests/test_feature_command_aliases.py::test_aliases_follow_registered_commands",
+   "tests/test_feature_command_aliases.py::test_aliases_not_listed_completed_or_in_info_dict",
+   "tests/test_feature_command_aliases.py::test_command_collection",
+   "tests/test_feature_command_aliases.py::test_help_shows_aliases",
+   "tests/test_feature_command_aliases.py::test_invoke_by_alias",
+   "tests/test_feature_command_aliases.py::test_last_added_wins_for_shared_alias",
+   "tests/test_feature_command_aliases.py::test_name_takes_precedence_over_alias[False]",
+   "tests/test_feature_command_aliases.py::test_name_takes_precedence_over_alias[True]",
+   "tests/test_feature_command_aliases.py::test_no_such_command_suggests_only_names",
+   "tests/test_feature_command_aliases.py::test_primary_name_is_registered_name",
+   "tests/test_feature_command_aliases.py::test_token_normalize_func"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

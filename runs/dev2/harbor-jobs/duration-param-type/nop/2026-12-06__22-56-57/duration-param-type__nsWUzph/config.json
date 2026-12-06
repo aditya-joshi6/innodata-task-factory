@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/duration-param-type"
+    },
+    "trial_name": "duration-param-type__nsWUzph",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/duration-param-type/nop/2026-12-06__22-56-57",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6d589324-bc6e-42ae-93c5-9f9b00b15bf6"
+}

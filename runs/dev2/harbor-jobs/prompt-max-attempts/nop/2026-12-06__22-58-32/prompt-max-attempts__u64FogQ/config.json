@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/prompt-max-attempts"
+    },
+    "trial_name": "prompt-max-attempts__u64FogQ",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/prompt-max-attempts/nop/2026-12-06__22-58-32",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "666361f5-3e09-4dc6-8d81-4fe7a6622e92"
+}

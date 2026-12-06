@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:08 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,14 +13,14 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 8s
+Total runtime: 9s
 Results written to 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
-sive-with/nop/2026-12-06__22-12-13/result.json
+sive-with/nop/2026-12-06__22-58-44/result.json
 Inspect results by running `harbor view 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
 sive-with/nop`
 Share results by running `harbor upload 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
-sive-with/nop/2026-12-06__22-12-13`
+sive-with/nop/2026-12-06__22-58-44`
 

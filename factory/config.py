@@ -58,6 +58,9 @@ class Config:
 
     @property
     def tasks_dir(self) -> Path:
+        override = self.raw.get("output", {}).get("tasks_dir")
+        if override:
+            return Path(override).resolve()
         return self.root / "tasks" / f"{self.repo['name']}@{self.repo['base_ref']}-{self.short}"
 
     @property

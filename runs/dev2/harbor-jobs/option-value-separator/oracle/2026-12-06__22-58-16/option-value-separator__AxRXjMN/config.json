@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/option-value-separator"
+    },
+    "trial_name": "option-value-separator__AxRXjMN",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/option-value-separator/oracle/2026-12-06__22-58-16",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e53d59db-8b82-4443-99e8-d14eb872ecc3"
+}

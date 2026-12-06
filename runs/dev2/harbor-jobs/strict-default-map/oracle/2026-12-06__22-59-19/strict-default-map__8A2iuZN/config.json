@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/strict-default-map"
+    },
+    "trial_name": "strict-default-map__8A2iuZN",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/strict-default-map/oracle/2026-12-06__22-59-19",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e593ce44-d02c-434a-bd9f-deb200d98f3e"
+}

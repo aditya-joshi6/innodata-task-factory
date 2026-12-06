@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/group-default-command/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "~/innodata-hack/task-factory/runs/dev2/packages/group-default-command"
+        }
+    ]
+}

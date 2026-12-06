@@ -15,7 +15,12 @@ reward_path = Path(sys.argv[3])
 
 f2p = json.loads((tests_dir / "fail_to_pass.json").read_text())
 p2p = json.loads((tests_dir / "pass_to_pass.json").read_text())
-results = json.loads(results_path.read_text()) if results_path.exists() else {}
+if not results_path.exists():
+    # pytest never produced a results file: the environment crashed. Per the
+    # hackathon spec a crash is a null reward, so no reward file is written.
+    print(json.dumps({"reward": None, "error": "no test results: environment crash"}))
+    sys.exit(1)
+results = json.loads(results_path.read_text())
 
 p2p_failed = [t for t in p2p if results.get(t) != "passed"]
 f2p_passed = [t for t in f2p if results.get(t) == "passed"]

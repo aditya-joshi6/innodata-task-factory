@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/option-exclusive-with"
+    },
+    "trial_name": "option-exclusive-with__zqA7TeW",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclusive-with/nop/2026-12-06__22-58-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a4892d10-604e-46f3-a872-d5b496b1014c"
+}

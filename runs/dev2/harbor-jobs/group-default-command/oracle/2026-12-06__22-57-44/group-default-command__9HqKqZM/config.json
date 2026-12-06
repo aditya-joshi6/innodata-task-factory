@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/group-default-command"
+    },
+    "trial_name": "group-default-command__9HqKqZM",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/group-default-command/oracle/2026-12-06__22-57-44",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "497496ed-49b2-4651-ad4d-55a691698c27"
+}

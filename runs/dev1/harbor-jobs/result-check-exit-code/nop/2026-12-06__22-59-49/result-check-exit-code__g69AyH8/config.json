@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/result-check-exit-code"
+    },
+    "trial_name": "result-check-exit-code__g69AyH8",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/result-check-exit-code/nop/2026-12-06__22-59-49",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c9a09598-de7b-473d-96ff-6c888e71fcee"
+}

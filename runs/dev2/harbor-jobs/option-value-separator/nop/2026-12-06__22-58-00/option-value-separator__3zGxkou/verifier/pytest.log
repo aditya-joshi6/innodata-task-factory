@@ -1,0 +1,2088 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+......................................................................ss [ 63%]
+sssssssssssssssssss..................ss................................. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.........................................s.............................. [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+______________________ test_command_line[,-args0-expect0] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb6c7a0>, separator = ','
+args = ['--tag', 'a,b', '--tag', 'c'], expect = ('a', 'b', 'c')
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff84dbaa80>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________ test_command_line[,-args1-expect1] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb924b0>, separator = ','
+args = ['--tag', 'c', '--tag=b,a'], expect = ('c', 'b', 'a')
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb92ae0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________ test_command_line[,-args2-expect2] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb93230>, separator = ','
+args = ['--tag', ' a, b c '], expect = ('a', 'b c')
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb936e0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_____________________ test_command_line[::-args3-expect3] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff84fe36b0>, separator = '::'
+args = ['--tag', 'a:b::c'], expect = ('a:b', 'c')
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb92e40>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': '::'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________ test_command_line[,-args4-expect4] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb938c0>, separator = ','
+args = [], expect = ()
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb93f80>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+____________________ test_command_line[None-args5-expect5] _____________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb934a0>, separator = None
+args = ['--tag', 'a, b', '--tag', ''], expect = ('a, b', '')
+
+    @pytest.mark.parametrize(
+        ("separator", "args", "expect"),
+        [
+            (",", ["--tag", "a,b", "--tag", "c"], ("a", "b", "c")),
+            (",", ["--tag", "c", "--tag=b,a"], ("c", "b", "a")),
+            (",", ["--tag", " a, b c "], ("a", "b c")),
+            ("::", ["--tag", "a:b::c"], ("a:b", "c")),
+            (",", [], ()),
+            (None, ["--tag", "a, b", "--tag", ""], ("a, b", "")),
+        ],
+    )
+    def test_command_line(runner, separator, args, expect):
+>       cli = make_cli(value_separator=separator)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb937a0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________ test_split_before_type_conversion _______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb97a40>
+
+    def test_split_before_type_conversion(runner):
+>       cli = make_cli(type=int)
+              ^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb95610>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+____________________________ test_empty_piece[a,,b] ____________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb93fe0>, value = 'a,,b'
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb909e0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_____________________________ test_empty_piece[,a] _____________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb6f800>, value = ',a'
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff84fe1a60>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_____________________________ test_empty_piece[a,] _____________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb970b0>, value = 'a,'
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb97560>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+___________________________ test_empty_piece[a, ,b] ____________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb97fe0>, value = 'a, ,b'
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb94650>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________________ test_empty_piece[] ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb93a70>, value = ''
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb93fe0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_____________________________ test_empty_piece[ ] ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb95ca0>, value = ' '
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb972f0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_____________________________ test_empty_piece[,] ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb95bb0>, value = ','
+
+    @pytest.mark.parametrize("value", ["a,,b", ",a", "a,", "a, ,b", "", " ", ","])
+    def test_empty_piece(runner, value):
+>       cli = make_cli()
+              ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb95880>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________________ test_envvar[str] _______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9e690>
+type = <class 'str'>
+
+    @pytest.mark.parametrize("type", [str, click.Path()])
+    def test_envvar(runner, type):
+>       cli = make_cli(type=type, envvar="TAG", default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9c8f0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'str'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['d'], 'envvar': 'TAG', 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________________ test_envvar[type1] ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb97350>
+type = <click.types.Path object at 0xffff84dce630>
+
+    @pytest.mark.parametrize("type", [str, click.Path()])
+    def test_envvar(runner, type):
+>       cli = make_cli(type=type, envvar="TAG", default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb96030>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <click.types.Path object at 0xffff84dce630>
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False
+attrs = {'default': ['d'], 'envvar': 'TAG', 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________________ test_auto_envvar _______________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb93110>
+
+    def test_auto_envvar(runner):
+        result = runner.invoke(
+>           make_cli(type=int), env={"APP_TAG": "1,2"}, auto_envvar_prefix="APP"
+            ^^^^^^^^^^^^^^^^^^
+        )
+
+tests/test_feature_option_value_separator.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb909e0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+________________________ test_default_map[a, b-expect0] ________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9cc20>, value = 'a, b'
+expect = ('a', 'b')
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("a, b", ("a", "b")),
+            (lambda: "a,b", ("a", "b")),
+            (["a, b", ""], ("a, b", "")),
+            (("a,b", "c"), ("a,b", "c")),
+        ],
+    )
+    def test_default_map(runner, value, expect):
+>       cli = make_cli(default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9ede0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['d'], 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+______________________ test_default_map[<lambda>-expect1] ______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9f890>
+value = <function <lambda> at 0xffff84129c60>, expect = ('a', 'b')
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("a, b", ("a", "b")),
+            (lambda: "a,b", ("a", "b")),
+            (["a, b", ""], ("a, b", "")),
+            (("a,b", "c"), ("a,b", "c")),
+        ],
+    )
+    def test_default_map(runner, value, expect):
+>       cli = make_cli(default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9e810>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['d'], 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________ test_default_map[value2-expect2] _______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb97530>
+value = ['a, b', ''], expect = ('a, b', '')
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("a, b", ("a", "b")),
+            (lambda: "a,b", ("a", "b")),
+            (["a, b", ""], ("a, b", "")),
+            (("a,b", "c"), ("a,b", "c")),
+        ],
+    )
+    def test_default_map(runner, value, expect):
+>       cli = make_cli(default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb95880>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['d'], 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________ test_default_map[value3-expect3] _______________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9ce30>
+value = ('a,b', 'c'), expect = ('a,b', 'c')
+
+    @pytest.mark.parametrize(
+        ("value", "expect"),
+        [
+            ("a, b", ("a", "b")),
+            (lambda: "a,b", ("a", "b")),
+            (["a, b", ""], ("a, b", "")),
+            (("a,b", "c"), ("a,b", "c")),
+        ],
+    )
+    def test_default_map(runner, value, expect):
+>       cli = make_cli(default=["d"])
+              ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9fa10>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['d'], 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________ test_default_map_context_invoke ________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9ccb0>
+
+    def test_default_map_context_invoke(runner):
+        """``Context.invoke`` fills in values with ``get_default``."""
+    
+        @click.group()
+        def cli():
+            pass
+    
+>       cli.add_command(make_cli(), "other")
+                        ^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9f830>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+____________________ test_default_and_flag_value_not_split _____________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9d340>
+
+    def test_default_and_flag_value_not_split(runner):
+>       cli = make_cli(default=["a, b", ""])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9cf80>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': ['a, b', ''], 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+____________________ test_metavar[attrs0---tag TEXT[,...]] _____________________
+
+runner = <click.testing.CliRunner object at 0xffff84de9850>, attrs = {}
+expect = '--tag TEXT[,...]'
+
+    @pytest.mark.parametrize(
+        ("attrs", "expect"),
+        [
+            ({}, "--tag TEXT[,...]"),
+            ({"value_separator": "::", "type": int}, "--tag INTEGER[::...]"),
+            ({"type": click.Choice(["a", "b"])}, "--tag [a|b][,...]"),
+            ({"metavar": "TAGS"}, "--tag TAGS"),
+        ],
+    )
+    def test_metavar(runner, attrs, expect):
+>       result = runner.invoke(make_cli(help="Tags.", **attrs), ["--help"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb93440>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = 'Tags.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+__________________ test_metavar[attrs1---tag INTEGER[::...]] ___________________
+
+runner = <click.testing.CliRunner object at 0xffff7eb9dd00>
+attrs = {'type': <class 'int'>, 'value_separator': '::'}
+expect = '--tag INTEGER[::...]'
+
+    @pytest.mark.parametrize(
+        ("attrs", "expect"),
+        [
+            ({}, "--tag TEXT[,...]"),
+            ({"value_separator": "::", "type": int}, "--tag INTEGER[::...]"),
+            ({"type": click.Choice(["a", "b"])}, "--tag [a|b][,...]"),
+            ({"metavar": "TAGS"}, "--tag TAGS"),
+        ],
+    )
+    def test_metavar(runner, attrs, expect):
+>       result = runner.invoke(make_cli(help="Tags.", **attrs), ["--help"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eb9f830>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Tags.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': '::'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+____________________ test_metavar[attrs2---tag [a|b][,...]] ____________________
+
+runner = <click.testing.CliRunner object at 0xffff7eba7890>
+attrs = {'type': Choice(['a', 'b'])}, expect = '--tag [a|b][,...]'
+
+    @pytest.mark.parametrize(
+        ("attrs", "expect"),
+        [
+            ({}, "--tag TEXT[,...]"),
+            ({"value_separator": "::", "type": int}, "--tag INTEGER[::...]"),
+            ({"type": click.Choice(["a", "b"])}, "--tag [a|b][,...]"),
+            ({"metavar": "TAGS"}, "--tag TAGS"),
+        ],
+    )
+    def test_metavar(runner, attrs, expect):
+>       result = runner.invoke(make_cli(help="Tags.", **attrs), ["--help"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eba71a0>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'b']), help = 'Tags.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______________________ test_metavar[attrs3---tag TAGS] ________________________
+
+runner = <click.testing.CliRunner object at 0xffff7eba5f40>
+attrs = {'metavar': 'TAGS'}, expect = '--tag TAGS'
+
+    @pytest.mark.parametrize(
+        ("attrs", "expect"),
+        [
+            ({}, "--tag TEXT[,...]"),
+            ({"value_separator": "::", "type": int}, "--tag INTEGER[::...]"),
+            ({"type": click.Choice(["a", "b"])}, "--tag [a|b][,...]"),
+            ({"metavar": "TAGS"}, "--tag TAGS"),
+        ],
+    )
+    def test_metavar(runner, attrs, expect):
+>       result = runner.invoke(make_cli(help="Tags.", **attrs), ["--help"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eba7b00>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = 'Tags.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'metavar': 'TAGS', 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+_______ test_invalid_config[attrs0-'value_separator' must not be empty.] _______
+
+attrs = {'multiple': False, 'nargs': 2, 'prompt': True, 'value_separator': ''}
+message = "'value_separator' must not be empty."
+
+    @pytest.mark.parametrize(
+        ("attrs", "message"),
+        [
+            (
+                {"value_separator": "", "multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' must not be empty.",
+            ),
+            (
+                {"multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' requires 'multiple=True'.",
+            ),
+            ({"nargs": 2, "prompt": True}, "'value_separator' requires 'nargs=1'."),
+            ({"type": (str, int)}, "'value_separator' requires 'nargs=1'."),
+            ({"prompt": True}, "'value_separator' cannot be combined with 'prompt'."),
+        ],
+    )
+    def test_invalid_config(attrs, message):
+        attrs = {"multiple": True, "value_separator": ",", **attrs}
+    
+        with pytest.raises(TypeError) as exc_info:
+            click.Option(["--tag"], **attrs)
+    
+>       assert str(exc_info.value) == message
+E       assert "Parameter.__...ue_separator'" == "'value_separ...not be empty."
+E         
+E         - 'value_separator' must not be empty.
+E         + Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+tests/test_feature_option_value_separator.py:167: AssertionError
+___ test_invalid_config[attrs1-'value_separator' requires 'multiple=True'.] ____
+
+attrs = {'multiple': False, 'nargs': 2, 'prompt': True, 'value_separator': ','}
+message = "'value_separator' requires 'multiple=True'."
+
+    @pytest.mark.parametrize(
+        ("attrs", "message"),
+        [
+            (
+                {"value_separator": "", "multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' must not be empty.",
+            ),
+            (
+                {"multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' requires 'multiple=True'.",
+            ),
+            ({"nargs": 2, "prompt": True}, "'value_separator' requires 'nargs=1'."),
+            ({"type": (str, int)}, "'value_separator' requires 'nargs=1'."),
+            ({"prompt": True}, "'value_separator' cannot be combined with 'prompt'."),
+        ],
+    )
+    def test_invalid_config(attrs, message):
+        attrs = {"multiple": True, "value_separator": ",", **attrs}
+    
+        with pytest.raises(TypeError) as exc_info:
+            click.Option(["--tag"], **attrs)
+    
+>       assert str(exc_info.value) == message
+E       assert "Parameter.__...ue_separator'" == "'value_separ...ltiple=True'."
+E         
+E         - 'value_separator' requires 'multiple=True'.
+E         + Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+tests/test_feature_option_value_separator.py:167: AssertionError
+______ test_invalid_config[attrs2-'value_separator' requires 'nargs=1'.] _______
+
+attrs = {'multiple': True, 'nargs': 2, 'prompt': True, 'value_separator': ','}
+message = "'value_separator' requires 'nargs=1'."
+
+    @pytest.mark.parametrize(
+        ("attrs", "message"),
+        [
+            (
+                {"value_separator": "", "multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' must not be empty.",
+            ),
+            (
+                {"multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' requires 'multiple=True'.",
+            ),
+            ({"nargs": 2, "prompt": True}, "'value_separator' requires 'nargs=1'."),
+            ({"type": (str, int)}, "'value_separator' requires 'nargs=1'."),
+            ({"prompt": True}, "'value_separator' cannot be combined with 'prompt'."),
+        ],
+    )
+    def test_invalid_config(attrs, message):
+        attrs = {"multiple": True, "value_separator": ",", **attrs}
+    
+        with pytest.raises(TypeError) as exc_info:
+            click.Option(["--tag"], **attrs)
+    
+>       assert str(exc_info.value) == message
+E       assert "Parameter.__...ue_separator'" == "'value_separ...es 'nargs=1'."
+E         
+E         - 'value_separator' requires 'nargs=1'.
+E         + Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+tests/test_feature_option_value_separator.py:167: AssertionError
+______ test_invalid_config[attrs3-'value_separator' requires 'nargs=1'.] _______
+
+attrs = {'multiple': True, 'type': (<class 'str'>, <class 'int'>), 'value_separator': ','}
+message = "'value_separator' requires 'nargs=1'."
+
+    @pytest.mark.parametrize(
+        ("attrs", "message"),
+        [
+            (
+                {"value_separator": "", "multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' must not be empty.",
+            ),
+            (
+                {"multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' requires 'multiple=True'.",
+            ),
+            ({"nargs": 2, "prompt": True}, "'value_separator' requires 'nargs=1'."),
+            ({"type": (str, int)}, "'value_separator' requires 'nargs=1'."),
+            ({"prompt": True}, "'value_separator' cannot be combined with 'prompt'."),
+        ],
+    )
+    def test_invalid_config(attrs, message):
+        attrs = {"multiple": True, "value_separator": ",", **attrs}
+    
+        with pytest.raises(TypeError) as exc_info:
+            click.Option(["--tag"], **attrs)
+    
+>       assert str(exc_info.value) == message
+E       assert "Parameter.__...ue_separator'" == "'value_separ...es 'nargs=1'."
+E         
+E         - 'value_separator' requires 'nargs=1'.
+E         + Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+tests/test_feature_option_value_separator.py:167: AssertionError
+_ test_invalid_config[attrs4-'value_separator' cannot be combined with 'prompt'.] _
+
+attrs = {'multiple': True, 'prompt': True, 'value_separator': ','}
+message = "'value_separator' cannot be combined with 'prompt'."
+
+    @pytest.mark.parametrize(
+        ("attrs", "message"),
+        [
+            (
+                {"value_separator": "", "multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' must not be empty.",
+            ),
+            (
+                {"multiple": False, "nargs": 2, "prompt": True},
+                "'value_separator' requires 'multiple=True'.",
+            ),
+            ({"nargs": 2, "prompt": True}, "'value_separator' requires 'nargs=1'."),
+            ({"type": (str, int)}, "'value_separator' requires 'nargs=1'."),
+            ({"prompt": True}, "'value_separator' cannot be combined with 'prompt'."),
+        ],
+    )
+    def test_invalid_config(attrs, message):
+        attrs = {"multiple": True, "value_separator": ",", **attrs}
+    
+        with pytest.raises(TypeError) as exc_info:
+            click.Option(["--tag"], **attrs)
+    
+>       assert str(exc_info.value) == message
+E       assert "Parameter.__...ue_separator'" == "'value_separ...ith 'prompt'."
+E         
+E         - 'value_separator' cannot be combined with 'prompt'.
+E         + Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+tests/test_feature_option_value_separator.py:167: AssertionError
+___________________________ test_info_dict_unchanged ___________________________
+
+    def test_info_dict_unchanged():
+        plain = click.Option(["--tag"], multiple=True)
+>       separated = click.Option(["--tag"], multiple=True, value_separator=",")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eba4140>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+__________________ test_empty_piece_does_not_break_completion __________________
+
+    def test_empty_piece_does_not_break_completion():
+        """Resilient parsing must not fail on an invalid value."""
+>       cli = make_cli(envvar="TAG")
+              ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_option_value_separator.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_option_value_separator.py:13: in make_cli
+    @click.option("--tag", **attrs)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffff7eba4230>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'TAG', 'value_separator': ','}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'value_separator'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_option_value_separator.py::test_command_line[,-args0-expect0]
+FAILED tests/test_feature_option_value_separator.py::test_command_line[,-args1-expect1]
+FAILED tests/test_feature_option_value_separator.py::test_command_line[,-args2-expect2]
+FAILED tests/test_feature_option_value_separator.py::test_command_line[::-args3-expect3]
+FAILED tests/test_feature_option_value_separator.py::test_command_line[,-args4-expect4]
+FAILED tests/test_feature_option_value_separator.py::test_command_line[None-args5-expect5]
+FAILED tests/test_feature_option_value_separator.py::test_split_before_type_conversion
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a,,b]
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[,a] - T...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a,] - T...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a, ,b]
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[] - Typ...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[ ] - Ty...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[,] - Ty...
+FAILED tests/test_feature_option_value_separator.py::test_envvar[str] - TypeE...
+FAILED tests/test_feature_option_value_separator.py::test_envvar[type1] - Typ...
+FAILED tests/test_feature_option_value_separator.py::test_auto_envvar - TypeE...
+FAILED tests/test_feature_option_value_separator.py::test_default_map[a, b-expect0]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[<lambda>-expect1]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[value2-expect2]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[value3-expect3]
+FAILED tests/test_feature_option_value_separator.py::test_default_map_context_invoke
+FAILED tests/test_feature_option_value_separator.py::test_default_and_flag_value_not_split
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs0---tag TEXT[,...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs1---tag INTEGER[::...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs2---tag [a|b][,...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs3---tag TAGS]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs0-'value_separator' must not be empty.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs1-'value_separator' requires 'multiple=True'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs2-'value_separator' requires 'nargs=1'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs3-'value_separator' requires 'nargs=1'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs4-'value_separator' cannot be combined with 'prompt'.]
+FAILED tests/test_feature_option_value_separator.py::test_info_dict_unchanged
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece_does_not_break_completion
+34 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.51s

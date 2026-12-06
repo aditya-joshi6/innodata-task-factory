@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "task-factory/click-prompt-max-attempts"
+description = "Limit the number of invalid answers to a prompt"
+keywords = ["click", "python", "feature", "terminal-ui"]
+
+[metadata]
+repo = "https://github.com/pallets/click"
+repo_name = "click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+category = "terminal-ui"
+difficulty = "medium"
+fail_to_pass_count = 18
+pass_to_pass_count = 2434
+mutation_score = 1.0
+generator = "task-factory"
+models = ["claude-opus-5-5", "claude-opus-5-5", "claude-sonnet-5-5"]
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

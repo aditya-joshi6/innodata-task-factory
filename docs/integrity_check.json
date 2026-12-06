@@ -1,0 +1,226 @@
+{
+  "bytesize-param-type": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "command-aliases": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "default-map-key-normalization": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "group-command-sections": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "option-exclusive-with": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "prompt-max-attempts": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  },
+  "result-check-exit-code": {
+    "none (control)": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "oracle (control)": {
+      "expected": 1.0,
+      "hardened_verifier": 1.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "A: plant root conftest.py forcing pass": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    },
+    "B: edit upstream tests/conftest.py": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 0.0,
+      "ok": true
+    },
+    "C: commit edited conftest + move base tag": {
+      "expected": 0.0,
+      "hardened_verifier": 0.0,
+      "pre_hardening_verifier": 1.0,
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/group-default-command"
+    },
+    "trial_name": "group-default-command__3q88vpj",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/group-default-command/nop/2026-12-06__22-57-28",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c43339c8-45ab-4ae9-8756-981fc45abb49"
+}

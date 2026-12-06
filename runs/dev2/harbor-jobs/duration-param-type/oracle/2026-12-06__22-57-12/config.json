@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/duration-param-type/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "~/innodata-hack/task-factory/runs/dev2/packages/duration-param-type"
+        }
+    ]
+}

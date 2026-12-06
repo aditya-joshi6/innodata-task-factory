@@ -1,4 +1,4 @@
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:08 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:09 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,14 +13,14 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 8s
+Total runtime: 9s
 Results written to 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
-sive-with/oracle/2026-12-06__22-12-24/result.json
+sive-with/oracle/2026-12-06__22-59-00/result.json
 Inspect results by running `harbor view 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
 sive-with/oracle`
 Share results by running `harbor upload 
 ~/innodata-hack/task-factory/runs/dev1/harbor-jobs/option-exclu
-sive-with/oracle/2026-12-06__22-12-24`
+sive-with/oracle/2026-12-06__22-59-00`
 

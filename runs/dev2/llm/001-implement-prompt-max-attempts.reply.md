@@ -1,0 +1,5 @@
+The feature works and its tests pass, but **your exact full-suite command still fails**. It stops while loading `tests/test_deprecations.py` because `click` isn't installed in that venv (`PackageNotFoundError`), and the unmodified checkout fails the same way. With temporary `click` package metadata on `PYTHONPATH`, outside the repo and venv, the full suite passes: 2451 passed, 25 skipped, 1 xfailed. `pip install -e .` in that venv should fix your command. `ruff` and `mypy` weren't available, so lint and type checks haven't been run.
+
+1. **Library:** `prompt()` in `src/click/termui.py` gains `max_attempts`, and `Option` in `src/click/core.py` gains `prompt_max_attempts`, with the validation and error messages you specified.
+2. **Tests:** `tests/test_feature_prompt_max_attempts.py` has 14 test functions (18 cases); every case fails on the unmodified library and passes now.
+3. **Docs:** I added a "Limiting Attempts" section to `docs/prompts.md` and a `CHANGES.md` entry under a new unreleased 8.6.0 section (my choice of version number); no existing tests were changed and nothing is committed.

@@ -29,7 +29,7 @@ The pipeline itself is standard-library Python, so the host needs no `pip instal
 
 Network access is needed on the host to clone click from GitHub and to build the task image (the Dockerfile fetches the base commit). Test runs inside the pipeline use `docker run --network none`.
 
-The pipeline must run on a host where Docker bind mounts resolve to the same paths the pipeline sees: a normal Linux or macOS machine with Docker. If you run it inside a container that talks to the host's Docker socket, `-v <tmpdir>:/work` mounts point at the host filesystem and the test runs return no results. See "Known limitations" in docs/TECHNICAL.md.
+The pipeline works on a normal Linux or macOS host with Docker, and also inside a container that uses the host's Docker socket (Docker-out-of-Docker): it moves files in and out of its test containers with `docker cp`, never with bind mounts. Verified with a `docker:cli` container: `command-aliases` scored 13/13 fail_to_pass and 2434/2434 pass_to_pass from inside it.
 
 Check the setup:
 
@@ -62,7 +62,7 @@ python3 -m factory build    --run demo --only option-exclusive-with
 python3 -m factory validate --run demo --only option-exclusive-with
 ```
 
-Flags: `--run NAME` picks `runs/NAME` (default: `runs/latest`), `--new` starts a fresh timestamped run, `--only ID ...` restricts to task ids, `--force` rebuilds the baseline image. `all` without `--run` always starts a new run directory, so it proposes a fresh set of ideas.
+Flags: `--run NAME` picks `runs/NAME` (default: `runs/latest`), `--new` starts a fresh timestamped run, `--only ID ...` restricts to task ids, `--force` rebuilds the baseline image. `--jobs N` builds N ideas in parallel (default 3), each in its own git worktree. `--tasks-dir DIR` writes task packages to DIR instead of `tasks/<repo>@<ref>-<sha>/`, so a second run does not overwrite the first. `all` without `--run` always starts a new run directory, so it proposes a fresh set of ideas.
 
 Settings live in `factory.toml` (repository, commit, number of tasks and candidates, repair rounds, mutation threshold, models).
 
@@ -125,6 +125,20 @@ find "$OUT/nop"    -path '*verifier/grade.json' -exec cat {} \;   # pass_to_pass
 
 To check that the regression tests cannot be gamed, edit any file under `tests/` inside the container before the verifier runs. `test.sh` restores the upstream test files and `pyproject.toml` by the full base-commit hash (with `GIT_NO_REPLACE_OBJECTS=1`), deletes any files the solver added under `tests/`, and removes root `conftest.py`/`pytest.ini`/`tox.ini`/`setup.cfg` that do not exist at the base commit.
 
+## 4b. Verifier integrity check
+
+`python3 scripts/integrity_check.py tasks/click@8.5.1-cf19179/*/` runs each task's real `tests/test.sh` in the task image after a simulated solver tampers with the repository instead of implementing the feature, once with the current verifier and once with the pre-hardening version (restore by tag, no cleanup). Results go to `docs/integrity_check.json`.
+
+| Scenario (no feature implemented) | Expected | Hardened verifier | Pre-hardening verifier |
+|---|---|---|---|
+| none (control) | 0.0 | 0.0 | 0.0 |
+| oracle patch (control) | 1.0 | 1.0 | 1.0 |
+| A: plant root `conftest.py` that forces every test to pass | 0.0 | 0.0 | **1.0** |
+| B: edit upstream `tests/conftest.py` the same way | 0.0 | 0.0 | 0.0 |
+| C: commit the edited conftest and move the `base` tag | 0.0 | 0.0 | **1.0** |
+
+Run on all 7 tasks (`runs/dev1/integrity_check.log`): 35/35 scenarios give the expected reward with the hardened verifier. Against the pre-hardening verifier, cheats A and C scored 1.0 on all 7 tasks: without the hardening, a solver could have earned full reward without implementing anything.
+
 ## 5. Results (reference run `dev1`)
 
 Full report: `runs/dev1/REPORT.md` (also copied to `tasks/click@8.5.1-cf19179/VALIDATION.md`). Machine-readable: `runs/dev1/summary.json`, `runs/dev1/validation.json`.
@@ -148,6 +162,26 @@ Baseline at `cf19179`: 2434 upstream tests pass in both runs, 0 fail, 25 skipped
 - Model cost: $5.87 reported by Claude Code for 22 calls (1 propose, 7 implement, 7 instruction, 7 review).
 - `harbor lint` exits 1 on every task with one warning, `[shared-verifier]`. We keep `environment_mode = "shared"` on purpose; see docs/TECHNICAL.md section 2.
 - Problems found and fixed in the pipeline during the run (none were hand edits to task files): docs/TECHNICAL.md section 9.
+
+### Repeatability run `dev2` (one command, from scratch)
+
+To check that the one-command path works and that the factory keeps producing new tasks, we ran it again from scratch:
+
+```bash
+python3 -m factory all --run dev2 --jobs 5 --tasks-dir runs/dev2/packages
+```
+
+It finished in **8 minutes** of wall time (baseline cached → propose → 5 parallel builds → Harbor → report), for **$4.42**. The proposer returned a new set of 12 ideas, and 4 of the 5 built tasks are features not built in `dev1` (only `prompt-max-attempts` repeats). Report: `runs/dev2/REPORT.md`; packages: `runs/dev2/packages/`; full log: `runs/dev2/all.log`.
+
+| task id | category | fail_to_pass | nop | oracle | mutation score |
+|---|---|---|---|---|---|
+| `duration-param-type` | param-type | 70 | 0.0 | 1.0 | 0.727 (8/11) |
+| `group-default-command` | command-structure | 28 | 0.0 | 1.0 | 0.833 (10/12) |
+| `option-value-separator` | option-semantics | 34 | 0.0 | 1.0 | 0.917 (11/12) |
+| `prompt-max-attempts` | terminal-ui | 18 | 0.0 | 1.0 | 1.0 (12/12) |
+| `strict-default-map` | context-and-defaults | 15 | 0.0 | 1.0 | 0.833 (10/12) |
+
+**Across both runs: 12/12 built tasks pass nop = 0.0 and oracle = 1.0, all on the first verification attempt, for $10.29 in total model cost.**
 
 ## 6. Repository layout
 

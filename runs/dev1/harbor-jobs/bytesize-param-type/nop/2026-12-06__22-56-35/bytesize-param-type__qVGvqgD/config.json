@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/tasks/click@8.5.1-cf19179/bytesize-param-type"
+    },
+    "trial_name": "bytesize-param-type__qVGvqgD",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev1/harbor-jobs/bytesize-param-type/nop/2026-12-06__22-56-35",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "333a1852-b444-45ea-82b1-be265e455298"
+}

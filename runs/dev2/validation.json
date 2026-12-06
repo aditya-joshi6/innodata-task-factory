@@ -1,0 +1,427 @@
+{
+  "duration-param-type": {
+    "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 15.6,
+      "returncode": 0,
+      "grade": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 70,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_duration_param_type.py::test_bounds",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value0-0s]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value1-0s]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value2-1ms]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value3-1d5s]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value4-2d1h3m20ms]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value5--1d2h]",
+            "tests/test_feature_duration_param_type.py::test_canonical_form[value6--1ms]",
+            "tests/test_feature_duration_param_type.py::test_constructor_errors",
+            "tests/test_feature_duration_param_type.py::test_default_unit[d-expect0]",
+            "tests/test_feature_duration_param_type.py::test_default_unit[h-expect1]",
+            "tests/test_feature_duration_param_type.py::test_default_unit[m-expect2]",
+            "tests/test_feature_duration_param_type.py::test_default_unit[ms-expect4]",
+            "tests/test_feature_duration_param_type.py::test_default_unit[s-expect3]",
+            "tests/test_feature_duration_param_type.py::test_info_dict",
+            "tests/test_feature_duration_param_type.py::test_invalid[  \\t]",
+            "tests/test_feature_duration_param_type.py::test_invalid[ abc ]",
+            "tests/test_feature_duration_param_type.py::test_invalid[+1h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[-1h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[-5]",
+            "tests/test_feature_duration_param_type.py::test_invalid[.5]",
+            "tests/test_feature_duration_param_type.py::test_invalid[.5h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1 h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1,5h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1.2.3s]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1.]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1.h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1H]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1MS]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1_000s]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1e3s]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1h 30m]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1h m]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1h-30m]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1h1h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1h30]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1ms1s]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1us]",
+            "tests/test_feature_duration_param_type.py::test_invalid[1w]",
+            "tests/test_feature_duration_param_type.py::test_invalid[30m1h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[\\u0661h]",
+            "tests/test_feature_duration_param_type.py::test_invalid[\\uff11]",
+            "tests/test_feature_duration_param_type.py::test_invalid[]",
+            "tests/test_feature_duration_param_type.py::test_invalid[abc]",
+            "tests/test_feature_duration_param_type.py::test_invalid[h]",
+            "tests/test_feature_duration_param_type.py::test_large_values_are_exact",
+            "tests/test_feature_duration_param_type.py::test_option",
+            "tests/test_feature_duration_param_type.py::test_timedelta_is_returned_unchanged",
+            "tests/test_feature_duration_param_type.py::test_too_large[1000000000d]",
+            "tests/test_feature_duration_param_type.py::test_too_large[99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999ms]",
+            "tests/test_feature_duration_param_type.py::test_too_large[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999]",
+            "tests/test_feature_duration_param_type.py::test_valid[ \\t1h30m\\n-expect17]",
+            "tests/test_feature_duration_param_type.py::test_valid[0.001ms-expect12]",
+            "tests/test_feature_duration_param_type.py::test_valid[007s-expect15]",
+            "tests/test_feature_duration_param_type.py::test_valid[0s-expect16]",
+            "tests/test_feature_duration_param_type.py::test_valid[1.5h-expect10]",
+            "tests/test_feature_duration_param_type.py::test_valid[1.5h0.5m-expect11]",
+            "tests/test_feature_duration_param_type.py::test_valid[1d2h-expect5]",
+            "tests/test_feature_duration_param_type.py::test_valid[1d2h3m4s5ms-expect9]",
+            "tests/test_feature_duration_param_type.py::test_valid[1h30m-expect6]",
+            "tests/test_feature_duration_param_type.py::test_valid[1h90m-expect14]",
+            "tests/test_feature_duration_param_type.py::test_valid[2d-expect0]",
+            "tests/test_feature_duration_param_type.py::test_valid[2h-expect1]",
+            "tests/test_feature_duration_param_type.py::test_valid[2m-expect2]",
+            "tests/test_feature_duration_param_type.py::test_valid[2ms-expect4]",
+            "tests/test_feature_duration_param_type.py::test_valid[2s-expect3]",
+            "tests/test_feature_duration_param_type.py::test_valid[2s500ms-expect7]",
+            "tests/test_feature_duration_param_type.py::test_valid[3m5ms-expect8]",
+            "tests/test_feature_duration_param_type.py::test_valid[90m-expect13]",
+            "tests/test_feature_duration_param_type.py::test_zero_bounds"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/duration-param-type/nop"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 15.6,
+      "returncode": 0,
+      "grade": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 70,
+          "passed": 70,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/duration-param-type/oracle"
+    },
+    "ok": true,
+    "lint": {
+      "returncode": 1,
+      "output": "runs/dev2/packages/duration-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    }
+  },
+  "group-default-command": {
+    "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 15.9,
+      "returncode": 0,
+      "grade": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 28,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_group_default_command.py::test_default_command_usage",
+            "tests/test_feature_group_default_command.py::test_group_help[kwargs0-[COMMAND] [ARGS]...]",
+            "tests/test_feature_group_default_command.py::test_group_help[kwargs1-CMD]",
+            "tests/test_feature_group_default_command.py::test_incompatible_parameters[chain]",
+            "tests/test_feature_group_default_command.py::test_incompatible_parameters[invoke_without_command]",
+            "tests/test_feature_group_default_command.py::test_known_subcommand[args0-status-status]",
+            "tests/test_feature_group_default_command.py::test_known_subcommand[args1-status-status]",
+            "tests/test_feature_group_default_command.py::test_known_subcommand[args2-status-status]",
+            "tests/test_feature_group_default_command.py::test_known_subcommand[args3-run-run files=['status'] upper=False]",
+            "tests/test_feature_group_default_command.py::test_known_subcommand[args4-run-run files=['File.TXT'] upper=False]",
+            "tests/test_feature_group_default_command.py::test_lookup_uses_get_command",
+            "tests/test_feature_group_default_command.py::test_missing_default_command[args0]",
+            "tests/test_feature_group_default_command.py::test_missing_default_command[args1]",
+            "tests/test_feature_group_default_command.py::test_no_args_is_help",
+            "tests/test_feature_group_default_command.py::test_no_remaining_args[args0-False]",
+            "tests/test_feature_group_default_command.py::test_no_remaining_args[args1-True]",
+            "tests/test_feature_group_default_command.py::test_no_remaining_args[args2-False]",
+            "tests/test_feature_group_default_command.py::test_result_callback",
+            "tests/test_feature_group_default_command.py::test_shell_complete",
+            "tests/test_feature_group_default_command.py::test_to_info_dict_unchanged",
+            "tests/test_feature_group_default_command.py::test_unknown_group_option_is_not_forwarded",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args0-run files=['file.txt'] upper=True]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args1-run files=['a', 'status'] upper=False]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args2-run files=[''] upper=False]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args3-run files=['-'] upper=False]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args4-run files=['file.txt'] upper=False]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args5-run files=['a'] upper=True]",
+            "tests/test_feature_group_default_command.py::test_unknown_token_is_forwarded[args6-run files=['--upper'] upper=False]"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/group-default-command/nop"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 15.6,
+      "returncode": 0,
+      "grade": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 28,
+          "passed": 28,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/group-default-command/oracle"
+    },
+    "ok": true,
+    "lint": {
+      "returncode": 1,
+      "output": "runs/dev2/packages/group-default-command/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    }
+  },
+  "option-value-separator": {
+    "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 15.9,
+      "returncode": 0,
+      "grade": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 34,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_option_value_separator.py::test_auto_envvar",
+            "tests/test_feature_option_value_separator.py::test_command_line[,-args0-expect0]",
+            "tests/test_feature_option_value_separator.py::test_command_line[,-args1-expect1]",
+            "tests/test_feature_option_value_separator.py::test_command_line[,-args2-expect2]",
+            "tests/test_feature_option_value_separator.py::test_command_line[,-args4-expect4]",
+            "tests/test_feature_option_value_separator.py::test_command_line[::-args3-expect3]",
+            "tests/test_feature_option_value_separator.py::test_command_line[None-args5-expect5]",
+            "tests/test_feature_option_value_separator.py::test_default_and_flag_value_not_split",
+            "tests/test_feature_option_value_separator.py::test_default_map[<lambda>-expect1]",
+            "tests/test_feature_option_value_separator.py::test_default_map[a, b-expect0]",
+            "tests/test_feature_option_value_separator.py::test_default_map[value2-expect2]",
+            "tests/test_feature_option_value_separator.py::test_default_map[value3-expect3]",
+            "tests/test_feature_option_value_separator.py::test_default_map_context_invoke",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[ ]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[,]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[,a]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[a, ,b]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[a,,b]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece[a,]",
+            "tests/test_feature_option_value_separator.py::test_empty_piece_does_not_break_completion",
+            "tests/test_feature_option_value_separator.py::test_envvar[str]",
+            "tests/test_feature_option_value_separator.py::test_envvar[type1]",
+            "tests/test_feature_option_value_separator.py::test_info_dict_unchanged",
+            "tests/test_feature_option_value_separator.py::test_invalid_config[attrs0-'value_separator' must not be empty.]",
+            "tests/test_feature_option_value_separator.py::test_invalid_config[attrs1-'value_separator' requires 'multiple=True'.]",
+            "tests/test_feature_option_value_separator.py::test_invalid_config[attrs2-'value_separator' requires 'nargs=1'.]",
+            "tests/test_feature_option_value_separator.py::test_invalid_config[attrs3-'value_separator' requires 'nargs=1'.]",
+            "tests/test_feature_option_value_separator.py::test_invalid_config[attrs4-'value_separator' cannot be combined with 'prompt'.]",
+            "tests/test_feature_option_value_separator.py::test_metavar[attrs0---tag TEXT[,...]]",
+            "tests/test_feature_option_value_separator.py::test_metavar[attrs1---tag INTEGER[::...]]",
+            "tests/test_feature_option_value_separator.py::test_metavar[attrs2---tag [a|b][,...]]",
+            "tests/test_feature_option_value_separator.py::test_metavar[attrs3---tag TAGS]",
+            "tests/test_feature_option_value_separator.py::test_split_before_type_conversion"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/option-value-separator/nop"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 15.7,
+      "returncode": 0,
+      "grade": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 34,
+          "passed": 34,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/option-value-separator/oracle"
+    },
+    "ok": true,
+    "lint": {
+      "returncode": 1,
+      "output": "runs/dev2/packages/option-value-separator/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    }
+  },
+  "prompt-max-attempts": {
+    "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 15.8,
+      "returncode": 0,
+      "grade": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 18,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_prompt_max_attempts.py::test_abort_with_attempts_left[EOFError]",
+            "tests/test_feature_prompt_max_attempts.py::test_abort_with_attempts_left[KeyboardInterrupt]",
+            "tests/test_feature_prompt_max_attempts.py::test_bool_flag_unaffected",
+            "tests/test_feature_prompt_max_attempts.py::test_conversion_and_confirmation_share_limit",
+            "tests/test_feature_prompt_max_attempts.py::test_conversion_limit[1]",
+            "tests/test_feature_prompt_max_attempts.py::test_conversion_limit[3]",
+            "tests/test_feature_prompt_max_attempts.py::test_empty_input_not_counted",
+            "tests/test_feature_prompt_max_attempts.py::test_invalid_default_counts",
+            "tests/test_feature_prompt_max_attempts.py::test_none_is_unlimited",
+            "tests/test_feature_prompt_max_attempts.py::test_option_callback_counts",
+            "tests/test_feature_prompt_max_attempts.py::test_option_limit",
+            "tests/test_feature_prompt_max_attempts.py::test_option_validation",
+            "tests/test_feature_prompt_max_attempts.py::test_password_option",
+            "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[-1]",
+            "tests/test_feature_prompt_max_attempts.py::test_prompt_invalid_limit[0]",
+            "tests/test_feature_prompt_max_attempts.py::test_valid_on_last_attempt[1]",
+            "tests/test_feature_prompt_max_attempts.py::test_valid_on_last_attempt[3]",
+            "tests/test_feature_prompt_max_attempts.py::test_value_proc_usage_error_counts"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/prompt-max-attempts/nop"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 15.6,
+      "returncode": 0,
+      "grade": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 18,
+          "passed": 18,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/prompt-max-attempts/oracle"
+    },
+    "ok": true,
+    "lint": {
+      "returncode": 1,
+      "output": "runs/dev2/packages/prompt-max-attempts/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    }
+  },
+  "strict-default-map": {
+    "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 15.4,
+      "returncode": 0,
+      "grade": {
+        "reward": 0.0,
+        "fail_to_pass": {
+          "total": 15,
+          "passed": 0,
+          "failing": [
+            "tests/test_feature_strict_default_map.py::test_all_params_are_known",
+            "tests/test_feature_strict_default_map.py::test_empty_map_passes[None]",
+            "tests/test_feature_strict_default_map.py::test_empty_map_passes[default_map1]",
+            "tests/test_feature_strict_default_map.py::test_error_order",
+            "tests/test_feature_strict_default_map.py::test_group_checked_before_callback_and_subcommand",
+            "tests/test_feature_strict_default_map.py::test_group_looks_up_only_non_param_keys",
+            "tests/test_feature_strict_default_map.py::test_map_assigned_by_eager_callback",
+            "tests/test_feature_strict_default_map.py::test_param_sharing_subcommand_name",
+            "tests/test_feature_strict_default_map.py::test_setting_resolution",
+            "tests/test_feature_strict_default_map.py::test_skipped_for_resilient_parsing_and_help",
+            "tests/test_feature_strict_default_map.py::test_subcommand_section_checked_when_invoked",
+            "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map0-Unknown default_map key 'nmae'.]",
+            "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map1-Unknown default_map keys 'z', \"it's\", 'a'.]",
+            "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map2-Unknown default_map key '--name'.]",
+            "tests/test_feature_strict_default_map.py::test_unknown_keys[default_map3-Unknown default_map key 1.]"
+          ]
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/strict-default-map/nop"
+    },
+    "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 15.7,
+      "returncode": 0,
+      "grade": {
+        "reward": 1.0,
+        "fail_to_pass": {
+          "total": 15,
+          "passed": 15,
+          "failing": []
+        },
+        "pass_to_pass": {
+          "total": 2434,
+          "failed": 0,
+          "failing": []
+        }
+      },
+      "out_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/strict-default-map/oracle"
+    },
+    "ok": true,
+    "lint": {
+      "returncode": 1,
+      "output": "runs/dev2/packages/strict-default-map/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.\n"
+    }
+  }
+}

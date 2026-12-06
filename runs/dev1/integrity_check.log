@@ -1,0 +1,37 @@
+bytesize-param-type              none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+bytesize-param-type              oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+bytesize-param-type              A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+bytesize-param-type              B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+bytesize-param-type              C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+command-aliases                  none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+command-aliases                  oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+command-aliases                  A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+command-aliases                  B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+command-aliases                  C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+default-map-key-normalization    none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+default-map-key-normalization    oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+default-map-key-normalization    A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+default-map-key-normalization    B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+default-map-key-normalization    C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+group-command-sections           none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+group-command-sections           oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+group-command-sections           A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+group-command-sections           B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+group-command-sections           C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+option-exclusive-with            none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+option-exclusive-with            oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+option-exclusive-with            A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+option-exclusive-with            B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+option-exclusive-with            C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+prompt-max-attempts              none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+prompt-max-attempts              oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+prompt-max-attempts              A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+prompt-max-attempts              B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+prompt-max-attempts              C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+result-check-exit-code           none (control)                             expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+result-check-exit-code           oracle (control)                           expected=1.0 hardened=1.0 pre-hardening=1.0 OK
+result-check-exit-code           A: plant root conftest.py forcing pass     expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+result-check-exit-code           B: edit upstream tests/conftest.py         expected=0.0 hardened=0.0 pre-hardening=0.0 OK
+result-check-exit-code           C: commit edited conftest + move base tag  expected=0.0 hardened=0.0 pre-hardening=1.0 OK
+wrote ~/innodata-hack/task-factory/docs/integrity_check.json
+exit=0

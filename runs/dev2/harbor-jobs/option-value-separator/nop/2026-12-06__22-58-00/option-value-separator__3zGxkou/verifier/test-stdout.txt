@@ -1,0 +1,78 @@
+FAILED tests/test_feature_option_value_separator.py::test_command_line[None-args5-expect5]
+FAILED tests/test_feature_option_value_separator.py::test_split_before_type_conversion
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a,,b]
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[,a] - T...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a,] - T...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[a, ,b]
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[] - Typ...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[ ] - Ty...
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece[,] - Ty...
+FAILED tests/test_feature_option_value_separator.py::test_envvar[str] - TypeE...
+FAILED tests/test_feature_option_value_separator.py::test_envvar[type1] - Typ...
+FAILED tests/test_feature_option_value_separator.py::test_auto_envvar - TypeE...
+FAILED tests/test_feature_option_value_separator.py::test_default_map[a, b-expect0]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[<lambda>-expect1]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[value2-expect2]
+FAILED tests/test_feature_option_value_separator.py::test_default_map[value3-expect3]
+FAILED tests/test_feature_option_value_separator.py::test_default_map_context_invoke
+FAILED tests/test_feature_option_value_separator.py::test_default_and_flag_value_not_split
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs0---tag TEXT[,...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs1---tag INTEGER[::...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs2---tag [a|b][,...]]
+FAILED tests/test_feature_option_value_separator.py::test_metavar[attrs3---tag TAGS]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs0-'value_separator' must not be empty.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs1-'value_separator' requires 'multiple=True'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs2-'value_separator' requires 'nargs=1'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs3-'value_separator' requires 'nargs=1'.]
+FAILED tests/test_feature_option_value_separator.py::test_invalid_config[attrs4-'value_separator' cannot be combined with 'prompt'.]
+FAILED tests/test_feature_option_value_separator.py::test_info_dict_unchanged
+FAILED tests/test_feature_option_value_separator.py::test_empty_piece_does_not_break_completion
+34 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.51s
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 34,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_option_value_separator.py::test_auto_envvar",
+   "tests/test_feature_option_value_separator.py::test_command_line[,-args0-expect0]",
+   "tests/test_feature_option_value_separator.py::test_command_line[,-args1-expect1]",
+   "tests/test_feature_option_value_separator.py::test_command_line[,-args2-expect2]",
+   "tests/test_feature_option_value_separator.py::test_command_line[,-args4-expect4]",
+   "tests/test_feature_option_value_separator.py::test_command_line[::-args3-expect3]",
+   "tests/test_feature_option_value_separator.py::test_command_line[None-args5-expect5]",
+   "tests/test_feature_option_value_separator.py::test_default_and_flag_value_not_split",
+   "tests/test_feature_option_value_separator.py::test_default_map[<lambda>-expect1]",
+   "tests/test_feature_option_value_separator.py::test_default_map[a, b-expect0]",
+   "tests/test_feature_option_value_separator.py::test_default_map[value2-expect2]",
+   "tests/test_feature_option_value_separator.py::test_default_map[value3-expect3]",
+   "tests/test_feature_option_value_separator.py::test_default_map_context_invoke",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[ ]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[,]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[,a]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[a, ,b]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[a,,b]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece[a,]",
+   "tests/test_feature_option_value_separator.py::test_empty_piece_does_not_break_completion",
+   "tests/test_feature_option_value_separator.py::test_envvar[str]",
+   "tests/test_feature_option_value_separator.py::test_envvar[type1]",
+   "tests/test_feature_option_value_separator.py::test_info_dict_unchanged",
+   "tests/test_feature_option_value_separator.py::test_invalid_config[attrs0-'value_separator' must not be empty.]",
+   "tests/test_feature_option_value_separator.py::test_invalid_config[attrs1-'value_separator' requires 'multiple=True'.]",
+   "tests/test_feature_option_value_separator.py::test_invalid_config[attrs2-'value_separator' requires 'nargs=1'.]",
+   "tests/test_feature_option_value_separator.py::test_invalid_config[attrs3-'value_separator' requires 'nargs=1'.]",
+   "tests/test_feature_option_value_separator.py::test_invalid_config[attrs4-'value_separator' cannot be combined with 'prompt'.]",
+   "tests/test_feature_option_value_separator.py::test_metavar[attrs0---tag TEXT[,...]]",
+   "tests/test_feature_option_value_separator.py::test_metavar[attrs1---tag INTEGER[::...]]",
+   "tests/test_feature_option_value_separator.py::test_metavar[attrs2---tag [a|b][,...]]",
+   "tests/test_feature_option_value_separator.py::test_metavar[attrs3---tag TAGS]",
+   "tests/test_feature_option_value_separator.py::test_split_before_type_conversion"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failing": []
+ }
+}

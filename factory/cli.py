@@ -61,7 +61,15 @@ def cmd_propose(cfg, run, args):
 
 
 def cmd_build(cfg, run, args):
+    """Build tasks in preference order until n_tasks are packaged.
+
+    Up to --jobs ideas build at once, each in its own git worktree. When an idea
+    fails it is recorded and the next idea in the order takes its slot.
+    """
+    from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+
     baseline = repo.baseline(cfg)
+    build._venv(cfg)  # create the shared test venv once, before workers start
     ideas = {i["id"]: i for i in read_json(run / "candidates.json", [])}
     order = args.only or read_json(run / "selection.json", [])
     if not order:
@@ -70,11 +78,11 @@ def cmd_build(cfg, run, args):
     state_dir = run / "tasks"
     built = [p.stem for p in state_dir.glob("*.json") if read_json(p, {}).get("status") == "built"] if state_dir.exists() else []
     target = len(args.only) if args.only else cfg.gen["n_tasks"]
-    for tid in order:
-        if len([b for b in built if not args.only or b in args.only]) >= target:
-            break
-        if tid in built and not args.only:
-            continue
+    if args.only:
+        built = [b for b in built if b in args.only]
+    queue = [t for t in order if t not in built]
+
+    def one(tid: str) -> bool:
         idea = ideas[tid]
         log(f"=== building {tid} [{idea['category']}]")
         try:
@@ -82,11 +90,24 @@ def cmd_build(cfg, run, args):
         except Exception as e:  # keep the factory running; the failure is recorded
             log(f"!!! {tid} failed: {e}")
             write_json(state_dir / f"{tid}.error.json", {"id": tid, "error": str(e)[:4000]})
-            continue
-        d = package.write_task(cfg, st)
-        built.append(tid)
-        log(f"packaged {d}")
-        _save_costs(run, llm)
+            return False
+        log(f"packaged {package.write_task(cfg, st)}")
+        return True
+
+    running = {}
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
+        while queue or running:
+            while queue and len(running) < args.jobs and len(built) + len(running) < target:
+                tid = queue.pop(0)
+                running[ex.submit(one, tid)] = tid
+            if not running:
+                break
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for f in done:
+                tid = running.pop(f)
+                if f.result():
+                    built.append(tid)
+    log(f"built {len(built)}/{target} tasks")
     _save_costs(run, llm)
 
 
@@ -157,10 +178,14 @@ def main(argv=None):
     ap.add_argument("--new", action="store_true", help="start a new run directory")
     ap.add_argument("--only", nargs="*", help="restrict to these task ids")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--jobs", type=int, default=3, help="ideas built in parallel (default 3)")
+    ap.add_argument("--tasks-dir", help="write task packages here instead of tasks/<repo>@<ref>-<sha>/")
     args = ap.parse_args(argv)
     if shutil.which("harbor") is None:
         os.environ["PATH"] = f"{Path.home() / '.local/bin'}:{os.environ['PATH']}"
     cfg = Config.load(args.config)
+    if args.tasks_dir:
+        cfg.raw.setdefault("output", {})["tasks_dir"] = args.tasks_dir
     run = _run_dir(cfg, args.run, args.new or args.command in ("all",) and not args.run)
     log(f"run dir: {run}")
     globals()[f"cmd_{args.command}"](cfg, run, args)

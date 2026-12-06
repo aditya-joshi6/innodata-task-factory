@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/option-value-separator"
+    },
+    "trial_name": "option-value-separator__3zGxkou",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/option-value-separator/nop/2026-12-06__22-58-00",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c78f8aaf-f9c0-4bbd-9eff-e00b2f75f3fc"
+}

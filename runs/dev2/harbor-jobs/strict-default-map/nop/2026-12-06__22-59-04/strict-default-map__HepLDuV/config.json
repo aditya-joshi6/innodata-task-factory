@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "~/innodata-hack/task-factory/runs/dev2/packages/strict-default-map"
+    },
+    "trial_name": "strict-default-map__HepLDuV",
+    "trials_dir": "~/innodata-hack/task-factory/runs/dev2/harbor-jobs/strict-default-map/nop/2026-12-06__22-59-04",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4f87e245-d64c-442a-9fdc-b2d42fc4a356"
+}

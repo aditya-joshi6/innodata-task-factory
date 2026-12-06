@@ -1,0 +1,238 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..f255d70 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the {class}`Duration` parameter type, which converts strings like `1h30m`
++  to {class}`datetime.timedelta` and can enforce inclusive `min` and `max` bounds.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..23c0d94 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -256,6 +256,10 @@ classes and functions.
+ .. autoclass:: DateTime
+ ```
+ 
++```{eval-rst}
++.. autoclass:: Duration
++```
++
+ ```{eval-rst}
+ .. autoclass:: Tuple
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..8a92b06 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -133,6 +133,11 @@ The supported parameter {ref}`click-api-types` are
+        :noindex:
+ ```
+ 
++```{eval-rst}
++*   .. autoclass:: Duration
++       :noindex:
++```
++
+ ```{eval-rst}
+ *   .. autoclass:: File
+        :noindex:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..45f37b9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,161 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++    default_unit: str
++
++
++class Duration(ParamType[timedelta]):
++    """Convert duration strings such as ``1h30m`` into
++    :class:`datetime.timedelta` objects.
++
++    A duration is one or more numbers, each followed by a unit: ``d`` (days),
++    ``h`` (hours), ``m`` (minutes), ``s`` (seconds) or ``ms`` (milliseconds).
++    Units are case-sensitive, must go from largest to smallest, and can each be
++    used once. Numbers can have a fractional part, such as ``1.5h``, but not a
++    sign. A single number without a unit uses ``default_unit``.
++
++    Results are rounded to the nearest microsecond, the resolution of
++    :class:`~datetime.timedelta`.
++
++    :param min: The shortest accepted duration, inclusive.
++    :param max: The longest accepted duration, inclusive.
++    :param default_unit: The unit of a number given without one.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name = "duration"
++
++    # Ordered from largest to smallest.
++    _units: t.ClassVar[dict[str, timedelta]] = {
++        "d": timedelta(days=1),
++        "h": timedelta(hours=1),
++        "m": timedelta(minutes=1),
++        "s": timedelta(seconds=1),
++        "ms": timedelta(milliseconds=1),
++    }
++    _number_re: t.ClassVar[re.Pattern[str]] = re.compile(r"[0-9]+(?:\.[0-9]+)?")
++    _duration_re: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"""
++        (?:(?P<d>[0-9]+(?:\.[0-9]+)?)d)?
++        (?:(?P<h>[0-9]+(?:\.[0-9]+)?)h)?
++        (?:(?P<m>[0-9]+(?:\.[0-9]+)?)m)?
++        (?:(?P<s>[0-9]+(?:\.[0-9]+)?)s)?
++        (?:(?P<ms>[0-9]+(?:\.[0-9]+)?)ms)?
++        """,
++        re.VERBOSE,
++    )
++
++    def __init__(
++        self,
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++        default_unit: str = "s",
++    ) -> None:
++        if min is not None and max is not None and min > max:
++            raise ValueError("'min' must not be greater than 'max'.")
++
++        if default_unit not in self._units:
++            units_str = ", ".join(map(repr, self._units))
++            raise ValueError(f"'default_unit' must be one of {units_str}.")
++
++        self.min = min
++        self.max = max
++        self.default_unit = default_unit
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": self.min,
++            "max": self.max,
++            "default_unit": self.default_unit,
++            **super().to_info_dict(),
++        }
++
++    def _parse(self, value: str) -> timedelta | None:
++        """Parse a duration string. Returns ``None`` if it is not valid."""
++        # Imported here to keep ``import click`` light.
++        from fractions import Fraction
++
++        value = value.strip()
++
++        if self._number_re.fullmatch(value):
++            value += self.default_unit
++
++        match = self._duration_re.fullmatch(value)
++
++        # Every component is optional in the pattern, so it matches "".
++        if not value or match is None:
++            return None
++
++        resolution = timedelta.resolution
++
++        try:
++            # Floats would lose precision for long durations.
++            microseconds = sum(
++                Fraction(number) * (self._units[unit] // resolution)
++                for unit, number in match.groupdict(default="0").items()
++            )
++            return timedelta(microseconds=round(microseconds))
++        except (OverflowError, ValueError):
++            # Too large for timedelta, or more digits than int() accepts.
++            return None
++
++    def _format(self, value: timedelta) -> str:
++        """Format a duration in its canonical form, such as ``1h30m``."""
++        sign = "-" if value < timedelta(0) else ""
++        remainder = abs(value)
++        parts = []
++
++        for unit, size in self._units.items():
++            count, remainder = divmod(remainder, size)
++
++            if count:
++                parts.append(f"{count}{unit}")
++
++        return f"{sign}{''.join(parts) or '0s'}"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            rv: timedelta | None = value
++        elif isinstance(value, str):
++            rv = self._parse(value)
++        else:
++            rv = None
++
++        if rv is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value), param, ctx
++            )
++
++        if self.min is not None and rv < self.min:
++            self.fail(
++                _("{value} is shorter than the minimum of {min}.").format(
++                    value=self._format(rv), min=self._format(self.min)
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and rv > self.max:
++            self.fail(
++                _("{value} is longer than the maximum of {max}.").format(
++                    value=self._format(rv), max=self._format(self.max)
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
